@@ -1,0 +1,54 @@
+% Reader's copy only. The preview script adds this page in a temporary tree.
+\definecolor{revclarify}{HTML}{006656}
+\definecolor{revqualify}{HTML}{9B321B}
+\definecolor{revline}{HTML}{BED0D1}
+\definecolor{revmute}{HTML}{44596C}
+\newcommand{\revgroup}[1]{%
+  \vspace{5pt}\noindent{\sffamily\small\bfseries\color{ink}#1\par}\vspace{5pt}}
+\newcommand{\revrow}[5]{%
+  \noindent\hyperref[rev:#1]{%
+    \makebox[18mm][l]{\color{#2}\sffamily\small\S#3}%
+    \makebox[\dimexpr\linewidth-32mm\relax][l]{\color{#2}#4}%
+    \makebox[14mm][r]{\color{#2}\sffamily\small\pageref*{rev:#1}}}\par
+  \ifstrempty{#5}{}{\vspace{1.5pt}\par{\leftskip=18mm\relax
+    \fontsize{9.5}{12}\selectfont\color{revmute}#5\par}}%
+  \vspace{4pt}{\color{revline}\hrule height .35pt}\vspace{5pt}}
+\pagenumbering{roman}
+\thispagestyle{empty}
+\hypertarget{revisionguide}{}
+\pdfbookmark[0]{Proposed changes}{revisionguide}
+\begingroup
+  \setlength{\parindent}{0pt}
+  \setlength{\parskip}{0pt}
+  \raggedright
+  {\color{ink}\hrule height 1.4pt}
+  \vspace{12pt}
+  {\sffamily\small\bfseries\color{ink}PAPER \revnumber\hfill
+     \normalfont\sffamily\small\color{revmute}Draft of 26 December 2026\par}
+  \vspace{23pt}
+  {\fontsize{25}{29}\selectfont\color{ink}Proposed changes\par}
+  \vspace{4pt}
+  {\large\itshape\color{revmute}\revtitle\par}
+  \vspace{17pt}
+  \revlegend\par
+  \vspace{5pt}
+  Each entry links to the revised passage. The link at the foot of
+  each page returns here.\par
+  \vspace{19pt}
+  {\sffamily\footnotesize\bfseries\color{ink}SECTION\hspace{3mm}PASSAGE\hfill PAGE\par}
+  \vspace{5pt}
+  {\color{ink}\hrule height .7pt}
+  \vspace{3pt}
+  \input{\jobname-edits}
+  \vfill
+  {\small\color{revmute}\revnote\par}
+  \vspace{12pt}
+  {\color{ink}\hrule height .7pt}
+  \vspace{6pt}
+  {\sffamily\footnotesize\color{ink}Reading copy\hfill Proposed revisions of 28 December 2026\par}
+  \clearpage
+\endgroup
+\pagenumbering{arabic}
+\AddToHook{shipout/foreground}{%
+  \put(78,-801){\hyperlink{revisionguide}{%
+    \normalfont\sffamily\footnotesize\color{revmute}Return to proposed changes}}}

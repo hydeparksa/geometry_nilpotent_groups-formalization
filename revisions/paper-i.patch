@@ -1,0 +1,222 @@
+--- a/final-paper/rigidity/introduction.tex
++++ b/final-paper/rigidity/introduction.tex
+@@ -103,7 +103,8 @@
+ Here is the precise setting. A \emph{regular ergodic hull} is an
+ ergodic probability space with a jointly measurable, measure preserving
+ right $G$-action and a jointly measurable family $\coc_\omega:G\to H$ of smooth based
+-quasi-isometries with common constants. The action rebases the maps.
++quasi-isometries with common constants, including a common radius
++of coarse density. The action rebases the maps pointwise.
+ Their left logarithmic velocities and all their derivatives in left
+ frames are uniformly bounded, order by order. We use $S_g$ for the
+ action on functions and write
+--- a/final-paper/rigidity/hull.tex
++++ b/final-paper/rigidity/hull.tex
+@@ -36,7 +36,8 @@
+ 
+ A regular hull consists of a jointly measurable family of
+ based smooth maps \(\coc_\omega:G\to H\) with common
+-quasi-isometry constants. The action rebases the maps.
++quasi-isometry constants, including the radius of coarse density.
++The rebasing identity holds for every sample and every group element.
+ Their left logarithmic velocities and their derivatives
+ in left frames are uniformly bounded at each order.
+ Along each fixed flow the map is obtained by integrating
+--- a/final-paper/rigidity/estimates.tex
++++ b/final-paper/rigidity/estimates.tex
+@@ -256,7 +256,10 @@
+ vanish. A finite presentation over the polynomial ring and
+ the same minors argument finish the proof. Thus all sufficiently
+ long words on the unknowns are left consequences of the
+-relations.
++relations. We use these identities on pairings modulo those
++satisfying the high estimate. Transposition preserves this
++subspace, by the polynomial formula for the vector fields.
++No moment estimate is required on the other pairings.
+ 
+ A compact mean-zero kernel is a sum of Euclidean derivatives
+ of compact kernels. Subtract successive coordinate marginals
+@@ -327,6 +330,14 @@
+ Pointwise positivity is unnecessary.
+ Rational weights are allowed by clearing denominators.
+ 
++If \(P\) is an expression for \(\mathcal P\) in words, we may
++replace it by \((P+P^*)/2\), since \(\mathcal P\) is formally
++self-adjoint.
++This also gives the same action on smooth vectors in a unitary
++representation. Indeed one can evaluate each word at the identity
++on a matrix coefficient cut off outside a neighbourhood of that
++point.
++
+ \begin{lem}[Heat inversion]\label{le:heat}
+ \index{heat kernel}\index{Rockland operator}
+ Let \(w\) be a random tempered distribution of fixed finite
+@@ -377,7 +388,9 @@
+ families of translations. The same argument, increasing
+ \(A\) and the moments, gives decay at infinity in the finite
+ order needed to pair \(K*h_t\) against \(w_n\) at fixed \(n\).
+-Consequently
++This last limit is taken for each sample of finite order,
++before estimating any moment. The random constant in the
++order bound need not be integrable. Consequently
+ \[
+        \ang{w_n,K}=\int_0^\infty\ang{v_n,K*h_t}\,dt .
+ \]
+--- a/final-paper/rigidity/returns.tex
++++ b/final-paper/rigidity/returns.tex
+@@ -34,6 +34,15 @@
+ \end{thm}
+ 
+ \begin{proof}
++Lift the increment to the free group. It is continuous in every
++finite moment norm along each generator flow by integration of
++its velocity. Translations are strongly continuous in these
++norms by \S\ref{sec:hull}. By the increment law, the graph over
++a compact word box is thus the continuous image of a compact
++set of word parameters. Its projection to the box is a
++continuous bijection, hence a homeomorphism. Every compact
++neighbourhood lies in such a box.
++
+ Choose a smooth compact kernel \(\varphi\) of mass one and
+ vanishing nonconstant moments through a sufficiently high
+ degree, allowing signs. Put
+@@ -156,17 +165,33 @@
+ Here \(O_p\) means a bound in \(L^p\) with \eqref{eq:poly}.
+ \end{lem}
+ \begin{proof}
+-Smooth on the free group by
++The high tests presuppose that the corresponding pairings
++exist as integrals in \(L^2\). We may work with a continuous
++increment on the free group. Indeed choose a relatively compact
++unit neighbourhood \(U\) there and a locally finite partition of
++unity \((\chi_j)\) subordinate to translates \(g_j U^{-1}\). Put
++\[
++           \widetilde k(g)=\sum_j\chi_j(g)k(\pi g_j).
++\]
++Whenever \(\chi_j(g)\ne0\) we have \(g_j=gu\) with \(u\in U\).
++Thus the change from \(k(\pi g)\) costs \(a-\epsilon\) on a box,
++by the defect bound and the unit bound on \(k(\pi u)\).
++The same estimate on a larger box controls the change of defect.
++Integration against the tests preserves the required bound,
++and the conclusion for the replacement implies that for \(k\).
++
++Write \(k\) for \(\widetilde k\). The letters now denote the free
++generators, \(g_n(y)=\delta_r y\) and \(S_g=S_{\pi g}\). Smooth by
+ \(K_n(g)=\int k(g g_n(y))\varphi(y)\,dy\) using the preceding
+ moment kernel. Adjacent-scale differences telescope from below
+ to give \(K_n(1)=O_p(r^{a-\epsilon})\). The derivatives along
+-the physical \(Y\) flow at the identity, denoted \(b_n\), have
++the \(Y\) flow at the identity, denoted \(b_n\), have
+ differences \(O_p(r^{-\epsilon})\) by moving the derivative
+ onto the adjacent difference kernel. Thus \(b_n\to b\) at
+ that rate. At \(g\) in the box first move the derivative to
+ the kernel, then use the increment law. It gives
+ \(\partial_Y K_n(g)=S_g b_n+O_p(r^{-\epsilon})\).
+-For a fixed \(g\) in the image, the translated differentiated
++For fixed \(g\) in the free group the translated differentiated
+ kernel differs from the original in \(L^1\) by
+ \(O_g(r^{-a-a_{\min}})\). Use the old cost to conclude
+ \(\partial_Y K_n(g)-b_n\to0\), proving invariance. Finally
+--- a/final-paper/rigidity/loops.tex
++++ b/final-paper/rigidity/loops.tex
+@@ -217,8 +217,10 @@
+ \[
+              r^{b+j}(\ad_I)^j Y,\qquad 0\le j\le c-2,
+ \]
+-in degrees at least \(j+2\), with
+-\((b+j)/(2+j)\le D_0\). In the commuting case there
++where \((\ad_I)^jY\in\gamma_{j+2}\dd\) since
++\(Y\in[\dd,\dd]\). Thus it is the class of \(\dd\)
++that enters the estimate \((b+j)/(2+j)\le D_0\).
++In the commuting case there
+ is only \(j=0\). The measured first coordinates on the
+ box therefore have costs \(D_0t_l+\) by additivity,
+ \eqref{eq:basiccosts} on the projection and \(D_0\ge2/3\).
+--- a/final-paper/rigidity/trace.tex
++++ b/final-paper/rigidity/trace.tex
+@@ -314,5 +314,10 @@
+ The heat equation as before, now undamped at height two
+ on \(M\), gives \(m\eqh0\). Reading the mixed derivatives
+ proves \(l f\eqh0\) for the whole space \(\mathcal H\),
+-as asserted in Proposition~\ref{pr:trace}.
++as asserted in Proposition~\ref{pr:trace}. To omit the time
++letter, first use Theorem~\ref{th:return} at height zero on
++the full list. The resulting primitive \(p_*\) represents the
++increment as \(S_g p_*-p_*\) on the generated subgroup.
++Restriction to the spatial list and \eqref{eq:transfer}
++give the same high estimate there.
+ \hfill\(\square\)
+--- a/final-paper/rigidity/third_endpoint.tex
++++ b/final-paper/rigidity/third_endpoint.tex
+@@ -241,13 +241,16 @@
+ \eqref{eq:thirdX} are homogeneous of degree \(B\).
+ The symbols at a character with zero \(Y\) frequency
+ reduce that relation to the pure \(X\) power.
+-The coefficients have limits, and this character
+-test holds for the limits as well. The same
+-finite-degree consequence matrices as in
+-\S\ref{sec:powers} therefore suffice uniformly
+-at all large scales. Indeed fixed invertible minors
+-at the limit retain bounded inverses. Finitely many
+-initial scales use the raw bounds.
++When \(b=3\) the coefficients are constant, so the character
++criterion applies directly. When \(b<3\) put \(\delta=3-b\).
++Suppose \(r^{-(t+\delta)}u_n/r\eqh0\) for some \(t\ge0\).
++Multiply \eqref{eq:thirdX} by \(r^{-t}\). The mixed terms
++have the extra factor \(r^{-\delta}\), so transposition
++gives high square tests for them. We now have the estimate
++for pure powers of all three letters on \(r^{-t}u_n/r\),
++hence for \(r^{-t}u_n/r\) itself. Start at a sufficiently
++large multiple of \(\delta\) using the raw box bound and
++descend to zero.
+ 
+ In the first row work on \(F_*=(E':3,Y:5)\).
+ Here \(u,v\) have box costs \(1+,10/3+\),
+--- a/final-paper/rigidity/moving.tex
++++ b/final-paper/rigidity/moving.tex
+@@ -34,8 +34,8 @@
+ \(\gr_1\g/C_\g\) onto \(\gr_1\h/C_\h\).
+ In particular, if \(C_\g=0\) the entire prescribed
+ graded marking lifts. The same full conclusion holds if
+-the first markings of the ergodic components of the
+-limiting hull probability constructed below agree on \(C_\g\).
++for some limiting hull probability constructed below, the first
++markings of its ergodic components agree almost surely on \(C_\g\).
+ \end{thm}
+ 
+ In class at most two every graded isomorphism lifts directly,
+@@ -145,6 +145,34 @@
+ slope holds on the support of \(\mu\). Average on each
+ component, use stationarity and let the lengths tend to infinity.
+ 
++The agreement condition in Theorem~\ref{th:moving} is
++independent of the smoothing along a common subsequence.
++Fix \(\chi\) and a subsequence giving \(\mu\). For a second
++smoothing, compactness gives a further subsequence on which
++the averaged laws converge to \(\nu\). The first limit remains
++\(\mu\). For \(X\in C_\g\) with lift \(\widetilde X\) and
++\(y\in V\), consider the continuous function on rebased maps
++\[
++ T_j(b)=\norm{2^{-j}p_H b(\exp(2^j\widetilde X))-y}.
++\]
++Compare the two smoothings at the same \(n\) and \(g\).
++Since \(p_H\) is additive, the projected increment is the
++difference of the projected values at \(g\) and
++\(g\exp(2^j\widetilde X)\). Before rebasing, each projected
++value changes by \(O(1)\). Averaging against \(\chi_{R_n}\)
++and taking weak limits with \(j\) fixed gives
++\[
++ \left|\int T_j\,d\mu-\int T_j\,d\nu\right|=O(2^{-j}).
++\]
++On almost every ergodic component the scaled increment tends
++in \(L^1\) to \(AX\) by Lemma~\ref{le:scaling}. It is an average
++of uniformly bounded unit increments. Dominated convergence
++over components therefore gives the same mean of \(\norm{AX-y}\)
++for the two decompositions. To test agreement with a prescribed
++linear map \(U\) on \(C_\g\), take a basis of \(C_\g\) and set
++\(y=UX\) on each basis vector. The resulting means vanish
++exactly when the restriction is \(U\) almost surely.
++
+ \begin{lem}[Ordered moments]\label{le:ordered}
+ For basis letters \(X_1,\ldots,X_m\) and coordinate
+ rows \(l_1,\ldots,l_m\), suppose that for every \(i<j\)

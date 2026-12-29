@@ -1,0 +1,131 @@
+--- a/final-paper/affinity/introduction.tex
++++ b/final-paper/affinity/introduction.tex
+@@ -265,7 +265,12 @@
+ 
+ Let $V_{\mathbb C}$ be irreducible under the complexified semisimple
+ derived algebra, with highest weight $\mu$, as it is after
+-Theorem~\ref{short:line}. Let $\mathfrak f$ be the free graded Lie
++Theorem~\ref{short:line}. Choose a complex Cartan containing
++the complexification of a maximal split torus of the real
++derived algebra. Declare a root with non-zero restriction
++positive if its restriction is positive in the chosen chamber.
++Complete this choice with a positive system for the roots of
++zero restriction. Let $\mathfrak f$ be the free graded Lie
+ algebra on $V_{\mathbb C}$ and $I$ the ideal defining $\n_{\mathbb C}$.
+ The space of generating relations is $I/[\mathfrak f,I]$. Call
+ $d\mu-\lambda$ the \emph{loss} of any weight $\lambda$ in
+--- a/final-paper/affinity/reduction.tex
++++ b/final-paper/affinity/reduction.tex
+@@ -224,9 +224,20 @@
+ hypothesis. The value of \(d_f\) on the left tends to zero as
+ \(R\to\infty\), proving the claim. This gives the first assertion.
+ 
+-Integrating the derivative of the map along almost every parallel
+-generator line in \(E\), then using continuity, gives preservation
+-of \(H_E\)-cosets. Apply the first assertion to distances from
++Fix a generator in \(E\) and let \(c\) be the image of a typical
++parallel line. Almost everywhere in \(t\), the point \(c(t+h)\)
++lies within \(o(|h|)\) of \(c(t)H_E\). To integrate this assertion,
++start at \(H_E\) and take successive normalisers. These are closed
++subgroups and reach the whole group by nilpotence.
++
++Descend this tower. Suppose all increments of \(c\) lie in the
++normaliser of a term \(J\). Fix \(s\) and put \(u(t)=c(s)^{-1}c(t)\).
++Distance to \(J\) is constant on \(u(t)J=Ju(t)\) by left invariance.
++Thus \(d(u(t),J)\) is Lipschitz with derivative zero almost everywhere.
++It vanishes at \(s\), hence everywhere. Descending to \(H_E\) and using
++continuity, we obtain the assertion for every parallel line.
++Generation gives preservation of \(H_E\)-cosets.
++Apply the first assertion to distances from
+ points in the quotient by \(I_E\) after projection of the map.
+ Apply the same reasoning to its inverse to obtain equality. The
+ induced map of the normal quotient is bilipschitz by the quotient
+@@ -413,10 +424,14 @@
+ The last equation follows by commuting the preceding two. At any
+ non-zero complex character it gives \(u=0\) since \(S=0\), then
+ \(v\bmod W_c=z=0\) by the first two equations. Apply
+-Lemma~\ref{red:module} with degrees \(2,1,0\). The polynomial \(u\)
+-has at most linear Carnot growth, hence only constant and horizontal
+-linear terms. Both are zero by normalisation. Horizontal lifting
+-contradicts non-affinity.
++Lemma~\ref{red:module} with degrees \(2,1,0\). For fixed \(g\)
++the function \(r^{-1}u(\delta_r g)\) is polynomial in \(r\)
++since \(u(1)=0\). It is bounded on the positive half-line by
++the Lipschitz bound and tends to zero at zero by normalisation.
++Thus \(pF=p\), so every first block at a Pansu point is the identity.
++Apply Lemma~\ref{red:normal} to each horizontal line. Its first
++projection is injective, whence \(F(g\exp X)=F(g)\exp X\).
++Generation and \(F(1)=1\) give the contradiction.
+ \end{proof}
+ 
+ \section{Pullbacks and the energy criterion}\label{red:pullbacks}
+@@ -1231,12 +1246,15 @@
+ is even and at least two since horizontal negation belongs to the
+ stabiliser. Choose a generic \(D_1\) close to \(D_0\), separating
+ the homology weights, and take a unit highest occurring projection
+-\(w\) of \(u\), of weight \(\nu\). Then \(\nu/q\) is in the relative
+-interior of the chosen face. Indeed its weight is the sum of \(q\)
+-letter weights on that face. An average on a proper subface requires
+-every letter to lie there, but at most one horizontal line belongs
+-to that subface and its generated algebra has no chains of weight
+-\(q\ge2\).
++\(w\) of \(u\), of weight \(\nu\). Then \(\nu/q\) lies in the
++relative interior of the chosen face. Indeed the inclusion of the
++face algebra induces a \(\mathfrak t\)-equivariant injection
++on homology, since the retraction is a left inverse.
++All its weights in Carnot degree \(q\) occur on chains in this
++subalgebra, hence are sums of \(q\) letter weights on the face.
++If their average lay on a proper subface, each letter would have
++to lie there. By minimality such a subface contains at most one
++horizontal line, whose algebra has no chains of weight \(q\ge2\).
+ 
+ A positive root for \(D_1\) is non-negative on \(D_0\). At strict
+ positivity its operator kills the whole maximising space. At zero
+@@ -1733,13 +1751,26 @@
+ \[
+                 D_y T_\Phi(\pi_k A x)=D_x T_\Phi(\pi_k A y).
+ \]
++Indeed write \(\ell(t)\) for the exponential parametrisation of
++the commuting plane, and let \(\chi\) be a compactly supported
++smooth test. Test on the leaf through \(g\) with
++\(\beta(t)\chi(g\ell(t))\), where \(\beta\) is a smooth bump
++of integral one. Integrate in \(g\). Right invariance separates
++the integrals, and the term differentiating \(\beta\) vanishes.
++
+ Subtract the first two equations from the third. The right side
+ vanishes, so the failure of additivity of \(T_\Phi\) on the two
+ projected vectors is invariant along \(y\). It vanishes off
+ \(\{\sigma_g(i)=k\}\), while on that event the three image lines
+-are distinct. A countable dense family of continuous functions
+-\(\Phi\) therefore detects the event by the union of the non-zero
+-sets. Transport the source triple by \(\mathcal A^0\). The translates
++are distinct. A countable family of weights detects the event.
++Indeed take the indicators of \(\lvert\xi v\rvert<\lvert\eta v\rvert\)
++on lines \(\mathbb R v\), for a dense sequence of covector pairs.
++On two independent vectors prescribe values \(0,2\) for \(\xi\)
++and \(1,0\) for \(\eta\). The first vector lies in the cone and
++both the second vector and the sum lie strictly outside. This
++persists for a nearby pair in the sequence. Hence the event is
++the union of the non-zero sets of these defects.
++Transport the source triple by \(\mathcal A^0\). The translates
+ of \(y\) span \(S_j\), giving invariance of the assignment of \(i\)
+ along all of \(S_j\).
+ 
+--- a/final-paper/affinity/split.tex
++++ b/final-paper/affinity/split.tex
+@@ -557,8 +557,13 @@
+ $T=\operatorname{im}du'$ lies in $\mathcal R$. Fix such
+ a coset. By Fubini, for almost every $k$ the differential
+ image of $P k u'$ has rank $n-1$ and determines $T$ almost
+-everywhere by the preceding graph calculation. For a volume
+-$\omega$ of $B$ put $\Theta_k=(P_B k)^*\omega$. By
++everywhere by the preceding graph calculation. This recovery
++is Borel. Indeed the graph gives $z$ continuously on its image,
++and then $T=k^{-1}R_z$. The image is Borel since the parameter
++space is a countable union of compact sets. Thus any bounded Borel
++function of $T$ can be read on the projected planes, extending it
++by zero elsewhere. For a volume $\omega$ of $B$ put
++$\Theta_k=(P_B k)^*\omega$. By
+ Lemma~\ref{mult:leaf} applied to $P k u'$,
+ \[
+                   d\big(\phi(T)(u')^*\Theta_k\big)=0

@@ -1,0 +1,13 @@
+--- a/final-paper/affinity/split.tex
++++ b/final-paper/affinity/split.tex
+@@ -15,3 +15,3 @@
+ simple lowerings $F_i$. Let $\mathfrak r$ be a graded Lie algebra
+-generated in degree one by an irreducible $\mathfrak k$-module
++generated in degree one by a finite-dimensional irreducible $\mathfrak k$-module
+ with highest vector $x$ and weight $\mu$, with $\mathfrak k$
+@@ -724,3 +724,4 @@
+ Suppose $\mathfrak r$ has a non-zero homogeneous real homology
+-class of weight $n\mu-\xi$ killed by all internal raisings.
++class of positive homological degree and weight $n\mu-\xi$,
++killed by all internal raisings.
+ Suppose $n$ and all $t_\alpha$ are even, each $t_\alpha>0$

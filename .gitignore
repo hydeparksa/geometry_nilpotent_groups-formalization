@@ -1,0 +1,13 @@
+# Lake build output and dependency cache
+/.lake/
+
+# Compiled files from direct Lean invocations
+*.olean
+*.olean.private
+*.olean.server
+*.ilean
+*.ir
+
+# Scratch files, generated reading copies and local backups
+/tmp/
+/output/

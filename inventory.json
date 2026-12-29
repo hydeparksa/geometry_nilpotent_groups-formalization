@@ -1,0 +1,767 @@
+{
+  "files": {
+    "rigidity/introduction": "be0d26cd5f950842703b6dcb224b70c3f3fac9bca1a94813327e2f15ab149365",
+    "rigidity/hull": "1f5520f0878286c98b4c05dc55221dd85480310567a95e81ff7ed97f833377d0",
+    "rigidity/estimates": "2c28893a4346d60ab63c84281c569f0e4f4a04568af5aef14d6f919672b04fc5",
+    "rigidity/returns": "f0f060d0b4a7971ace21a254862ec2766dffb0cc072143e5ac4a6f17b7627276",
+    "rigidity/residuals": "7b92a6e13bca68a9fc27d5e5aeb48850b514d66e71ea5d1a09259dac1990525f",
+    "rigidity/flag": "36aac22adc08bc7bf5851c28239eaf2bfd0457d0771106bee16b5a5fa98e0ce5",
+    "rigidity/geometry": "80267145076bbd98efe06646f39184df2d30fae51aa18ce9a23222cb6b0fe8ae",
+    "rigidity/cones": "a0b227b9f87428eabeb6adc286592b341192d9f5201d1bbfccb5f297ef36df0e",
+    "rigidity/powers": "46e2905389533049ffbf59d7081d357114a534e978c38bef0a1140745b2e2e05",
+    "rigidity/loops": "a0bf339ae19828691b14b15767523c4b0e1db56c02cfb3f03a3d844f6a5e88f1",
+    "rigidity/trace": "c3701c44e08f5b54ab3590dfe9444bd9d1d59a5a435c72054efaafee9c9c46f0",
+    "rigidity/transport": "577a1ecd7e1b1379451d7338750fe0b2df69830d5a9a9851f16c83278849bcae",
+    "rigidity/hessian": "92a68d49c626178d5e3337746de6f387a043927c2c97463d1f56bd05b2a81b98",
+    "rigidity/heat": "df3f6cc5fe845f88b1777ded7ef491dbce9da737676c0e4a220a2aaafe81f28a",
+    "rigidity/kernel": "d0d7f01fa90a9f8581e63b83cf0f4991da1483349a844549a54ba3f3abf8b378",
+    "rigidity/exterior": "122cd05eb34abe1842fe9c86d8364a53be08bda27519583d55ca6bc067bf3892",
+    "rigidity/third_endpoint": "6bf558e72be5fbd4f8b0d4b0ac7a70648daed185b8ae4262585b47a166452f58",
+    "rigidity/lift": "f180f8d798b569f8198dc5e99e0edaf232c993c5ddeeae0360587434f0bc0c7c",
+    "rigidity/moving": "319e4860931f83e6b94d3fdc6d22082dac5c3c66854e45e5a4bdd04a2bd61b37",
+    "rigidity/examples": "9877934a44f82746e447b3a960827993cb9c5ebe2dd61658d60cc90ab857b313",
+    "rigidity/threshold": "7d898d566eec3dc5d04686ea54d4171feab1920b4076c2969b454d21a1689e44",
+    "rigidity/ambiguity": "1548594e8b52b55cfaeb5459757a8a7eef11e566160164164fa84fe7c477d9e6",
+    "affinity/introduction": "0ba7cb7c109f9195231f0af2b13d74dec8ab827c6b2de9a236cb62ead9fb56b8",
+    "affinity/reduction": "e870e9569eeb13792a4930ceb8f8f4f9caa10e9ea835b7e07a4eb6f905a1049d",
+    "affinity/metric": "e7c676ef545d9258f5bd750526bfe70c091315733cefe306d6c0c0a1617bcf39",
+    "affinity/roots": "9cc9b7edf6b14185ef1a9c64dbf4e6c0d85fcb45525c9b14af225569729594ab",
+    "affinity/branches": "aa55299ff70f86f2f7454d6e9b80d8a73217927a7d533454059a5bebcb132d9e",
+    "affinity/flux": "fd7393b40d3c8067cab99b33682c85ebbc968a376d0dadc824accf01aa0ab6b7",
+    "affinity/highest": "21d4275860d9c290e498288a0881b85260875e05941f474e53362d2b28222f40",
+    "affinity/multiple": "a1c19243a58be4b54218aa94a62d4121fe4605f41ed1e7dce33403cfbf0d48bf",
+    "affinity/split": "10f0ccbd4b0124b24133b061a170c35d2972d6176b50db86ff1f10b73dc14152",
+    "affinity/leaves": "b3ddffad50339a3130077a216cad0002532ace94faa7af1c320e6ab1f909fe28",
+    "affinity/commuting-pair": "f2ea6f8a2d805c1ba0f09e11594ec78a76fb97522eaa709de10b844ca3e91a61",
+    "affinity/walls": "7b3404fd6e71744107ee91728d221b0274313b2abfc2a93e3eb1f2a666836964",
+    "affinity/multiplicity": "591c4dedbb2a8415a60343af184ef2587db5baa4937906a8ffb97139c896328b",
+    "affinity/symboltest": "1fb187a511371710bc0d92c312895115e736162ee6f950af354ac72ed6c726ba",
+    "affinity/loss": "b72b550c7cbc21d80b31d4e4660e6135cde14622ed0891ffc52b711989d9fead",
+    "affinity/matrix-images": "3e34decf992bcf3b5e31026b2ae0800e8cec81109a03ff76143a1123093596d4",
+    "affinity/rankone": "5b56b5bd4f5c9be96bc5492b77a02115e061f017c4cab4ceb694401ad74975fd",
+    "affinity/double": "8cf18df70dfa4abc2c9271860e23be01a60e32f6378f7682a8e7211e5556cdd9"
+  },
+  "statements": {
+    "PaperI.main:classification": [
+      "rigidity/introduction",
+      "mainresult"
+    ],
+    "PaperI.th:main": [
+      "rigidity/introduction",
+      "mainresult"
+    ],
+    "PaperI.intro:ideal": [
+      "rigidity/introduction",
+      "mainresult"
+    ],
+    "PaperI.intro:threshold": [
+      "rigidity/introduction",
+      "mainresult"
+    ],
+    "PaperI.intro:choices": [
+      "rigidity/introduction",
+      "mainresult"
+    ],
+    "PaperI.intro:moving": [
+      "rigidity/introduction",
+      "mainresult"
+    ],
+    "PaperI.le:scaling": [
+      "rigidity/hull",
+      "lem"
+    ],
+    "PaperI.le:cuts": [
+      "rigidity/hull",
+      "lem"
+    ],
+    "PaperI.le:gaugemark": [
+      "rigidity/hull",
+      "lem"
+    ],
+    "PaperI.co:second": [
+      "rigidity/hull",
+      "cor"
+    ],
+    "PaperI.le:listchange": [
+      "rigidity/estimates",
+      "lem"
+    ],
+    "PaperI.le:char": [
+      "rigidity/estimates",
+      "lem"
+    ],
+    "PaperI.le:monic": [
+      "rigidity/estimates",
+      "lem"
+    ],
+    "PaperI.le:heat": [
+      "rigidity/estimates",
+      "lem"
+    ],
+    "PaperI.co:time": [
+      "rigidity/estimates",
+      "cor"
+    ],
+    "PaperI.th:return": [
+      "rigidity/returns",
+      "thm"
+    ],
+    "PaperI.le:drift": [
+      "rigidity/returns",
+      "lem"
+    ],
+    "PaperI.le:replacement": [
+      "rigidity/returns",
+      "lem"
+    ],
+    "PaperI.le:affine": [
+      "rigidity/returns",
+      "lem"
+    ],
+    "PaperI.le:area": [
+      "rigidity/returns",
+      "lem"
+    ],
+    "PaperI.le:least": [
+      "rigidity/residuals",
+      "lem"
+    ],
+    "PaperI.le:conj": [
+      "rigidity/residuals",
+      "lem"
+    ],
+    "PaperI.le:transport": [
+      "rigidity/residuals",
+      "lem"
+    ],
+    "PaperI.co:beta": [
+      "rigidity/residuals",
+      "cor"
+    ],
+    "PaperI.th:flag": [
+      "rigidity/flag",
+      "thm"
+    ],
+    "PaperI.th:detect": [
+      "rigidity/geometry",
+      "thm"
+    ],
+    "PaperI.le:path": [
+      "rigidity/geometry",
+      "lem"
+    ],
+    "PaperI.le:cubicrel": [
+      "rigidity/geometry",
+      "lem"
+    ],
+    "PaperI.le:nets": [
+      "rigidity/geometry",
+      "lem"
+    ],
+    "PaperI.le:liftcone": [
+      "rigidity/geometry",
+      "lem"
+    ],
+    "PaperI.in:affinity": [
+      "rigidity/cones",
+      "inputth"
+    ],
+    "PaperI.le:qual": [
+      "rigidity/cones",
+      "lem"
+    ],
+    "PaperI.pr:boxes": [
+      "rigidity/cones",
+      "prop"
+    ],
+    "PaperI.le:twoslow": [
+      "rigidity/powers",
+      "lem"
+    ],
+    "PaperI.th:powers": [
+      "rigidity/powers",
+      "thm"
+    ],
+    "PaperI.le:kappa": [
+      "rigidity/loops",
+      "lem"
+    ],
+    "PaperI.le:loop": [
+      "rigidity/loops",
+      "lem"
+    ],
+    "PaperI.co:strict": [
+      "rigidity/loops",
+      "cor"
+    ],
+    "PaperI.pr:trace": [
+      "rigidity/trace",
+      "prop"
+    ],
+    "PaperI.le:short": [
+      "rigidity/transport",
+      "lem"
+    ],
+    "PaperI.pr:positive": [
+      "rigidity/transport",
+      "prop"
+    ],
+    "PaperI.le:equal": [
+      "rigidity/transport",
+      "lem"
+    ],
+    "PaperI.pr:commute": [
+      "rigidity/transport",
+      "prop"
+    ],
+    "PaperI.th:diag": [
+      "rigidity/hessian",
+      "thm"
+    ],
+    "PaperI.pr:pair": [
+      "rigidity/heat",
+      "prop"
+    ],
+    "PaperI.th:class": [
+      "rigidity/heat",
+      "thm"
+    ],
+    "PaperI.th:common": [
+      "rigidity/kernel",
+      "thm"
+    ],
+    "PaperI.le:rectangle": [
+      "rigidity/kernel",
+      "lem"
+    ],
+    "PaperI.th:third": [
+      "rigidity/exterior",
+      "thm"
+    ],
+    "PaperI.le:rowkernel": [
+      "rigidity/exterior",
+      "lem"
+    ],
+    "PaperI.le:cycle": [
+      "rigidity/lift",
+      "lem"
+    ],
+    "PaperI.th:moving": [
+      "rigidity/moving",
+      "thm"
+    ],
+    "PaperI.le:fixedflag": [
+      "rigidity/moving",
+      "lem"
+    ],
+    "PaperI.le:ordered": [
+      "rigidity/moving",
+      "lem"
+    ],
+    "PaperI.th:threshold": [
+      "rigidity/threshold",
+      "thm"
+    ],
+    "PaperI.le:pairing": [
+      "rigidity/threshold",
+      "lem"
+    ],
+    "PaperI.pr:simultaneous": [
+      "rigidity/ambiguity",
+      "prop"
+    ],
+    "PaperI.th:ambiguity": [
+      "rigidity/ambiguity",
+      "thm"
+    ],
+    "PaperI.th:allchoices": [
+      "rigidity/ambiguity",
+      "thm"
+    ],
+    "PaperII.aff:main": [
+      "affinity/introduction",
+      "mainresult"
+    ],
+    "PaperII.intro:translation": [
+      "affinity/introduction",
+      "mainresult"
+    ],
+    "PaperII.intro:energy": [
+      "affinity/introduction",
+      "mainresult"
+    ],
+    "PaperII.intro:relations": [
+      "affinity/introduction",
+      "mainresult"
+    ],
+    "PaperII.red:module": [
+      "affinity/reduction",
+      "lem"
+    ],
+    "PaperII.red:gradient": [
+      "affinity/reduction",
+      "lem"
+    ],
+    "PaperII.prin:liouville": [
+      "affinity/reduction",
+      "prop"
+    ],
+    "PaperII.red:normal": [
+      "affinity/reduction",
+      "lem"
+    ],
+    "PaperII.red:shift": [
+      "affinity/reduction",
+      "lem"
+    ],
+    "PaperII.red:minimal": [
+      "affinity/reduction",
+      "prop"
+    ],
+    "PaperII.red:closed": [
+      "affinity/reduction",
+      "lem"
+    ],
+    "PaperII.red:cofactor": [
+      "affinity/reduction",
+      "lem"
+    ],
+    "PaperII.red:orientation": [
+      "affinity/reduction",
+      "lem"
+    ],
+    "PaperII.red:energy": [
+      "affinity/reduction",
+      "thm"
+    ],
+    "PaperII.red:normalenergy": [
+      "affinity/reduction",
+      "cor"
+    ],
+    "PaperII.red:roots": [
+      "affinity/reduction",
+      "lem"
+    ],
+    "PaperII.red:orbit": [
+      "affinity/reduction",
+      "lem"
+    ],
+    "PaperII.red:ray": [
+      "affinity/reduction",
+      "lem"
+    ],
+    "PaperII.red:test": [
+      "affinity/reduction",
+      "prop"
+    ],
+    "PaperII.prin:highest": [
+      "affinity/reduction",
+      "cor"
+    ],
+    "PaperII.red:euler": [
+      "affinity/reduction",
+      "lem"
+    ],
+    "PaperII.red:top": [
+      "affinity/reduction",
+      "cor"
+    ],
+    "PaperII.red:face": [
+      "affinity/reduction",
+      "prop"
+    ],
+    "PaperII.red:retract": [
+      "affinity/reduction",
+      "lem"
+    ],
+    "PaperII.red:parity": [
+      "affinity/reduction",
+      "lem"
+    ],
+    "PaperII.red:two": [
+      "affinity/reduction",
+      "lem"
+    ],
+    "PaperII.red:compact": [
+      "affinity/reduction",
+      "prop"
+    ],
+    "PaperII.red:relation": [
+      "affinity/reduction",
+      "lem"
+    ],
+    "PaperII.mult:leaf": [
+      "affinity/reduction",
+      "lem"
+    ],
+    "PaperII.red:graph": [
+      "affinity/reduction",
+      "lem"
+    ],
+    "PaperII.red:span": [
+      "affinity/reduction",
+      "prop"
+    ],
+    "PaperII.mult:metric": [
+      "affinity/metric",
+      "lem"
+    ],
+    "PaperII.mult:root": [
+      "affinity/roots",
+      "lem"
+    ],
+    "PaperII.common:edge": [
+      "affinity/roots",
+      "lem"
+    ],
+    "PaperII.common:path": [
+      "affinity/roots",
+      "lem"
+    ],
+    "PaperII.prin:parallel": [
+      "affinity/branches",
+      "lem"
+    ],
+    "PaperII.prin:gauss": [
+      "affinity/branches",
+      "prop"
+    ],
+    "PaperII.red:moment": [
+      "affinity/branches",
+      "prop"
+    ],
+    "PaperII.red:separate": [
+      "affinity/branches",
+      "lem"
+    ],
+    "PaperII.red:extension": [
+      "affinity/branches",
+      "lem"
+    ],
+    "PaperII.red:planes": [
+      "affinity/branches",
+      "lem"
+    ],
+    "PaperII.red:rows": [
+      "affinity/branches",
+      "prop"
+    ],
+    "PaperII.red:reduction": [
+      "affinity/branches",
+      "thm"
+    ],
+    "PaperII.flux:div": [
+      "affinity/flux",
+      "lem"
+    ],
+    "PaperII.flux:separate": [
+      "affinity/flux",
+      "prop"
+    ],
+    "PaperII.mult:plane": [
+      "affinity/highest",
+      "lem"
+    ],
+    "PaperII.mult:complex": [
+      "affinity/highest",
+      "lem"
+    ],
+    "PaperII.mult:multiple": [
+      "affinity/highest",
+      "thm"
+    ],
+    "PaperII.mult:membership": [
+      "affinity/multiple",
+      "lem"
+    ],
+    "PaperII.mult:projection": [
+      "affinity/multiple",
+      "prop"
+    ],
+    "PaperII.mult:wall": [
+      "affinity/multiple",
+      "prop"
+    ],
+    "PaperII.mult:proper": [
+      "affinity/multiple",
+      "lem"
+    ],
+    "PaperII.mult:path": [
+      "affinity/multiple",
+      "prop"
+    ],
+    "PaperII.mult:rotation": [
+      "affinity/multiple",
+      "lem"
+    ],
+    "PaperII.mult:neutral": [
+      "affinity/multiple",
+      "lem"
+    ],
+    "PaperII.mult:simple": [
+      "affinity/multiple",
+      "thm"
+    ],
+    "PaperII.split:root": [
+      "affinity/split",
+      "lem"
+    ],
+    "PaperII.split:layers": [
+      "affinity/split",
+      "prop"
+    ],
+    "PaperII.split:euler": [
+      "affinity/split",
+      "lem"
+    ],
+    "PaperII.split:chain": [
+      "affinity/split",
+      "lem"
+    ],
+    "PaperII.split:q2": [
+      "affinity/split",
+      "prop"
+    ],
+    "PaperII.split:quartic": [
+      "affinity/split",
+      "lem"
+    ],
+    "PaperII.split:enlarged": [
+      "affinity/split",
+      "lem"
+    ],
+    "PaperII.split:one": [
+      "affinity/split",
+      "prop"
+    ],
+    "PaperII.split:sign": [
+      "affinity/split",
+      "lem"
+    ],
+    "PaperII.split:five": [
+      "affinity/split",
+      "prop"
+    ],
+    "PaperII.split:volumes": [
+      "affinity/split",
+      "prop"
+    ],
+    "PaperII.split:final": [
+      "affinity/split",
+      "thm"
+    ],
+    "PaperII.short:translations": [
+      "affinity/leaves",
+      "lem"
+    ],
+    "PaperII.short:endleaf": [
+      "affinity/leaves",
+      "lem"
+    ],
+    "PaperII.short:line": [
+      "affinity/commuting-pair",
+      "thm"
+    ],
+    "PaperII.short:face": [
+      "affinity/walls",
+      "thm"
+    ],
+    "PaperII.short:marks": [
+      "affinity/walls",
+      "cor"
+    ],
+    "PaperII.short:splitform": [
+      "affinity/multiplicity",
+      "prop"
+    ],
+    "PaperII.sym:loss": [
+      "affinity/symboltest",
+      "thm"
+    ],
+    "PaperII.short:relation": [
+      "affinity/loss",
+      "thm"
+    ],
+    "PaperII.short:euler": [
+      "affinity/rankone",
+      "lem"
+    ]
+  },
+  "citations": {
+    "Gromov": [
+      [
+        "rigidity/introduction",
+        "Main theorem"
+      ]
+    ],
+    "Pansu83": [
+      [
+        "rigidity/introduction",
+        "(10)"
+      ]
+    ],
+    "Breuillard": [
+      [
+        "rigidity/introduction",
+        "Theorem 1.4 and Corollary 1.9"
+      ]
+    ],
+    "Pansu": [
+      [
+        "rigidity/introduction",
+        "Theorems 2 and 3 and \\S5"
+      ],
+      [
+        "rigidity/geometry",
+        "Theorem 2"
+      ],
+      [
+        "affinity/introduction",
+        "Theorem 2"
+      ],
+      [
+        "affinity/reduction",
+        "Theorem 2"
+      ]
+    ],
+    "LPT": [
+      [
+        "rigidity/introduction",
+        "Theorem A and \\S10"
+      ]
+    ],
+    "Sauer": [
+      [
+        "rigidity/introduction",
+        "Theorem 1.5"
+      ]
+    ],
+    "GK": [
+      [
+        "rigidity/introduction",
+        "Corollary C"
+      ]
+    ],
+    "AY": [
+      [
+        "rigidity/introduction",
+        "Theorems 1.1 and 1.3"
+      ],
+      [
+        "rigidity/hull",
+        "Theorem 7.4, Definition 7.6 and the proof of Theorem 1.3"
+      ]
+    ],
+    "MST": [
+      [
+        "rigidity/introduction",
+        "Theorems B and C"
+      ]
+    ],
+    "Das": [
+      [
+        "rigidity/introduction",
+        "version 1, Theorems 1.1 and 1.2"
+      ]
+    ],
+    "CdH": [
+      [
+        "rigidity/introduction",
+        "Example 5.C.7(4)"
+      ],
+      [
+        "rigidity/flag",
+        "Remark 2.E.13 and Theorem 2.E.16"
+      ]
+    ],
+    "DLT": [
+      [
+        "rigidity/introduction",
+        "Theorem 1.4"
+      ]
+    ],
+    "FR": [
+      [
+        "rigidity/estimates",
+        "Theorem 2.8"
+      ]
+    ],
+    "Coste": [
+      [
+        "rigidity/flag",
+        "Theorem 1.15 in the ICTP notes"
+      ]
+    ],
+    "BHT": [
+      [
+        "rigidity/examples",
+        "Theorem 1.6 in the preprint"
+      ]
+    ],
+    "Xie": [
+      [
+        "affinity/introduction",
+        "Theorem 1.1 and \\S3.4"
+      ]
+    ],
+    "OW": [
+      [
+        "affinity/introduction",
+        "Theorem 1.1"
+      ]
+    ],
+    "CO": [
+      [
+        "affinity/introduction",
+        "Corollary 5.2"
+      ]
+    ],
+    "Lelmi": [
+      [
+        "affinity/introduction",
+        "Theorem 1.1"
+      ]
+    ],
+    "KMXflag": [
+      [
+        "affinity/introduction",
+        "Theorem 1.3"
+      ]
+    ],
+    "KMXnr": [
+      [
+        "affinity/introduction",
+        "Theorem 1.2"
+      ]
+    ],
+    "KMX": [
+      [
+        "affinity/introduction",
+        "Theorems 4.2 and 4.5"
+      ],
+      [
+        "affinity/reduction",
+        "\\S5 and Theorem 6.1"
+      ]
+    ],
+    "Etingof": [
+      [
+        "affinity/introduction",
+        "\\S\\S19--26 and 30--32"
+      ]
+    ],
+    "Magnani": [
+      [
+        "affinity/flux",
+        "Theorem 4.4"
+      ]
+    ],
+    "KMXspectral": [
+      [
+        "affinity/symboltest",
+        "Theorem 1.1"
+      ]
+    ]
+  },
+  "bibliography": "c99081e6d6172665cd49d1a6c3e24217c169f59d5ec9acb5eb81064ba59a0a13"
+}
