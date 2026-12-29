@@ -30,9 +30,7 @@ variable {H M : Type*} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
     (h : F.Marked e S θ) (mom : ∀ t, PolyMoments μ (rep (θ t)))
     {U : Type*} [AddCommGroup U] [Module ℝ U] [FiniteDimensional ℝ U]
 variable {ι κ Λ : Type} [Fintype ι] [DecidableEq ι] [Nonempty ι] [Fintype κ] [Fintype Λ]
-universe w
-variable (FR : Heat.Input.{0,w})
-include Q C h mom FR
+include Q C h mom
 
 set_option maxHeartbeats 800000 in
 theorem physical (X : Axis ι κ Λ → L) {γ : ℝ} (hγ : γ ∈ Ico (0:ℝ) 1) :
@@ -62,7 +60,7 @@ theorem physical (X : Axis ι κ Λ → L) {γ : ℝ} (hγ : γ ∈ Ico (0:ℝ) 
   rw [eq] at hs
   obtain ⟨sys⟩ := hs
   have bound := inner_bounds (D := D) C h mom I V hn
-  refine impossible W v FR sys (fun l j =>
+  refine impossible W v sys (fun l j =>
     (power_on_letter C W v X lc (w := w l) j).mpr (bound.raw l _))
     (free_excluded C W v X lc (P := P) rad ex hx mx) hγ ?_
   rw [free_infima C W v X lc (fun l => Scalar.integral e S ((eta V.p θ).flip l))]

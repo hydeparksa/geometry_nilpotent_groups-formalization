@@ -27,9 +27,6 @@ variable {H M : Type*} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
     (hc : OnCompacts μ F.b) (one : ∀ ω, F.b 1 ω = 0)
 
 include Q C h mom reg b₀ b₁ cpt r₁ qi hc one
-universe w
-variable (FR : Heat.Input.{0,w})
-include FR
 variable {U : Type*} [AddCommGroup U] [Module ℝ U] [FiniteDimensional ℝ U]
 
 set_option maxHeartbeats 800000 in
@@ -45,12 +42,12 @@ theorem test_of_least :
   have act := hz.changed D h Q
   have hn := (Cocycle.concentrated_iff D I).mp hz.attained
   have poly := h.after_moments D C mom (hz.gauge h) (hz.twisted D h)
-  have central := (Upper.th_class Q C h mom reg b₀ b₁ cpt r₁ qi hc one FR I V least hz).central
+  have central := (Upper.th_class Q C h mom reg b₀ b₁ cpt r₁ qi hc one I V least hz).central
   refine ⟨central,fun z hz' hne => ?_⟩
   let P := Piece.standard (Detection.fourth_le I)
   obtain ⟨q,_,max,ne⟩ := separates V P central hz' hne
   obtain ⟨_,_,_,_,⟨n,⟨A⟩⟩,ins,_⟩ :=
-    inside_of_least Q C h mom reg b₀ b₁ cpt r₁ qi hc one FR I V least hz P q max
+    inside_of_least Q C h mom reg b₀ b₁ cpt r₁ qi hc one I V least hz P q max
   exact ⟨_,n,Exterior.lifted V (q.comp P.p) A (kills_fourth P q),ne,
     kernel_powers Q C act poly I V hn (q.comp P.p) (kills_fourth P q) A ins⟩
 

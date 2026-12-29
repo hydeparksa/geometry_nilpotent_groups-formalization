@@ -5,7 +5,7 @@ For the statements on simply connected Lie groups, start with
 [Main.classification](QINilpotent/PaperI/SimplyConnected/Classification.lean),
 [Main.first](QINilpotent/PaperII/SimplyConnected/First.lean) and
 [Main.second](QINilpotent/PaperII/SimplyConnected/Second.lean).
-Only the first of these three statements uses the [explicit heat hypothesis](EXTERNAL_RESULTS.md).
+All three are proved without an external theorem hypothesis. The [direct estimate](HEAT-ESTIMATE.md) supplies the two analytic inputs to the classification.
 
 The 59 statements of Paper I and the original 73 of Paper II have Lean counterparts.
 The four statements extracted in Paper II on 29 December have audit entries
@@ -978,13 +978,17 @@ allows a shorter compactness argument, recorded in [REPAIRS](REPAIRS.md).
 
 * [Transfer.listchange and listchange_zero](QINilpotent/PaperI/ListChange/Theorem.lean) prove le:listchange for intertwining homomorphisms, with arbitrary finite lists of differential terms at each scale. High estimates allow a sufficiently long prefix. Bounds on arbitrary compact tests pass directly.
 
+* [Energy.fixed_rows](QINilpotent/PaperI/EstimateEnergy/Fixed.lean) gives the estimate used in the classification. Both applications have a time derivative and every auxiliary direction has a second derivative estimate. The [proof](HEAT-ESTIMATE.md) uses local averages, cancellation and nested balls. [Energy.trace_on_list and Energy.drift_on_list](QINilpotent/PaperI/EstimateEnergy/Potentials.lean) give the cases used in [§11](QINilpotent/PaperI/TraceHeat/Inversion.lean) and [§14](QINilpotent/PaperI/UpperInversion/Theorem.lean).
+
+The following more general inversion and time-letter theorems retain an explicit heat kernel hypothesis.
+
 * [Heat.inversion_positive](QINilpotent/PaperI/HeatSymmetry/Theorem.lean) gives le:heat for any real word expression of a homogeneous positive Rockland operator. The imaginary part of the quadratic form gives symmetry on compact tests. [Matrix coefficients near the identity](QINilpotent/PaperI/HeatSymmetry/Coefficient.lean) show that symmetrising the word expression preserves the action on smooth vectors in every unitary representation.
 
 * [Heat.inversion_random](QINilpotent/PaperI/HeatRandom/Theorem.lean) proves le:heat with [one explicit journal input](EXTERNAL_RESULTS.md). The distribution is weakly measurable and has fixed finite Schwartz order with an almost surely finite random bound. The statement takes the supremum over tests outside the moment norm on both sides. [Uniform.raw_high and Uniform.outside_of_raw](QINilpotent/PaperI/AuditUniform/Theorem.lean) justify the change to simultaneous inequalities. The proof of [localisation](QINilpotent/PaperI/HeatRandom/Localise.lean) avoids any moment condition on non-cancelling tests.
 
 * [Heat.inversion and Heat.inversion_scaled](QINilpotent/PaperI/EstimateFR/Inversion.lean) give the versions for families represented in \(L^2\), as used later in the paper. The normalisation in [scaled](QINilpotent/PaperI/EstimateRaw/Scale.lean) is \(\alpha=q^J>0\) for any height \(J\). The scale ratio \(q>1\) may be a root of two. The positive-time heat equation for convolutions, passage to Schwartz tests and summation over scales are proved in Lean.
 
-* [Heat.input_iff](QINilpotent/PaperI/HeatHaar/Theorem.lean) reduces the classification's input to non-trivial groups with Lebesgue measure in an adapted basis. The [universe of the representation spaces](QINilpotent/PaperI/HeatRepresentations/Theorem.lean) is immaterial.
+* [Heat.input_iff](QINilpotent/PaperI/HeatHaar/Theorem.lean) reduces the supplementary heat input to non-trivial groups with Lebesgue measure in an adapted basis. The [universe of the representation spaces](QINilpotent/PaperI/HeatRepresentations/Theorem.lean) is immaterial.
 
 * [Heat.time_letter_random](QINilpotent/PaperI/AuditTime/Fixed.lean) and [Heat.Drift.time_letter_random](QINilpotent/PaperI/AuditTime/Theorem.lean) prove co:time on random distributions with the pointwise-in-test inequalities of the manuscript.
 
@@ -1224,7 +1228,7 @@ allows a shorter compactness argument, recorded in [REPAIRS](REPAIRS.md).
 
 * [Upper.scalar_results](QINilpotent/PaperI/UpperScalar/Theorem.lean) connects the transport conclusion directly to th:diag, the hidden powers and all the scalar inputs of §15. The new diagonal basis may have a different definite direction. The sum of squares proves definiteness on that direction and the exclusion in §12 applies to every such direction.
 
-* [Traces.pr_trace](QINilpotent/PaperI/TraceZero/Theorem.lean) gives pr:trace. The heat equation is applied on the free list with a clock of weight two, allowing the marking of the clock to vanish. See [the positive gain](QINilpotent/PaperI/TracePositive/Theorem.lean), [the closing estimate](QINilpotent/PaperI/TraceCloser/Theorem.lean) and [the zero gain case](QINilpotent/PaperI/TraceZero/Equation.lean). [Traces.trace_bounds](QINilpotent/PaperI/TraceZero/Transport.lean) supplies the §12 input simultaneously for the required rows. Both statements retain the single published heat-kernel input documented in [EXTERNAL_RESULTS.md](EXTERNAL_RESULTS.md).
+* [Traces.pr_trace](QINilpotent/PaperI/TraceZero/Theorem.lean) gives pr:trace. The heat equation is applied on the free list with a clock of weight two, allowing the marking of the clock to vanish. See [the positive gain](QINilpotent/PaperI/TracePositive/Theorem.lean), [the closing estimate](QINilpotent/PaperI/TraceCloser/Theorem.lean) and [the zero gain case](QINilpotent/PaperI/TraceZero/Equation.lean). [Traces.trace_bounds](QINilpotent/PaperI/TraceZero/Transport.lean) supplies the §12 input simultaneously for the required rows. Both statements use [Energy.trace_on_list](QINilpotent/PaperI/EstimateEnergy/Potentials.lean) via [Traces.inversion](QINilpotent/PaperI/TraceHeat/Inversion.lean).
 
 ### §14, the class of the discrepancy ideal
 
@@ -1241,7 +1245,7 @@ allows a shorter compactness argument, recorded in [REPAIRS](REPAIRS.md).
 
 * [IntegralList.invert](QINilpotent/PaperI/UpperInversion/Theorem.lean) treats the second choice of the clock. [Trial.slopes](QINilpotent/PaperI/UpperPreliminary/Theorem.lean) constructs the list-invariant coefficients. [Slopes.difference](QINilpotent/PaperI/UpperCorrection/Difference.lean) subtracts the drift on the right interval. [Slopes.estimate](QINilpotent/PaperI/UpperCorrection/Estimate.lean) applies replacement also at the bottom height. [Trial.drift_time](QINilpotent/PaperI/UpperHeat/Time.lean) and [Trial.improvement](QINilpotent/PaperI/UpperHeat/Theorem.lean) complete the analytic argument.
 
-* [Upper.pr_pair](QINilpotent/PaperI/UpperPair/Theorem.lean) proves the pairing proposition for any first section of the least realised ideal. [Upper.th_class](QINilpotent/PaperI/UpperPair/Class.lean) gives the span, centrality in the ambient algebra and \(N_4=0\). Both are proved from the stationary and geometric hypotheses with the single explicit heat-kernel input in [EXTERNAL_RESULTS.md](EXTERNAL_RESULTS.md). The Lean axiom report for both contains only the three standard dependencies.
+* [Upper.pr_pair](QINilpotent/PaperI/UpperPair/Theorem.lean) proves the pairing proposition for any first section of the least realised ideal. [Upper.th_class](QINilpotent/PaperI/UpperPair/Class.lean) gives the span, centrality in the ambient algebra and \(N_4=0\). The [direct estimate with drift](QINilpotent/PaperI/UpperInversion/Theorem.lean) supplies the analytic step in both proofs. The Lean axiom report for both contains only the three standard dependencies.
 
 ### §15, the common kernel
 
@@ -1282,7 +1286,7 @@ allows a shorter compactness argument, recorded in [REPAIRS](REPAIRS.md).
 ### §§1 and 17, the main conclusions
 
 * [Cocycle.Marked.intro_ideal](QINilpotent/PaperI/MarkedConclusion/Ideal.lean) proves existence of the least attained ideal, centrality of its third term and vanishing of the fourth. [Cocycle.Marked.th_main](QINilpotent/PaperI/MarkedConclusion/Theorem.lean) proves marked rigidity for the stationary data with common word bounds, uniform first derivatives and moment control, for every common cut sequence, every allowed pair of layer projections and every common linear extension of the limit.
-* [Cocycle.Rigidity.isomorphism](QINilpotent/PaperI/Classification/Forget.lean) selects one common extension and [Scaling.integrate](QINilpotent/PaperI/Classification/Graph.lean) exponentiates the graph. [Scaling.iso_of_word](QINilpotent/PaperI/Classification/Forward.lean) starts with a single based quasi-isometry. [Scaling.classification](QINilpotent/PaperI/Classification/Theorem.lean) proves both implications in global exponential coordinates, for arbitrary initial maps and left invariant distances satisfying subdivision. This includes [Riemannian distances](QINilpotent/PaperI/CoarseMetric/Riemannian.lean). [The converse](QINilpotent/PaperI/Classification/Reverse.lean) uses compactness of the unit ball. The only external input is the stated [heat kernel theorem](EXTERNAL_RESULTS.md). The group data are the exponential charts and central filtrations of the project.
+* [Cocycle.Rigidity.isomorphism](QINilpotent/PaperI/Classification/Forget.lean) selects one common extension and [Scaling.integrate](QINilpotent/PaperI/Classification/Graph.lean) exponentiates the graph. [Scaling.iso_of_word](QINilpotent/PaperI/Classification/Forward.lean) starts with a single based quasi-isometry. [Scaling.classification](QINilpotent/PaperI/Classification/Theorem.lean) proves both implications in global exponential coordinates, for arbitrary initial maps and left invariant distances satisfying subdivision. This includes [Riemannian distances](QINilpotent/PaperI/CoarseMetric/Riemannian.lean). [The converse](QINilpotent/PaperI/Classification/Reverse.lean) uses compactness of the unit ball. The proof uses the [direct estimates](HEAT-ESTIMATE.md). The group data are the exponential charts and central filtrations of the project.
 
 * [Scaling.riemannian_hull](QINilpotent/PaperI/AuditModel/Theorem.lean) produces a smooth representative at bounded distance and an ergodic hull whose range is precisely the compact closure of its rebasing orbit. [RegularHull.marked_rigidity](QINilpotent/PaperI/AuditCuts/Theorem.lean) works with the prescribed orthogonal projections on scalar functions and one linear extension of the limit for every row of the integral. [RegularHull.least_discrepancy](QINilpotent/PaperI/AuditGauge/Theorem.lean) uses weak derivatives tested by integration by parts. The [classification](QINilpotent/PaperI/SimplyConnected/Classification.lean) starts with the simply connected Riemannian Lie groups themselves. [Main.nilpotence](QINilpotent/PaperI/SimplyConnected/Lie.lean) proves equivalence of the two nilpotence hypotheses under the manifold hypotheses.
 
@@ -1349,4 +1353,4 @@ allows a shorter compactness argument, recorded in [REPAIRS](REPAIRS.md).
 Run `python3 check.py` from this directory. Add `--replay` to check the proof
 terms and their library dependencies again in a fresh kernel. The [inventory](inventory.json)
 records which version of each statement is being compared. The [external result
-register](EXTERNAL_RESULTS.md) gives the precise scope and use of the heat hypothesis.
+register](EXTERNAL_RESULTS.md) lists the separate conditional theorems.

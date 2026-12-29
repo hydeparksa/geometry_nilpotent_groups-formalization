@@ -25,8 +25,6 @@ variable [IsIsometricSMul H H] [IsTopologicalGroup H] [FiniteDimensional ℝ M]
     [FiniteDimensional ℝ L] [IsIsometricSMul G G] [IsTopologicalGroup G] {c : ℕ}
     (C : CentralFiltration e c)
     (u : Subdivision G) (v : Subdivision H)
-universe w
-variable (FR : Estimates.Heat.Input.{0,w})
 
 omit [IsIsometricSMul H H] [IsTopologicalGroup H] [FiniteDimensional ℝ M]
     [IsIsometricSMul G G] in
@@ -34,7 +32,7 @@ include C in
 theorem projections : ∃ P, ScalarCuts e T.shift.koopman P :=
   exists_scalarCuts C T.shift.stationary T.strong
 
-include C D u v FR in
+include C D u v in
 theorem marked_rigidity (hP : ScalarCuts e T.shift.koopman P)
     (p : M →ₗ[ℝ] V) (q : M →ₗ[ℝ] W)
     (onto : Function.Surjective p) (ker : p.ker = series D 1)
@@ -51,7 +49,7 @@ theorem marked_rigidity (hP : ScalarCuts e T.shift.koopman P)
         ∃ B : L ≃ₗ⁅ℝ⁆ M, (∀ a, p (B a) = T.firstMark p a) ∧
           ∀ a (f : W →ₗ[ℝ] ℝ), f (q (B a)) = F ⟨_,dom a f⟩ := by
   let O := ordinary_of_maps D p q γ br onto ker
-  obtain ⟨θ,eq,_,h⟩ := T.th_main (V := V) (W := W) v D C u FR
+  obtain ⟨θ,eq,_,h⟩ := T.th_main (V := V) (W := W) v D C u
   obtain ⟨hz,k⟩ := h _ (hP.common T.shift.stationary C.smooth) O onto
     (fun y hy => by rw [← ker]; exact hy)
   refine ⟨?_,?_⟩

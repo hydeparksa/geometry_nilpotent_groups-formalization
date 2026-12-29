@@ -33,9 +33,6 @@ variable {H M : Type*} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
     (hc : OnCompacts μ F.b) (one : ∀ ω, F.b 1 ω = 0)
 
 include Q C h mom reg b₀ b₁ cpt r₁ qi hc one
-universe w
-variable (FR : Heat.Input.{0,w})
-include FR
 
 variable {P : ℕ → Space S} (hP : Common e P)
     (Λ : (ℕ → ℝ) →ₗ[ℝ] ℝ) (correct : ∀ t a, Tendsto t atTop (𝓝 a) → Λ t = a)
@@ -66,7 +63,7 @@ theorem Cocycle.Marked.specified_lift (s : L →ₗ[ℝ] Chains L)
   intro _ _ _ _ _ I V T least hz mc hn
   have poly := h.after_moments D C mom (hz.gauge h) (hz.twisted D h)
   have scalar := eta_moments D poly V.p
-  obtain ⟨central,win⟩ := windows_of_least Q C h mom reg b₀ b₁ cpt r₁ qi hc one FR
+  obtain ⟨central,win⟩ := windows_of_least Q C h mom reg b₀ b₁ cpt r₁ qi hc one
     I V least hz (Piece.standard (Detection.fourth_le I))
   let R := h.acts.spatial.fourthAction h.strong
   have det := detection h.acts.spatial h.strong h.stationary C mc hn

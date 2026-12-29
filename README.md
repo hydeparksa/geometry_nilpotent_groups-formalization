@@ -1,10 +1,100 @@
-# Formalisation of nilpotent rigidity
+# Geometry of nilpotent Lie groups
 
-This Lean project accompanies the [two research drafts](https://github.com/hydeparksa/qi-nilpotent-current/blob/bb97c54b92a83c9cea6749321f6a1b0b9a5e8959/final-paper/README.md).
-Start with the three entry points below. The underlying groups are finite-dimensional
-real Lie groups. The [existence of global exponential coordinates](QINilpotent/Common/ManifoldLift/Theorem.lean)
-and the [comparison of Lie brackets](QINilpotent/Common/ManifoldBracket/Comparison.lean)
-are proved in the project.
+**Roman Sauer** · [Lean 4](lean-toolchain) · [Mathlib](lake-manifest.json) · [Apache 2.0](LICENSE)
+
+How much of a nilpotent Lie group can one recover from its metric? The
+[two manuscripts](https://github.com/hydeparksa/qi-nilpotent-current/blob/bb97c54b92a83c9cea6749321f6a1b0b9a5e8959/final-paper/README.md)
+ask this at two different scales. Paper I asks whether a quasi-isometry
+determines the group up to isomorphism. Paper II asks when the metric
+determines the form of **every** bilipschitz self-map. Its first proof
+supplies a rigidity theorem used in Paper I.
+
+All three proofs use only Lean's standard logical axioms. The [verification record](VERIFICATION.md) gives the checks and their scope.
+
+| Result | Statement | Proof entry point |
+| --- | --- | --- |
+| I · Quasi-isometric classification | [`classification`](Challenge.lean#L38) | [`Main.classification`](QINilpotent/PaperI/SimplyConnected/Classification.lean#L31) |
+| II · Global affinity by volume comparison | [`affinityFirst`](Challenge.lean#L127) | [`Main.first`](QINilpotent/PaperII/SimplyConnected/First.lean) |
+| II · Global affinity by defining relations | [`affinitySecond`](Challenge.lean#L133) | [`Main.second`](QINilpotent/PaperII/SimplyConnected/Second.lean) |
+
+## Start here, even without Lean
+
+Open [Challenge.lean](Challenge.lean) in your browser. It contains all three
+statements. The proof library is separate. You need no access to the
+manuscript repository to read the statements or verify the proofs.
+
+### Paper I · Quasi-isometric classification
+
+Two simply connected nilpotent real Lie groups with left-invariant
+Riemannian distances are **quasi-isometric if and only if they are
+isomorphic as Lie groups**.
+
+The first theorem in [Challenge.lean](Challenge.lean#L38) spells out
+both sides. On the left, a map $f$ satisfies
+
+$$
+ K^{-1}d(x,y)-c\le d(f(x),f(y))\le Kd(x,y)+c
+$$
+
+for all $x,y$, and every point of the target lies within distance $R$ of
+its image. The constants satisfy $K\ge1$ and $c,R\ge0$. On the right,
+`G ≃* H` denotes a group isomorphism. The next two conditions require
+smoothness of the isomorphism and its inverse. Each side has its own
+existential quantifier. There is no claim that the given quasi-isometry
+stays at bounded distance from an isomorphism.
+
+### Paper II · Global affinity
+
+Let $G$ be a simply connected Carnot group. Choose any norm on its first
+layer $V_1$ and use the associated horizontal length distance. Suppose that
+
+$$
+\{v\in V_1 : [v,V_2]=0\}=\{0\}.
+$$
+
+Then **every bilipschitz embedding** $F\colon G\to G$ **is affine**. More
+precisely, $F(g)=F(1)U(g)$ for a graded Lie group automorphism $U$. In
+particular, $F$ is onto.
+
+Here is how to recognise that statement in the file.
+
+1. `Stratification` describes the grading. Lean counts from zero, so
+   `W 0` is the horizontal layer and `W 1` is the second layer. The map
+   `j` identifies the normed space `V` with the horizontal layer.
+2. `HorizontalArc` and `cc` define the distance by taking the infimum of
+   horizontal lengths. The two inequalities in `Bilipschitz` concern
+   distances between pairs of points. There is no surjectivity hypothesis.
+3. At the end of the file, `hs` is the displayed bracket condition.
+   Read `∀` as “for every”, `∃` as “there exists” and `→` as “implies”.
+   The conclusion `Rigid` quantifies over all such maps. Unfold `Affine`
+   to see the formula for $F$, the smooth inverse of $U$ and the action
+   of its differential on every layer.
+
+[Solution.lean](Solution.lean) points from all three statements to the actual
+proofs. The three `sorry` placeholders in the separate challenge are deliberate.
+The solution imports only the proof library. Comparator compares the two
+environments and checks the proofs against the challenge.
+
+### Where the heat kernel enters the manuscripts
+
+Paper I invokes Fischer and Ruzhansky's heat kernel theorem to prove a
+general inversion lemma. **All three main Lean proofs are independent
+of that theorem.** For the two applications, the formalisation gives a
+[direct proof](HEAT-ESTIMATE.md) using local averages and cancellation.
+Read [the two estimates on potentials](QINilpotent/PaperI/EstimateEnergy/Potentials.lean)
+to see the exact hypotheses.
+
+The [register](EXTERNAL_RESULTS.md) identifies the supplementary results
+that still take an explicit heat kernel hypothesis. These include the
+general inversion lemma and the version allowing arbitrary positive
+powers of auxiliary derivatives. The project does not prove the general
+Fischer–Ruzhansky theorem.
+
+## A guide to the proofs
+
+Both papers work with finite-dimensional real Lie groups. The project proves
+the [existence of global exponential coordinates](QINilpotent/Common/ManifoldLift/Theorem.lean)
+and the [comparison of Lie brackets](QINilpotent/Common/ManifoldBracket/Comparison.lean).
 
 ### Paper I
 
@@ -18,9 +108,7 @@ When the distances are already given,
 says that two simply connected nilpotent Lie groups with left-invariant Riemannian
 distances are quasi-isometric if and only if they are smoothly isomorphic as
 Lie groups. [Main.lie_classification](QINilpotent/PaperI/SimplyConnected/Lie.lean)
-takes nilpotence of the tangent Lie algebras as hypothesis. All these formulations
-retain **one explicit external hypothesis**, the [heat kernel theorem of Fischer
-and Ruzhansky](EXTERNAL_RESULTS.md). The reverse implication is proved independently. The [normalisation lemma](QINilpotent/PaperI/HeatHaar/Theorem.lean) reduces the heat input to non-trivial groups with Lebesgue measure in an adapted basis.
+takes nilpotence of the tangent Lie algebras as hypothesis. The reverse implication is proved independently.
 
 The forward proof passes from a single quasi-isometry to a
 [smooth ergodic hull](QINilpotent/PaperI/TangentHull/Existence.lean).
@@ -80,11 +168,13 @@ the [proof changes](REPAIRS.md) by source location and links each proposed
 passage to its mathematical justification. The [two statement changes](revisions/statements.patch)
 are separate from the proposed clarifications in [Paper I](revisions/paper-i.patch)
 and [Paper II](revisions/paper-ii.patch). The revised manuscripts incorporate all three sets of changes.
-The Paper I reading copy (`output/pdf/qi-rigidity-review.pdf`) and
+The optional Paper I reading copy (`output/pdf/qi-rigidity-review.pdf`) and
 Paper II reading copy (`output/pdf/carnot-affinity-review.pdf`) show the
 initial proposals against the 26 December text, before further simplification.
 
 ## Reproducing the checks
+
+### Building the library and auditing the statements
 
 Use [Elan](https://lean-lang.org/install/manual/) and run these commands from this directory.
 The toolchain file selects Lean 4.37.1 and the manifest fixes Mathlib and its dependencies.
@@ -109,8 +199,8 @@ The optional historical preview also uses this variable and requires the
 manuscript repository's Git history. Access to that repository is unnecessary
 for the Lean build and standalone audit.
 
-The verification script builds the root
-module. It also checks that each label occurs exactly once in the audit
+The verification script builds the root module and the solution.
+It checks that each label occurs exactly once in the audit
 for its paper, that its TeX source link points to the label and that each
 theorem link in the tables points to a public Lean theorem in the named
 module. The status column identifies rows citing a theorem with the external
@@ -126,9 +216,10 @@ the volume comparison on the final five diagrams. The check of actual proof term
 both types and bodies. It compares the types of the two affinity theorems
 for equality. It checks that the first proof uses its volume argument and
 the second uses its own wall estimates and relation descent. Both the
-classification and marked rigidity use the first proof and the heat input
-via the trace estimates of §11 and inversion of the equation with drift in
-§14. Further checks trace the least discrepancy ideal to the weak
+classification and marked rigidity use the first proof. Their proof terms
+must reach the direct estimates through the trace argument of §11 and
+the equation with drift in §14. The audit rejects a dependence on any
+theorem with a heat kernel premise. Further checks trace the least discrepancy ideal to the weak
 gauge formulation, the moving theorem to the comparison of smoothings
 and the construction of the hull to the comparison of topologies.
 Neither the hull construction nor the positive threshold estimate
@@ -141,7 +232,8 @@ python3 check.py --list-heat
 python3 check.py --replay
 ```
 
-The first lists theorem types that mention the heat hypothesis explicitly.
+The first lists supplementary theorems with an explicit heat hypothesis.
+An axiom check alone would miss such a premise.
 The ordinary check compares the list with the [register](EXTERNAL_RESULTS.md)
 and verifies that every project declaration using such a theorem displays
 the same input in its type.
@@ -152,6 +244,45 @@ build. The separate axiom check still covers private declarations and
 compiler-generated helpers. The compiler's indexing primitives and partial
 recursive code are outside the kernel replay. The check rejects any dependency
 of a logical declaration on such code.
+
+### Inspecting the results in Lean
+
+With the Lean extension for VS Code, open the repository folder and
+then [Solution.lean](Solution.lean). Follow a theorem name with **Go to
+Definition** to read the next step. To inspect the exported results
+yourself, open a fresh Lean file in the project after the build and enter
+
+```lean
+import Solution
+
+#check NilpotentGeometry.classification
+#print axioms NilpotentGeometry.classification
+#print axioms NilpotentGeometry.affinityFirst
+#print axioms NilpotentGeometry.affinitySecond
+```
+
+The first command after the import shows the full classification statement.
+The three axiom reports should each contain exactly `propext`,
+`Classical.choice` and `Quot.sound`.
+
+### Checking the three main proofs with Comparator
+
+After the first build, run the following in a POSIX shell with the
+[Lean Comparator](https://github.com/leanprover/comparator) tools installed.
+
+```sh
+lake build Solution
+PATH="$(lean --print-prefix)/bin:$PATH" lake comparator --json
+```
+
+The theorem names are `NilpotentGeometry.classification`,
+`NilpotentGeometry.affinityFirst` and
+`NilpotentGeometry.affinitySecond`. The [configuration](comparator.json)
+requests Lean and NanoDa. [formalization.yaml](formalization.yaml) records
+the mathematical sources, authorship, automation and scope of the comparison.
+The [Palomar submission guide](https://palomar-registry.org/how-to-submit)
+describes the separate registry checks. Local verification does not
+constitute registration.
 
 ## Reading the sources
 
@@ -171,3 +302,11 @@ reductions between both proofs. Theorems A and B now supply
 The project uses the manuscript labels in source comments. Paper I §17 is
 also a useful entry point for readers interested in the role of the common
 linear extension.
+
+## Authorship and licence
+
+Roman Sauer directed the research and maintains this project. OpenAI Codex
+agents contributed to the mathematics, formalisation, review and verification
+tools. Claude suggested revisions to the manuscript exposition. Details and
+limitations of this record appear in [formalization.yaml](formalization.yaml).
+The project is distributed under the [Apache License 2.0](LICENSE).

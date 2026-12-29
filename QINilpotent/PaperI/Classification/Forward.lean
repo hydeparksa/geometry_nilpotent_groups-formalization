@@ -19,8 +19,7 @@ variable {L : Type u} {G H M : Type*} [Group G] [TopologicalSpace G] [IsTopologi
     [NormedAddCommGroup M] [NormedSpace ℝ M] [FiniteDimensional ℝ M]
     {e : ExpChart G L} {d : ExpChart H M} {c m : ℕ}
     (C : CentralFiltration e c) (D : CentralFiltration d m)
-    (FR : Heat.Input.{0,w})
-include C D FR
+include C D
 
 theorem iso_of_word {B : Set G} {R : Set H} (b₀ : IsCompact B) (b₁ : B ∈ 𝓝 (1 : G))
     (r₀ : IsCompact R) (r₁ : R ∈ 𝓝 (1 : H)) {K : ℕ} {f : G → H} (qi : WordQI B R K f) :
@@ -29,7 +28,7 @@ theorem iso_of_word {B : Set G} {R : Set H} (b₀ : IsCompact B) (b₁ : B ∈ �
     Hull.stationary_word C D b₀ b₁ r₀ r₁ qi
   obtain ⟨Q⟩ := split_exists D
   obtain ⟨P,hP⟩ := h.cuts C
-  have rig := h.th_main Q C mom (reg Q) b₀ b₁ r₀ r₁ word hc hz FR
+  have rig := h.th_main Q C mom (reg Q) b₀ b₁ r₀ r₁ word hc hz
     Q.ordinary hP (Q.project_surj 0) (fun x => (Q.first_ker x).mp)
   exact rig.isomorphism C D Q.ordinary
 

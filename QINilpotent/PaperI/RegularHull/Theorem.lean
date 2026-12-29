@@ -25,9 +25,7 @@ variable [IsIsometricSMul H H] [IsTopologicalGroup H] [FiniteDimensional ℝ M]
 variable [FiniteDimensional ℝ L]
 variable [IsIsometricSMul G G] [IsTopologicalGroup G] {c : ℕ}
     (C : CentralFiltration e c) (u : Subdivision G)
-universe w
-variable (FR : Estimates.Heat.Input.{0,w})
-include u v C D FR
+include u v C D
 variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
     [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
 
@@ -45,7 +43,7 @@ theorem th_main :
   obtain ⟨J,qi⟩ := T.words v u
   refine ⟨θ,eq,h.cuts C,fun P hP O hp ker => ?_⟩
   exact h.th_main Q C mom (T.regular v D Q) (u.compact 1) (unit_nhds G)
-    (v.compact 1) (unit_nhds H) qi (T.on_compacts v) T.log_zero FR O hP hp ker
+    (v.compact 1) (unit_nhds H) qi (T.on_compacts v) T.log_zero O hP hp ker
 
 open Detection in
 theorem intro_ideal :
@@ -59,7 +57,7 @@ theorem intro_ideal :
   obtain ⟨θ,_,h,mom⟩ := T.marked v D C u
   obtain ⟨J,qi⟩ := T.words v u
   exact h.intro_ideal Q C mom (T.regular v D Q) (u.compact 1) (unit_nhds G)
-    (v.compact 1) (unit_nhds H) qi (T.on_compacts v) T.log_zero FR
+    (v.compact 1) (unit_nhds H) qi (T.on_compacts v) T.log_zero
 
 end RegularHull
 

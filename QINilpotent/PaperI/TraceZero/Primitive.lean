@@ -29,21 +29,19 @@ variable (A : Plan E B κ)
     (tr : E.Run F v A.list) {σ : DyadicLaw F.G}
     (b : Letters σ F.e (fun j => F.i (v j)) weights)
 
-universe w
-variable (FR : Heat.Input.{0,w}) (zero : ∀ g, E.k 0 g 2 = 0)
+variable (zero : ∀ g, E.k 0 g 2 = 0)
 variable [Fintype ι] [IsProbabilityMeasure μ] [FiniteDimensional ℝ U]
     [MeasurableSpace F.L] [BorelSpace F.L] [MeasurableSpace F.G] [BorelSpace F.G]
     {ν : Measure F.G} [IsHaarMeasure ν] [SFinite ν] [ν.IsInvInvariant] [ν.IsMulRightInvariant]
     (hν : IsAddHaarMeasure (ν.map F.e.exp.symm))
 
-include b FR zero hν
-
+include b zero hν
 
 include tr
 set_option maxHeartbeats 600000 in
 theorem primitive (hl : l ∈ mixed T B) :
     ∃ p : Hilbert μ, PolyMoments μ p ∧ ∀ g ∈ E.J B, S.T g p - p = E.u l g := by
-  have hh := (A.zero_gain F v tr b FR zero hν).rows l hl
+  have hh := (A.zero_gain F v tr b zero hν).rows l hl
   rw [observe,atHeight_id] at hh
   have old := ((A.raw F v tr b).map l).cost (tr.R.first.map l)
   obtain ⟨p,hp,he⟩ := Returns.primitive hν F.H v b (tr.R.regular l).continuous

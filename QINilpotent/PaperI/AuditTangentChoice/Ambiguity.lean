@@ -47,7 +47,7 @@ theorem SmoothHull.Agrees.reads {I : LieIdeal ℝ 𝔥} {b : Ω → 𝔥} {w : �
   exact ⟨k,hk,(k.partial_iff c).mpr ⟨Λ,correct,hb.symm⟩⟩
 
 set_option maxHeartbeats 800000 in
-theorem ambiguity (FR : Estimates.Heat.Input.{0,w})
+theorem ambiguity
     (I : LieIdeal ℝ 𝔥) (low : ∀ J : LieIdeal ℝ 𝔥, T.Attained J → I ≤ J)
     {b : Ω → 𝔥} {w : 𝔤 → Ω → 𝔥} (g : T.CentredAt I b w)
     (B B' : 𝔤 ≃ₗ⁅ℝ⁆ 𝔥) (a : T.Reads I b w P B) (d : T.Reads I b w R B')
@@ -70,7 +70,7 @@ theorem ambiguity (FR : Estimates.Heat.Input.{0,w})
     intro _ _ _ _ f f' lie lie'
     exact T.regular.weak_ambiguity (P := P) (R := R)
       (groupFiltration (𝔹).law) (groupFiltration (𝔸).law)
-      (riemannian_subdivision 𝓘(ℝ,E)) (riemannian_subdivision 𝓘(ℝ,F)) FR q (by rw [series_at_one,series_at_one]; exact ker)
+      (riemannian_subdivision 𝓘(ℝ,E)) (riemannian_subdivision 𝓘(ℝ,F)) q (by rw [series_at_one,series_at_one]; exact ker)
       f f' lie lie'
   obtain ⟨k,h,p⟩ := a
   obtain ⟨k',h',s⟩ := d

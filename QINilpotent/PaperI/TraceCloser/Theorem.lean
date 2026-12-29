@@ -29,23 +29,22 @@ variable (A : Plan E B κ)
     (tr : E.Run F v A.list) {σ : DyadicLaw F.G}
     (b : Letters σ F.e (fun j => F.i (v j)) weights)
 
-universe w
-variable (FR : Heat.Input.{0,w}) (zero : ∀ g, E.k 0 g 2 = 0)
+variable (zero : ∀ g, E.k 0 g 2 = 0)
 variable (z : Schedule (regularCost T E.D (costs E.u)))
 variable [Fintype ι] [IsProbabilityMeasure μ] [FiniteDimensional ℝ U]
     [MeasurableSpace F.L] [BorelSpace F.L] [MeasurableSpace F.G] [BorelSpace F.G]
     {ν : Measure F.G} [IsHaarMeasure ν] [SFinite ν] [ν.IsInvInvariant] [ν.IsMulRightInvariant]
     (hν : IsAddHaarMeasure (ν.map F.e.exp.symm))
 
-include b FR zero hν
+include b zero hν
 
 theorem kclose (j : κ) :
     RayPower F.e (fun g p => size p ((tr.R.second (A.m j)).field g)) (F.i (v none)) (z.c/2) :=
   drift_bound F.H v b hν (tr.R.second (A.m j)).continuous tr.R.P none
     (by linarith [z.cost] : 0 < z.c) (by change z.c < 2; linarith [z.short])
     (second_one _ _) (fun _ hr => A.old_second F v tr b _ hr)
-    (A.second_defect F v tr b FR zero z (A.marked j))
-    (A.second_high F v tr b FR zero z hν j) (A.little F v tr _)
+    (A.second_defect F v tr b zero z (A.marked j))
+    (A.second_high F v tr b zero z hν j) (A.little F v tr _)
 
 end Plan
 

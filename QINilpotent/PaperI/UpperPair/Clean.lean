@@ -32,9 +32,6 @@ variable {H M : Type*} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
     (hc : OnCompacts μ F.b) (one : ∀ ω, F.b 1 ω = 0)
 
 include Q C h mom reg b₀ b₁ cpt r₁ qi hc one
-universe w
-variable (FR : Heat.Input.{0,w})
-include FR
 
 set_option maxHeartbeats 800000 in
 theorem clean_contradiction {n : ℕ} [Nonempty (Fin n)] :
@@ -55,12 +52,12 @@ theorem clean_contradiction {n : ℕ} [Nonempty (Fin n)] :
   have hn := (Cocycle.concentrated_iff D I).mp hz.attained
   have poly := h.after_moments D C mom (hz.gauge h) (hz.twisted D h)
   obtain ⟨inputs,_,all⟩ :=
-    scalar_of_least Q C h mom reg b₀ b₁ cpt r₁ qi hc one FR I V least hz p read
+    scalar_of_least Q C h mom reg b₀ b₁ cpt r₁ qi hc one I V least hz p read
   obtain ⟨ex,rates⟩ := all A
   have iso := isotropic D Q h.acts hz.log act C poly reg b₀ b₁ cpt r₁ qi hc one
     I V hn p read.kill A rates zero
   obtain ⟨k,l,P,eq⟩ := select (F₀ T.first) iso.hidden iso.iso (tau_skew V p) clean
   obtain ⟨X,γ,hx,mx,hγ,initial⟩ := lifts (D := D) C act poly T A _ P I V hn rates eq iso
-  exact physical Q C act poly FR X hγ I V hn p read.kill A P inputs.rad ex hx mx initial
+  exact physical Q C act poly X hγ I V hn p read.kill A P inputs.rad ex hx mx initial
 
 end QINilpotent.PaperI.Upper

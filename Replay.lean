@@ -1,5 +1,7 @@
-import Lean
-import Lean.Replay
+module
+
+public import Lean
+public import Lean.Replay
 
 /-!
 Replay the project together with the transitive closure of all types and
@@ -30,7 +32,7 @@ def closure (env : Environment) (project : Std.HashMap Name ConstantInfo) :
         todo := todo.push d
   return seen
 
-def main (args : List String) : IO Unit := do
+public def main (args : List String) : IO Unit := do
   initSearchPath (← findSysroot)
   let env ← importModules #[{module := `QINilpotent}] {}
   let mut project : Std.HashMap Name ConstantInfo := {}

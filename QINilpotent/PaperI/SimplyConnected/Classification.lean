@@ -28,12 +28,11 @@ theorem exponential (E G : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
   obtain ⟨e,a,b⟩ := SmoothExp.chart_of_nilpotent E G
   exact ⟨⟨⟨e.exp.toEquiv,a,b⟩,e.line⟩⟩
 
-theorem classification [Group.IsNilpotent G] [Group.IsNilpotent H]
-    (FR : Estimates.Heat.Input.{0,w}) :
+theorem classification [Group.IsNilpotent G] [Group.IsNilpotent H] :
     (∃ (f : G → H) (K c : ℝ), QuasiIsometry K c f) ↔
       ∃ f : G ≃* H, ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,F) ∞ f ∧ ContMDiff 𝓘(ℝ,F) 𝓘(ℝ,E) ∞ f.symm := by
   obtain ⟨A⟩ := exponential E G
   obtain ⟨B⟩ := exponential F H
-  exact riemannian_classification A B FR
+  exact riemannian_classification A B
 
 end QINilpotent.PaperI.Main

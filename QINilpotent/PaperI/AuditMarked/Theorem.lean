@@ -38,7 +38,7 @@ variable {P R : ℕ → Hilbert μ →L[ℝ] Hilbert μ}
 variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
     [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
 
-theorem marked_class_four (FR : Estimates.Heat.Input.{0,w}) (hP : T.Common P)
+theorem marked_class_four (hP : T.Common P)
     (p : 𝔥 →ₗ[ℝ] V) (q : 𝔥 →ₗ[ℝ] W)
     (onto : Function.Surjective p) (ker : p.ker = (layer 𝔥 1).toSubmodule)
     (β : V →ₗ[ℝ] V →ₗ[ℝ] W) (br : ∀ x y, q ⁅x,y⁆ = β (p x) (p y))
@@ -55,7 +55,7 @@ theorem marked_class_four (FR : Estimates.Heat.Input.{0,w}) (hP : T.Common P)
       (∀ x (l : Dual ℝ W), l (π₂ (C (LieIdeal.mkQ (layer 𝔤 4) x))) = L ⟨_,dom x l⟩) ∧
       ∀ B' : 𝔤 →ₗ⁅ℝ⁆ 𝔥, (∀ x, p (B' x) = T.first p x) →
         ∀ n : ℕ, ∀ x ∈ layer 𝔤 n, B x - B' x ∈ layer 𝔥 (n+1) := by
-  obtain ⟨B,h,a⟩ := (marked_rigidity T FR hP p q onto ker β br).2 z hz U L sub lim dom
+  obtain ⟨B,h,a⟩ := (marked_rigidity T hP p q onto ker β br).2 z hz U L sub lim dom
   obtain ⟨C,π₁,π₂,t,s,e,r,m⟩ := class_four B p q ker β br
   refine ⟨B,C,π₁,π₂,t,s,e,fun x => (r x).trans (h x),fun x l => (congrArg l (m x)).trans (a x l),
     fun B' h' => graded_unique B.toLieHom B' ?_⟩

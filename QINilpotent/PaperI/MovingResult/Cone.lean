@@ -29,13 +29,11 @@ variable {B : Set G} {E : Set H} (T : Family e d B E)
     [SecondCountableTopology Ω] (π : Ω ≃ₜ T.carrier)
 variable [MeasurableSpace Ω] [BorelSpace Ω]
 
-variable (FR : Estimates.Heat.Input.{0,w})
     (b₀ : IsCompact B) (b₁ : B ∈ 𝓝 (1 : G)) (r₀ : IsCompact E) (r₁ : E ∈ 𝓝 (1 : H))
     {R : ℕ → ℝ} {ω : ℕ → Ω} (hr : Tendsto R atTop atTop)
     (cone : ConeLimit Φ R (fun j => (π (ω j)).val))
 
-
-include FR b₀ b₁ r₀ r₁ hr cone
+include b₀ b₁ r₀ r₁ hr cone
 
 omit [MeasurableSpace Ω] [BorelSpace Ω] in
 theorem moving_cone : LiftsModulo Φ := by
@@ -56,7 +54,7 @@ theorem moving_cone : LiftsModulo Φ := by
   obtain ⟨χ,_⟩ := Mollifier.small W.e ν (univ_mem : univ ∈ 𝓝 (1 : W.G))
   obtain ⟨s,μ,hs,pos,lim,inv⟩ := limit_exists Φ W hc T π ν χ (ω := ω) hr
   obtain ⟨K,tK,sep,comp,cnt,mK,bK,σ,hσ,⟨D₀⟩⟩ := (T.motion π).decompose inv
-  exact (moving_law Φ W hc T π ν χ D₀ FR le b₀ b₁ r₀ r₁ hr cone
+  exact (moving_law Φ W hc T π ν χ D₀ le b₀ b₁ r₀ r₁ hr cone
     hs.tendsto_atTop pos lim).1
 
 end QINilpotent.PaperI.Moving

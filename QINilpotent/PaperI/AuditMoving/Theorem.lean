@@ -32,7 +32,7 @@ theorem moving_metric_law {R : ℕ → ℝ} (hr : Tendsto R atTop atTop)
     (qi : ∀ n, QuasiIsometry A E (F n)) (lim : PointwiseLimit Φ R F)
     [MeasurableSpace L] [BorelSpace L] {η : Measure L} [Measure.IsAddHaarMeasure η]
     {φ : L → ℝ} (sm : ContDiff ℝ ∞ φ) (co : HasCompactSupport φ)
-    (nn : 0 ≤ φ) (mass : (∫ y, φ y ∂η) = 1) (FR : Estimates.Heat.Input.{0,w}) :
+    (nn : 0 ≤ φ) (mass : (∫ y, φ y ∂η) = 1) :
     ∃ (T : Family e d (unitBall G) (unitBall H)) (U : ℕ → G → H) (J : ℝ),
       (∀ n x, dist (F n x) (U n x) ≤ J) ∧ (∀ n, SmoothSample e d (U n)) ∧
       T.carrier = closure {f | ∃ n g, f = rebased (U n) g} ∧
@@ -59,7 +59,7 @@ theorem moving_metric_law {R : ℕ → ℝ} (hr : Tendsto R atTop atTop)
   obtain ⟨K,tK,sepK,cK,cntK,mK,bK,σ,hσ,⟨r⟩⟩ := (T.motion π).decompose inv
   refine ⟨T,U,J,b,t,k,h,a,Ω,tΩ,sep,coΩ,cnt,_,this,π,ξ,s,μ,eq,hs,ll,inv,
     K,tK,sepK,cK,cntK,mK,bK,σ,hσ,r,?_⟩
-  exact moving_density Φ T π sm co mass r FR (u.compact 1) (unit_nhds G)
+  exact moving_density Φ T π sm co mass r (u.compact 1) (unit_nhds G)
     (v.compact 1) (unit_nhds H) hr (by simpa only [eq] using cone)
     hs.tendsto_atTop pos ll
 

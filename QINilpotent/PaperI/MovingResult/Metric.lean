@@ -38,12 +38,11 @@ theorem PointwiseLimit.based {Φ : Identification P Q} {R : ℕ → ℝ} (hr : T
 include u v
 
 theorem th_moving_metric {R : ℕ → ℝ} (hr : Tendsto R atTop atTop)
-    (qi : ∀ n, QuasiIsometry A E (F n)) (lim : PointwiseLimit Φ R F)
-    (FR : Estimates.Heat.Input.{0,w}) : LiftsModulo Φ := by
+    (qi : ∀ n, QuasiIsometry A E (F n)) (lim : PointwiseLimit Φ R F) : LiftsModulo Φ := by
   have : LocallyCompactSpace G := e.exp.symm.isClosedEmbedding.locallyCompactSpace
   have : LocallyCompactSpace H := d.exp.symm.isClosedEmbedding.locallyCompactSpace
   obtain ⟨K,hK⟩ := exists_nat_gt (A+E+A*E)
   exact th_moving Φ (u.compact 1) (unit_nhds G) (v.compact 1) (unit_nhds H) hr
-    (fun n => (based_metric (qi n) (F n 1)⁻¹).words (by simp) u v hK) (lim.based hr) FR
+    (fun n => (based_metric (qi n) (F n 1)⁻¹).words (by simp) u v hK) (lim.based hr)
 
 end QINilpotent.PaperI.Moving

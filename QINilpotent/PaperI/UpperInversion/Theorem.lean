@@ -1,5 +1,6 @@
 module
 
+public import QINilpotent.PaperI.EstimateEnergy.Potentials
 public import QINilpotent.PaperI.UpperInversion.Equation
 
 /-! The time-letter theorem with random drift on the §14 list. Anchoring is used only to establish initial growth. -/
@@ -22,14 +23,13 @@ variable {ι κ Λ V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
 local notation "∂₀" => letter F.H v
 variable {β : ι → Hilbert μ} (hp : ∀ i, PolyMoments μ (β i))
     {u z : Family F.e μ} (h : ∀ i, Moments (Heat.Drift.commutator (shear v) F u i))
-universe w
 variable [Fintype κ] [Fintype Λ]
     [MeasurableSpace F.L] [BorelSpace F.L] [MeasurableSpace F.G] [BorelSpace F.G]
     {ν : Measure F.G} [IsHaarMeasure ν] [SFinite ν] [ν.IsMulRightInvariant]
     (hν : IsAddHaarMeasure (ν.map F.e.exp.symm))
-    (FR : Heat.Input.{0,w}) [IsProbabilityMeasure μ]
+    [IsProbabilityMeasure μ]
     {σ : DyadicLaw F.G} (b : Letters σ F.e (fun j => F.i (v j)) (scale δ q))
-include hν FR b B
+include hν b B
 
 set_option maxHeartbeats 600000 in
 theorem IntegralList.invert {d r : ℝ} {f : F.G → Hilbert μ} (hc : Continuous f)
@@ -45,11 +45,10 @@ theorem IntegralList.invert {d r : ℝ} {f : F.G → Hilbert μ} (hc : Continuou
     rw [eq]
     exact anchored_derivative ν σ _ hc _ _
   have hy : High (Square μ) (ν.map F.e.exp.symm) y := by
-    refine Heat.Drift.time_on_list F (ν.map F.e.exp.symm) ν B.T B.pos B.lengths
-      (anchored_cont hc) bound rfl (shear v) b (FR F v _) B.clock
+    refine Heat.Energy.drift_on_list F (ν.map F.e.exp.symm) ν B.T B.pos B.lengths
+      (anchored_cont hc) bound rfl (shear v) b B.clock
       (B.weight v) hp (B.equation F v hp h he) heat ?_
     intro j hj ne
-    refine ⟨2,by decide,?_⟩
     change High _ _ ((∂₀ j ^ 2) y)
     rw [pow_two,mul_apply_eq_comp,he,← mul_apply_eq_comp,← pow_two]
     exact other j (B.remaining hj) ne

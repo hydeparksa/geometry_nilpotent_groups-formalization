@@ -18,16 +18,15 @@ variable {L : Type u} {G H M : Type*} [Group G] [MetricSpace G] [IsIsometricSMul
     [NormedAddCommGroup M] [NormedSpace ℝ M] [FiniteDimensional ℝ M]
     {e : ExpChart G L} {d : ExpChart H M} {c m : ℕ}
     (C : CentralFiltration e c) (D : CentralFiltration d m)
-    (FR : Estimates.Heat.Input.{0,w})
     (u : Subdivision G) (v : Subdivision H)
-include C D FR u v
+include C D u v
 
 theorem iso_of_quasi {A E : ℝ} {f : G → H} (h : QuasiIsometry A E f) :
     ∃ g : G ≃ₜ* H, SmoothIso e d g := by
   have : LocallyCompactSpace G := e.exp.symm.isClosedEmbedding.locallyCompactSpace
   have : LocallyCompactSpace H := d.exp.symm.isClosedEmbedding.locallyCompactSpace
   obtain ⟨K,hK⟩ := exists_nat_gt (A + E + A*E)
-  exact iso_of_word C D FR (u.compact 1) (unit_nhds G) (v.compact 1) (unit_nhds H)
+  exact iso_of_word C D (u.compact 1) (unit_nhds G) (v.compact 1) (unit_nhds H)
     ((Hull.based_metric h (f 1)⁻¹).words (by simp) u v hK)
 
 /-- Paper I, main:classification. The subdivision property holds for the
@@ -36,7 +35,7 @@ theorem classification :
     (∃ (f : G → H) (A E : ℝ), QuasiIsometry A E f) ↔ ∃ g : G ≃ₜ* H, SmoothIso e d g := by
   constructor
   · rintro ⟨f,A,E,h⟩
-    exact iso_of_quasi C D FR u v h
+    exact iso_of_quasi C D u v h
   · rintro ⟨g,_⟩
     have : LocallyCompactSpace G := e.exp.symm.isClosedEmbedding.locallyCompactSpace
     have : LocallyCompactSpace H := d.exp.symm.isClosedEmbedding.locallyCompactSpace

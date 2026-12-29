@@ -39,17 +39,15 @@ theorem weak_attained_iff :
   obtain ⟨Z,rfl,rfl,z,_⟩ := h.recover D C Q hg t
   exact ⟨b,w,hw,(T.realised_iff C hw z eq).mpr k⟩
 
-universe w
-
 open Detection in
-theorem least_discrepancy (FR : Estimates.Heat.Input.{0,w}) :
+theorem least_discrepancy :
     let _ := ExpChart.lieRing D.smooth
     let _ := ExpChart.lieAlgebra D.smooth
     ∃ I : LieIdeal ℝ M, T.WeakAttained I.toSubmodule ∧
       (∀ J : LieIdeal ℝ M, T.WeakAttained J.toSubmodule → I ≤ J) ∧
       Central I ∧ Detection.fourth I = ⊥ := by
   intro _ _
-  obtain ⟨I,h,k⟩ := T.intro_ideal v D C u FR
+  obtain ⟨I,h,k⟩ := T.intro_ideal v D C u
   exact ⟨I,(T.weak_attained_iff D C u v).mpr h.attained,fun J hJ =>
     h.le (fun x _ hy => J.lie_mem hy) ((T.weak_attained_iff D C u v).mp hJ),k⟩
 

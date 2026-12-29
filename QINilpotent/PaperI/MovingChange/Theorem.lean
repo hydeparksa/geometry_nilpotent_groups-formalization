@@ -59,7 +59,7 @@ include u v
 /-- Given any limiting law for the smoothed maps, agreement on the common
 kernel yields a full lift. No relation between the two sample spaces or
 between their ergodic decompositions is required. -/
-theorem moving_smoothing (FR : Estimates.Heat.Input.{0,w})
+theorem moving_smoothing
     (hr : Tendsto R atTop atTop) (qi : ∀ i, QuasiIsometry A E (F i))
     (lim : PointwiseLimit Φ R F) (sm : ContDiff ℝ ∞ φ) (co : HasCompactSupport φ)
     (nn : 0 ≤ φ) (mass : (∫ y, φ y ∂η) = 1) (S : Samples T e d)
@@ -84,7 +84,7 @@ theorem moving_smoothing (FR : Estimates.Heat.Input.{0,w})
       dist (U ((s ∘ j) i) g) (V ((s ∘ j) i) g) ≤ J + D' :=
     (dist_triangle _ (F _ g) _).trans (add_le_add
       ((dist_comm _ _).le.trans (close _ _)) (b _ _))
-  apply (moving_density Φ B π sm co mass r FR (u.compact 1) (unit_nhds G)
+  apply (moving_density Φ B π sm co mass r (u.compact 1) (unit_nhds G)
     (v.compact 1) (unit_nhds H) hr (ξ := ζ) (by simpa only [eq] using cone) h pos q).2
   exact (S.change_iff P Q a (Samples.chosen u v B π) r v sm co nn mass p q
     (U := U ∘ (s ∘ j)) (V := V ∘ (s ∘ j)) near

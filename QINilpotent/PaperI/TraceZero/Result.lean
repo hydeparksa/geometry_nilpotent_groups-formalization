@@ -20,13 +20,12 @@ variable {Ω G L U ι : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
 
 variable {B : Submodule ℝ U} {E : Source e S f} {κ : Type} [Fintype κ]
     {r t s : ℝ} {X : Submodule ℝ (Dual ℝ U)} {l : Dual ℝ U}
-universe w
-variable (FR : Heat.Input.{0,w}) (zero : ∀ g, E.k 0 g 2 = 0)
+variable (zero : ∀ g, E.k 0 g 2 = 0)
 
 variable [Fintype ι] [IsProbabilityMeasure μ] [FiniteDimensional ℝ U]
 
 variable (A : Plan E B κ)
-include A FR zero
+include A zero
 
 set_option maxHeartbeats 600000 in
 theorem Plan.result : Result T B S (E.J B) E.u (costs E.u) := by
@@ -44,11 +43,11 @@ theorem Plan.result : Result T B S (E.J B) E.u (costs E.u) := by
   have := haar_right F.e F.D ν F.H.smooth
   have := haar_inv F.e F.D ν F.H.smooth
   have b := weighted_letters F.substitution v weights (weights_positive (κ := κ))
-  have hd := A.depth_zero FR zero
+  have hd := A.depth_zero zero
   have hh (s : ℝ) (hs : 1/2 < s) : E.Sides B s :=
     E.sides A.le (by linarith [E.mixed_le B A.Z])
   obtain ⟨t,ht,ht'⟩ := exists_between E.strict.t_lt
-  exact ⟨fun _ hl => A.primitive F v tr b FR zero hν hl,
+  exact ⟨fun _ hl => A.primitive F v tr b zero hν hl,
     ⟨t,E.strict.whole.1.trans ht.le,ht',fun l hl => (E.regular ht l hl).restrict (E.sub B)⟩,
     fun l hl s hs => (hh s hs).second l hl,fun l hl s hs => (hh s hs).third l hl,
     fun l hl s hs => (hh s hs).outer l hl,

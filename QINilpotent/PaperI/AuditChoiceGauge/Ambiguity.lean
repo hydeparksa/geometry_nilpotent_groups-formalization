@@ -26,10 +26,8 @@ variable [IsIsometricSMul H H] [IsTopologicalGroup H] [FiniteDimensional ℝ M]
     [FiniteDimensional ℝ L] [IsIsometricSMul G G] [IsTopologicalGroup G] {c : ℕ}
     (C : CentralFiltration e c)
     (u : Subdivision G) (v : Subdivision H)
-universe w
-variable (FR : Estimates.Heat.Input.{0,w})
     {b : Ω → M} {w : L → Ω → M}
-include D C u v FR
+include D C u v
 
 set_option maxHeartbeats 800000 in
 omit [FiniteDimensional ℝ W] in
@@ -62,7 +60,7 @@ theorem weak_ambiguity {R : ℕ → Hilbert μ →L[ℝ] Hilbert μ}
   let _ := ExpChart.lieAlgebra C.smooth
   let f : L ≃ₗ⁅ℝ⁆ M := { B with map_lie' := lie _ _ }
   let f' : L ≃ₗ⁅ℝ⁆ M := { B' with map_lie' := lie' _ _ }
-  obtain ⟨A,⟨t,a⟩,s⟩ := T.ambiguity (P := P) (R := R) D C u v FR eq q ker I
+  obtain ⟨A,⟨t,a⟩,s⟩ := T.ambiguity (P := P) (R := R) D C u v eq q ker I
     (Piece.standard (second_le I)) (Piece.standard (third_le I)) low hz m n f f' p r
   refine ⟨A,⟨t.formula,t.image,t.kills,a⟩,?_⟩
   rintro A' ⟨t',a',k',s'⟩

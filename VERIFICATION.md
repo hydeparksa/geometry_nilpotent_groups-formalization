@@ -1,11 +1,78 @@
 # Verification record
 
+## 29 December 2026 · Joint comparison
+
+The three entries in [Solution.lean](Solution.lean) prove the
+[standalone statements](Challenge.lean) of quasi-isometric classification
+and global affinity, the latter by two routes. The three intentional
+placeholders are confined to the challenge. The solution and library
+contain none.
+
+| Local check | Result |
+| --- | --- |
+| [Comparator](comparator.json) | Accepted in the sandbox with Lean and NanoDa. All three statement comparisons and the axiom check passed. |
+| Verified con-ron replay of the solution export | 107,272 declarations accepted |
+| Fresh Lean kernel replay of the library and its dependencies | 131,312 declarations accepted |
+| Project tables, including generated and private entries | 48,572 entries, including 36,924 theorems and 3,300 private constants |
+| [Paper I](AUDIT-PAPER-I.md) | 59 labels, 145 theorem links |
+| [Paper II](AUDIT-PAPER-II.md) | 77 labels, 134 theorem links |
+| [Palomar preparation](formalization.yaml) | Schema v0.4, pinned toolchain and manifest, licence, Comparator configuration and source scan of 5,719 Lean files |
+
+The counts differ because the exported solution contains the dependencies
+of the three named theorems. The library replay also includes supplementary
+results. It starts with 48,464 logical project declarations. The project
+tables include 92 identical repetitions and 16 compiler declarations outside
+the replay. The audit rejects logical dependencies on these compiler
+declarations.
+
+### What the checks establish
+
+* The three solution theorems and both applications of the direct estimate
+  use only `propext`, `Quot.sound` and `Classical.choice`. The library audit
+  found no further logical axioms.
+* [Verify.lean](Verify.lean) follows references in theorem types and proof
+  bodies. It verifies that the classification uses the first proof of affinity
+  and reaches [the direct estimate](HEAT-ESTIMATE.md) through both §11 and
+  §14. This check covers the four formulations of the classification as well
+  as marked rigidity.
+* The [register](EXTERNAL_RESULTS.md) accounts for 19 supplementary theorem
+  types. Two general statements of Paper I §3, `le:heat` and `co:time`, are
+  conditional on a heat kernel theorem. None occurs as an assumption or
+  dependency of the three solution theorems.
+* The [inventory](inventory.json) was compared with the local TeX sources.
+  A match of labels and theorem names cannot establish that the formal
+  statement expresses the intended mathematics. The separate statement
+  audits describe that judgement and its qualifications.
+
+### Reproducing this run
+
+See [the setup instructions](README.md#reproducing-the-checks). The run
+used Lean 4.37.1 and the [pinned packages](lake-manifest.json). The
+library checks use `python3 check.py --list-heat --replay`. Run
+`lake comparator --json` with the toolchain executables on `PATH` for the
+joint comparison. The additional con-ron check used `leanexport Solution`
+with the comparison and primitive targets selected by the
+[Palomar verification scripts](https://github.com/PalomarRegistry/PalomarSubmission/blob/e6254aed82dfc3bace3b4a7109c2c29a1cca56e8/scripts/verify_submission.py)
+and `con-ron --verified` on the resulting export.
+
+These are local checks using the existing Lake cache. Palomar verifies
+a submitted commit separately. No registry review or independent human
+peer review is claimed.
+
+<details>
+<summary>Earlier verification record · 28 December 2026</summary>
+
+The rest of this file documents the earlier, conditional development.
+Its counts, directory layout and fingerprints refer to that snapshot.
+See [the preserved record](https://github.com/hydeparksa/geometry_nilpotent_groups-formalization/blob/8ac43b37ce5fafb6f25b246255b664a81b062e7f/VERIFICATION.md)
+for the corresponding historical files.
+
 Checked on 28 December 2026 against the drafts of 26 December at commit `9b31e96`.
 The fingerprints and counts below refer to that run. For the revised
 [manuscripts](https://github.com/hydeparksa/qi-nilpotent-current/blob/bb97c54b92a83c9cea6749321f6a1b0b9a5e8959/final-paper/README.md) see the current [inventory](inventory.json)
 and [revision guide](TEX-EDITS.md).
 
-## Mathematical scope
+### Mathematical scope
 
 The two proofs of [global affinity](AUDIT-PAPER-II.md) have identical Lean
 statements. Both work with the intrinsic horizontal length distance on the
@@ -39,7 +106,7 @@ formal counterparts is a mathematical review. A formal proof of a result
 does not certify every intermediate argument in the draft. The
 [revision guide](TEX-EDITS.md) distinguishes these issues.
 
-## Lean checks
+### Lean checks
 
 Run the following command in this directory after the [initial setup](README.md#reproducing-the-checks).
 
@@ -88,7 +155,7 @@ the independent build of unchanged sources. The final source trees were
 compared byte for byte. The independent build and the Lake build gave
 the same audit counts and the same kernel replay of 130,963 declarations.
 
-## Editorial checks
+### Editorial checks
 
 The [revision guide](TEX-EDITS.md) indexes 161 mathematical notes in
 [REPAIRS.md](REPAIRS.md). They comprise two statement corrections,
@@ -119,7 +186,7 @@ two opening pages and the return links set aside, the text extracted by
 `pdftotext -raw` agreed page by page with the unmarked build of the
 proposed changes.
 
-## Source fingerprints
+### Source fingerprints
 
 These are SHA-256 digests of the project sources and package versions,
 the two drafts and their build inputs, the three patches, and the
@@ -153,3 +220,5 @@ print(digest([*Path('revisions').glob('*.py'), *Path('revisions').glob('*.tex'),
               Path('inventory.py'), Path('inventory.json'),
               *(p for p in Path('.').glob('*.md') if p.name != 'VERIFICATION.md')]))
 ```
+
+</details>

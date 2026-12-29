@@ -31,9 +31,6 @@ variable {H M : Type*} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
     (hc : OnCompacts μ F.b) (one : ∀ ω, F.b 1 ω = 0)
 
 include Q C h mom reg b₀ b₁ cpt r₁ qi hc one
-universe w
-variable (FR : Heat.Input.{0,w})
-include FR
 
 variable {P : ℕ → Space S} (hP : Common e P)
     (Λ : (ℕ → ℝ) →ₗ[ℝ] ℝ) (correct : ∀ t a, Tendsto t atTop (𝓝 a) → Λ t = a)
@@ -65,7 +62,7 @@ theorem Cocycle.Marked.simultaneous :
   let _ := ExpChart.lieRing C.smooth
   let _ := ExpChart.lieAlgebra C.smooth
   intro _ _ _ _ _ I least hz mc
-  obtain ⟨B,hb⟩ := h.least_lift Q C mom reg b₀ b₁ cpt r₁ qi hc one FR hP Λ correct I least hz
+  obtain ⟨B,hb⟩ := h.least_lift Q C mom reg b₀ b₁ cpt r₁ qi hc one hP Λ correct I least hz
   have hn := (Cocycle.concentrated_iff D I).mp hz.attained
   refine ⟨B,fun J hj => ?_,fun a => ?_,fun z hz' => ?_⟩
   · have le : I ≤ J := least.le (J := J.toSubmodule) (fun _ _ hx => J.lie_mem hx) hj

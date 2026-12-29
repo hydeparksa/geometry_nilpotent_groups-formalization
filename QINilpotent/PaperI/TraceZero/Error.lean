@@ -30,15 +30,13 @@ variable (A : Plan E B κ)
     (tr : E.Run F v A.list) {σ : DyadicLaw F.G}
     (b : Letters σ F.e (fun j => F.i (v j)) weights)
 
-universe w
-variable (FR : Heat.Input.{0,w}) (zero : ∀ g, E.k 0 g 2 = 0)
+variable (zero : ∀ g, E.k 0 g 2 = 0)
 variable [Fintype ι] [IsProbabilityMeasure μ] [FiniteDimensional ℝ U]
     [MeasurableSpace F.L] [BorelSpace F.L] [MeasurableSpace F.G] [BorelSpace F.G]
     {ν : Measure F.G} [IsHaarMeasure ν] [SFinite ν] [ν.IsInvInvariant] [ν.IsMulRightInvariant]
     (hν : IsAddHaarMeasure (ν.map F.e.exp.symm))
 
-include b FR zero hν
-
+include b zero hν
 
 set_option maxHeartbeats 600000 in
 theorem error_zero (j : κ) : Paid F.e ν σ μ 1 (tr.R.error (tr.B (some j))) := by
@@ -46,7 +44,7 @@ theorem error_zero (j : κ) : Paid F.e ν σ μ 1 (tr.R.error (tr.B (some j))) :
   let h := tr.equations (some j)
   obtain ⟨_,_,t⟩ := b.shrinks F.H v
   obtain ⟨τ,terms⟩ := tr.terms
-  have line := A.spatial_density F v tr b z (A.close_costs F v tr b FR zero z) j
+  have line := A.spatial_density F v tr b z (A.close_costs F v tr b zero z) j
   have inc : Paid F.e ν σ μ 1 (density A.coordinates tr.R (tr.B (some j))) :=
     .of_varies (density_varies _ h)
       (line.strict ν (stratifiedLaw F.H) _ (by linarith [z.strict] : z.d-1 < 1) _).high

@@ -39,21 +39,19 @@ variable {K : Type*} [TopologicalSpace K] [MeasurableSpace K] [BorelSpace K]
     {σ : Measure K} [IsProbabilityMeasure σ]
     [CompactSpace K] (D₀ : (T.motion π).Resolution μ σ)
 
-
 attribute [local instance] gradedMetric graded_left
   Submodule.isClosed_of_finiteDimensional homogeneousQuotient isometric_quotient
 
-variable (FR : Estimates.Heat.Input.{0,w}) (le : m ≤ n)
+variable (le : m ≤ n)
     (b₀ : IsCompact B) (b₁ : B ∈ 𝓝 (1 : G)) (r₀ : IsCompact E) (r₁ : E ∈ 𝓝 (1 : H))
     {R : ℕ → ℝ} {ω : ℕ → Ω} (hr : Tendsto R atTop atTop)
     (cone : ConeLimit Φ R (fun j => (π (ω j)).val))
-
 
 variable {s : ℕ → ℕ} (hs : Tendsto s atTop atTop) (pos : ∀ i, 0 < R (s i))
     (lim : Tendsto (fun i => orbitLaw W ν (T.motion π) (sourceMap Φ W hc) χ
       (R (s i)) (ω (s i))) atTop (𝓝 μ))
 
-include b₀ b₁ r₀ r₁ FR le hr cone D₀ hs pos lim
+include b₀ b₁ r₀ r₁ le hr cone D₀ hs pos lim
 
 theorem moving_law : LiftsModulo Φ ∧ (Agrees T π D₀ P Q → Lifts Φ) := by
   have inv := invariant_limit (source_cont Φ W hc) (hr.comp hs) pos lim (source_onto Φ W hc)
@@ -61,6 +59,6 @@ theorem moving_law : LiftsModulo Φ ∧ (Agrees T π D₀ P Q → Lifts Φ) := b
   have mom : OrderMoments f σ (fun k => block Φ T π (D₀.law k)) :=
     le_ordered Φ W hc T π ν χ inv D₀ le f b₀ b₁ r₀ r₁ hr cone hs pos lim
   exact law_mod_common Φ W T π D₀ le mom
-    (D₀.erg.mono fun k ek => component_liftable Φ T π (D₀.inv k) ek b₀ b₁ r₀ r₁ FR)
+    (D₀.erg.mono fun k ek => component_liftable Φ T π (D₀.inv k) ek b₀ b₁ r₀ r₁)
 
 end QINilpotent.PaperI.Moving

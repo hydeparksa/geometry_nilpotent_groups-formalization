@@ -31,9 +31,6 @@ variable {H M : Type*} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
     (hc : OnCompacts μ F.b) (one : ∀ ω, F.b 1 ω = 0)
 
 include Q C h mom reg b₀ b₁ cpt r₁ qi hc one
-universe w
-variable (FR : Heat.Input.{0,w})
-include FR
 
 variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
     [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
@@ -49,7 +46,7 @@ theorem Cocycle.Marked.th_main : Cocycle.Rigidity C O P θ := by
   apply h.of_windows D C O hP hp ker mom
   intro I Z least eq hz
   subst θ
-  exact windows_of_least Q C h mom reg b₀ b₁ cpt r₁ qi hc one FR
+  exact windows_of_least Q C h mom reg b₀ b₁ cpt r₁ qi hc one
     I (Piece.standard (second_le I)) least hz (Piece.standard (Detection.fourth_le I))
 
 end QINilpotent.PaperI.Scaling

@@ -26,10 +26,8 @@ variable [IsIsometricSMul H H] [IsTopologicalGroup H] [FiniteDimensional ℝ M]
     [FiniteDimensional ℝ L] [IsIsometricSMul G G] [IsTopologicalGroup G] {c : ℕ}
     (C : CentralFiltration e c)
     (u : Subdivision G) (v : Subdivision H)
-universe w
-variable (FR : Estimates.Heat.Input.{0,w})
     {b : Ω → M} {w : L → Ω → M}
-include D C u v FR
+include D C u v
 
 set_option maxHeartbeats 800000 in
 theorem weak_simultaneous (O : Ordinary d V W) (hP : ScalarCuts e T.shift.koopman P)
@@ -57,7 +55,7 @@ theorem weak_simultaneous (O : Ordinary d V W) (hP : ScalarCuts e T.shift.koopma
   obtain ⟨s,hs⟩ := split_boundary (boundary e)
   let _ := ExpChart.lieRing C.smooth
   let _ := ExpChart.lieAlgebra C.smooth
-  obtain ⟨mc,_,B,_,all,a,t⟩ := T.specified_simultaneous D C u v FR O eq hP Λ correct s hs I
+  obtain ⟨mc,_,B,_,all,a,t⟩ := T.specified_simultaneous D C u v O eq hP Λ correct s hs I
     (Piece.standard (second_le I)) low hz
   refine ⟨B.toLinearEquiv,B.map_lie,a,t,fun J hJ => ?_⟩
   obtain ⟨hj,k⟩ := all J hJ

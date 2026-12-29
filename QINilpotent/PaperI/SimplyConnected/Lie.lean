@@ -48,12 +48,11 @@ theorem nilpotence (E G : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem lie_classification
     (n : LieRing.IsNilpotent (GroupLieAlgebra 𝓘(ℝ,E) G))
-    (m : LieRing.IsNilpotent (GroupLieAlgebra 𝓘(ℝ,F) H))
-    (FR : Estimates.Heat.Input.{0,w}) :
+    (m : LieRing.IsNilpotent (GroupLieAlgebra 𝓘(ℝ,F) H)) :
     (∃ (f : G → H) (K c : ℝ), QuasiIsometry K c f) ↔
       ∃ f : G ≃* H, ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,F) ∞ f ∧ ContMDiff 𝓘(ℝ,F) 𝓘(ℝ,E) ∞ f.symm := by
   have := (nilpotence E G).mpr n
   have := (nilpotence F H).mpr m
-  exact classification FR
+  exact classification
 
 end QINilpotent.PaperI.Main

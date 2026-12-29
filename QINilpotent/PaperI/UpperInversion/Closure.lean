@@ -16,7 +16,6 @@ open Traces
 
 variable {ι κ Λ : Type} {U : Type*} [AddCommGroup U] [Module ℝ U]
     {T : Triple U ℝ} {τ : U →ₗ[ℝ] Dual ℝ U} [Fintype ι] [DecidableEq ι] {A : Diagonal T ι}
-universe w
 variable {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
     {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     [Fintype κ] [Fintype Λ]
@@ -24,14 +23,14 @@ variable {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
     [MeasurableSpace F.L] [BorelSpace F.L] [MeasurableSpace F.G] [BorelSpace F.G]
     {ν : Measure F.G} [IsHaarMeasure ν] [SFinite ν] [ν.IsMulRightInvariant] [ν.IsInvInvariant]
     (hν : IsAddHaarMeasure (ν.map F.e.exp.symm))
-    (FR : Heat.Input.{0,w}) [IsProbabilityMeasure μ] [FiniteDimensional ℝ U]
+    [IsProbabilityMeasure μ] [FiniteDimensional ℝ U]
     {P : Plan A τ κ Λ} {δ q d : ℝ} (B : IntegralList ι κ Λ δ q)
     {u : Dual ℝ U → F.G → Hilbert μ} {S : Action F.G (Hilbert μ)}
     {σ : DyadicLaw F.G} (sys : Comparison S F.e (fun j => F.i (v j)) P.mark T τ u)
     (raw : RawRows F.e (fun j => F.i (v j)) u)
     (list : Letters σ F.e (fun j => F.i (v j)) (scale δ q))
     (W : Trial P (infima F.e (fun j => F.i (v j)) u) δ q d)
-include hν FR B W sys raw list
+include hν B W sys raw list
 local notation "∂₀" => letter F.H v
 local notation "M₀" => observe ν σ F.e d sys.R.third
 local notation "read₀" => sys.R.source F.e ν σ
@@ -43,7 +42,7 @@ theorem Trial.closure (a : P.mixed = false) {β : ι → Hilbert μ}
     (time : Good₀ ((∂₀ .clock M₀ - atHeight (d-2) (read₀ (τ.flip P.y))) -
       combine hp (W.x_moments F.H v sys raw list (ν := ν)))) :
     Good₀ M₀ :=
-  B.invert F v hp (u := M₀) (W.comm_moments F.H v sys raw list) hν FR list
+  B.invert F v hp (u := M₀) (W.comm_moments F.H v sys raw list) hν list
     sys.R.third.continuous (W.anchored F.H v sys raw list) rfl
     (W.laplace F.H v sys raw list hν hp a time) (W.none_spatial F.H v sys raw list hν)
 

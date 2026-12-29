@@ -48,8 +48,7 @@ theorem quasi_rebased {G H : Type*} [Group G] [MetricSpace G] [IsIsometricSMul G
 /-- The maps need not be based or measurable. It suffices that the scaled
 logarithms converge at each fixed input after moving the origin. -/
 theorem moving {K c : ℝ} {f : ℕ → G → H} (h : ∀ n, QuasiIsometry K c (f n))
-    (p : ℕ → G) {r : ℕ → ℝ} (hr : Tendsto r atTop atTop)
-    (FR : Estimates.Heat.Input.{0,w}) :
+    (p : ℕ → G) {r : ℕ → ℝ} (hr : Tendsto r atTop atTop) :
     let _ := topologicalGroup_of_lieGroup 𝓘(ℝ,E) ∞ (G := G)
     let _ := topologicalGroup_of_lieGroup 𝓘(ℝ,F) ∞ (G := H)
     ∀ {P : Split (groupFiltration (A).law)} {Q : Split (groupFiltration (B).law)}
@@ -64,7 +63,7 @@ theorem moving {K c : ℝ} {f : ℕ → G → H} (h : ∀ n, QuasiIsometry K c (
           b x - Φ.map (P.pr i x) ∈ (layer 𝔥 (i+1)).toSubmodule) := by
   intro _ _ P Q Φ lim
   have t := th_moving_metric Φ (riemannian_subdivision 𝓘(ℝ,E))
-    (riemannian_subdivision 𝓘(ℝ,F)) hr (fun n => quasi_rebased (h n) (p n)) lim FR
+    (riemannian_subdivision 𝓘(ℝ,F)) hr (fun n => quasi_rebased (h n) (p n)) lim
   exact ⟨common_lift t, fun z => prescribed_lift (t.full (common_zero P z))⟩
 
 end QINilpotent.PaperI.Main

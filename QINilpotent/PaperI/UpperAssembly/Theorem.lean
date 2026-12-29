@@ -33,9 +33,6 @@ variable {H M : Type*} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
     (hc : OnCompacts μ F.b) (one : ∀ ω, F.b 1 ω = 0)
 
 include Q C h mom reg b₀ b₁ cpt r₁ qi hc one
-universe w
-variable (FR : Heat.Input.{0,w})
-include FR
 
 theorem scalar_of_least :
     let _ := ExpChart.lieRing D.smooth
@@ -64,7 +61,7 @@ theorem scalar_of_least :
   obtain ⟨frame⟩ := Flag.frame T
   have powers := th_powers D Q h.acts hz.log act C poly reg b₀ b₁ cpt r₁ qi hc one
     I V hn p read.kill frame
-  have trace := Traces.trace_bounds Q C act poly (hc.adjust Q hz.log) FR I V hn p read.kill
+  have trace := Traces.trace_bounds Q C act poly (hc.adjust Q hz.log) I V hn p read.kill
     frame powers ρ
   have E := marked_transport Q C act poly (hc.adjust Q hz.log) I V hn p read
     (realised_minimal D C h mom I V least hz) frame powers trace

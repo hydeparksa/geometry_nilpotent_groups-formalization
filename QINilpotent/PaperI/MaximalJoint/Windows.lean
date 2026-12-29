@@ -33,9 +33,6 @@ variable {H M : Type*} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
     (hc : OnCompacts μ F.b) (one : ∀ ω, F.b 1 ω = 0)
 
 include Q C h mom reg b₀ b₁ cpt r₁ qi hc one
-universe w
-variable (FR : Heat.Input.{0,w})
-include FR
 variable {W : Type*} [AddCommGroup W] [Module ℝ W] [FiniteDimensional ℝ W]
 
 set_option maxHeartbeats 800000 in
@@ -52,10 +49,10 @@ theorem windows_of_least :
   have act := hz.changed D h Q
   have hn := (Cocycle.concentrated_iff D I).mp hz.attained
   have poly := h.after_moments D C mom (hz.gauge h) (hz.twisted D h)
-  refine ⟨(th_class Q C h mom reg b₀ b₁ cpt r₁ qi hc one FR I V least hz).central,?_⟩
+  refine ⟨(th_class Q C h mom reg b₀ b₁ cpt r₁ qi hc one I V least hz).central,?_⟩
   intro q _ max T
   obtain ⟨central,image,commute,ref,⟨n,⟨A⟩⟩,ins,powers⟩ :=
-    inside_of_least Q C h mom reg b₀ b₁ cpt r₁ qi hc one FR I V least hz P q max
+    inside_of_least Q C h mom reg b₀ b₁ cpt r₁ qi hc one I V least hz P q max
   exact ⟨image,n,A,Exterior.third_windows Q C act poly (hc.adjust Q hz.log)
     I V hn (q.comp P.p) (kills_fourth P q) A ins powers central image commute ref⟩
 

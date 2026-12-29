@@ -29,15 +29,13 @@ variable (A : Plan E B κ)
     (tr : E.Run F v A.list) {σ : DyadicLaw F.G}
     (b : Letters σ F.e (fun j => F.i (v j)) weights)
 
-universe w
-variable (FR : Heat.Input.{0,w}) (zero : ∀ g, E.k 0 g 2 = 0)
+variable (zero : ∀ g, E.k 0 g 2 = 0)
 variable [Fintype ι] [IsProbabilityMeasure μ] [FiniteDimensional ℝ U]
     [MeasurableSpace F.L] [BorelSpace F.L] [MeasurableSpace F.G] [BorelSpace F.G]
     {ν : Measure F.G} [IsHaarMeasure ν] [SFinite ν] [ν.IsInvInvariant] [ν.IsMulRightInvariant]
     (hν : IsAddHaarMeasure (ν.map F.e.exp.symm))
 
-include b FR zero hν
-
+include b zero hν
 
 set_option maxHeartbeats 800000 in
 theorem zero_equation :
@@ -49,18 +47,18 @@ theorem zero_equation :
   constructor
   · intro j k
     have hh : (tr.B (some j)).i ∈ B := (tr.marks _).symm ▸ A.marked j
-    have hd := A.depth_zero FR zero
+    have hd := A.depth_zero zero
     have pair := A.ordered_small F v tr b (s := 0) (by linarith)
       (by linarith [E.strict.t_lt]) hh k
     rw [add_zero] at pair
     have he := mixed_zero t (stratifiedLaw F.H) hν (I j) (tr.equations _) (I k) (tr.equations _)
-      F.H (A.error_zero F v tr b FR zero hν j) pair
+      F.H (A.error_zero F v tr b zero hν j) pair
     rw [tr.marks,tr.marks] at he
     rw [add_zero]
     exact he
   have J : Letter F.e σ _ (F.i (v none)) 2 := b.letter tr.R.strong tr.R.P none
   let z := Schedule.choose E.strict.t_lt
-  have inc := A.temporal_density F v tr b FR zero z hν
+  have inc := A.temporal_density F v tr b zero z hν
   have area := A.actual_area F v tr b ν none τ
   rw [weights] at area
   have he := time_equation J (tr.equations none) (terms none) t (stratifiedLaw F.H) hν area
@@ -71,8 +69,8 @@ theorem zero_equation :
   exact he
 
 theorem zero_gain : Gains F.e ν σ tr.R B (E.mark A.Z) 0 :=
-  heat_gain F v hν FR b tr.toSystem (A.raw F v tr b) A.marks_span A.trace
-    (A.zero_equation F v tr b FR zero hν)
+  heat_gain F v hν b tr.toSystem (A.raw F v tr b) A.marks_span A.trace
+    (A.zero_equation F v tr b zero hν)
 
 end Plan
 

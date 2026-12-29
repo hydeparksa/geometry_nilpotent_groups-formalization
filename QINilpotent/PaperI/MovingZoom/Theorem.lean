@@ -20,7 +20,6 @@ variable {H M : Type*} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
     [NormedAddCommGroup M] [NormedSpace ℝ M] [FiniteDimensional ℝ M]
     {d : ExpChart H M} {m : ℕ} {D : CentralFiltration d m} (Q : Split D)
 
-
 variable {P Q} (Φ : Identification P Q)
 
 open TopologicalSpace
@@ -32,7 +31,6 @@ variable {B : L ≃ M} {z : P.Point} {Φ : Identification P Q}
 
 include ht h diff
 
-universe w
 variable {S : Set G} {T : Set H} {K : ℕ} (b₀ : IsCompact S) (b₁ : S ∈ 𝓝 (1 : G))
     (r₀ : IsCompact T) (r₁ : T ∈ 𝓝 (1 : H)) (qi : ∀ i, WordQI S T K (F i))
 
@@ -47,8 +45,8 @@ theorem PansuAt.moving_limit :
   exact ⟨R,i,hr,pointwise_of_tests Φ hr (A := a)
     (fun n => (cmp _ (rebased_qi (qi (i n)) _)).upper) hu test⟩
 
-theorem PansuAt.lifts (FR : Estimates.Heat.Input.{0,w}) : LiftsModulo Φ := by
+theorem PansuAt.lifts : LiftsModulo Φ := by
   obtain ⟨R,i,hr,lim⟩ := diff.moving_limit ht h b₀ b₁ r₀ r₁ qi
-  exact th_moving Φ b₀ b₁ r₀ r₁ hr (fun n => rebased_qi (qi (i n)) _) lim FR
+  exact th_moving Φ b₀ b₁ r₀ r₁ hr (fun n => rebased_qi (qi (i n)) _) lim
 
 end QINilpotent.PaperI.Moving

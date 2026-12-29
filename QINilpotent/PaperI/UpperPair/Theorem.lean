@@ -34,9 +34,6 @@ variable {H M : Type*} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
     (hc : OnCompacts μ F.b) (one : ∀ ω, F.b 1 ω = 0)
 
 include Q C h mom reg b₀ b₁ cpt r₁ qi hc one
-universe w
-variable (FR : Heat.Input.{0,w})
-include FR
 
 set_option maxHeartbeats 1000000 in
 theorem pr_pair :
@@ -65,11 +62,11 @@ theorem pr_pair :
     have mem : ⁅V.s x,⁅V.s y,V.s w⁆⁆ ∈ third I :=
       LieSubmodule.lie_mem_lie (V.mem x) (LieSubmodule.lie_mem_lie (V.mem y) (V.mem w))
     exact read.kill _ ((P.zero _ mem).mp ((tensor V P.p).mem_common.mp (comm hw) x y))
-  have scalar := scalar_of_least Q C h mom reg b₀ b₁ cpt r₁ qi hc one FR I V least hz p read
+  have scalar := scalar_of_least Q C h mom reg b₀ b₁ cpt r₁ qi hc one I V least hz p read
   obtain ⟨n,⟨A⟩⟩ := scalar.1.diagonal
   have : Nonempty (Fin n) := active V A read hz' ne
   obtain ⟨A',clean⟩ := cleaned_diagonal V A read.kill
-  exact clean_contradiction Q C h mom reg b₀ b₁ cpt r₁ qi hc one FR
+  exact clean_contradiction Q C h mom reg b₀ b₁ cpt r₁ qi hc one
     I (corrected V p A) least hz p read A' clean (cleaned_zero V A read.kill inside zero)
 
 end QINilpotent.PaperI.Upper

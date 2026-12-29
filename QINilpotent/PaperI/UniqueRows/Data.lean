@@ -28,9 +28,6 @@ variable {H M : Type*} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
     (hc : OnCompacts μ F.b) (one : ∀ ω, F.b 1 ω = 0)
 
 include Q C h mom reg b₀ b₁ cpt r₁ qi hc one
-universe w
-variable (FR : Heat.Input.{0,w})
-include FR
 variable {U : Type*} [AddCommGroup U] [Module ℝ U] [FiniteDimensional ℝ U]
 variable {W : Type*} [AddCommGroup W] [Module ℝ W] [FiniteDimensional ℝ W]
 
@@ -50,11 +47,11 @@ theorem regular_data :
   intro _ _ I V least hz P
   obtain ⟨q,hq⟩ := Kernels.maximal_exists (tensor V P.p)
   obtain ⟨central,image,commute,ref,⟨n,⟨A⟩⟩,ins,powers⟩ :=
-    inside_of_least Q C h mom reg b₀ b₁ cpt r₁ qi hc one FR I V least hz P q hq
+    inside_of_least Q C h mom reg b₀ b₁ cpt r₁ qi hc one I V least hz P q hq
   have act := hz.changed D h Q
   have hn := (Cocycle.concentrated_iff D I).mp hz.attained
   have poly := h.after_moments D C mom (hz.gauge h) (hz.twisted D h)
-  have he := ((common_of_least Q C h mom reg b₀ b₁ cpt r₁ qi hc one FR
+  have he := ((common_of_least Q C h mom reg b₀ b₁ cpt r₁ qi hc one
     I V least hz P).2 q hq).1
   refine ⟨_,n,Exterior.lifted V (q.comp P.p) A (kills_fourth P q),fun v => ?_,
     Exterior.lifted_zero V (q.comp P.p) (kills_fourth P q) A _ image,?_⟩

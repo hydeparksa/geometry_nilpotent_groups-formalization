@@ -9,6 +9,9 @@ import sys
 
 paper_url = 'https://github.com/hydeparksa/qi-nilpotent-current/blob/bb97c54b92a83c9cea6749321f6a1b0b9a5e8959/final-paper'
 papers = Path(os.environ['QI_PAPERS']).resolve() if 'QI_PAPERS' in os.environ else None
+# These are the two general assertions of §3. The classification and
+# marked results use the direct time estimate in EstimateEnergy instead.
+conditional_labels = {'PaperI.le:heat', 'PaperI.co:time'}
 reports = [('PaperI', 'AUDIT-PAPER-I.md'), ('PaperII', 'AUDIT-PAPER-II.md')]
 theorem_link = re.compile(r'\[`(QINilpotent\.[^`]+)`\]\((QINilpotent/[^)#]+\.lean)(?:#L(\d+))?\)')
 
@@ -52,7 +55,10 @@ def check_statements(theorems, heat):
                 expected = 'Derived'
             elif key == 'PaperII.prin:gauss':
                 expected = 'Applications'
-            if any(name in heat_names for name, _, _ in links):
+            conditional = any(name in heat_names for name, _, _ in links)
+            if conditional != (key in conditional_labels):
+                sys.exit(f'Unexpected heat dependence or missing conditional result for {key}')
+            if conditional:
                 expected = 'Verified (FR)'
             if status.strip() != expected:
                 sys.exit(f'Incorrect audit status for {key} in {report}, expected {expected}')
@@ -60,11 +66,14 @@ def check_statements(theorems, heat):
                 mod = module_name(file)
                 if (mod, name) not in theorems:
                     sys.exit(f'{key} refers to {name}, not a public theorem in {mod}')
-                if location:
-                    lines = Path(file).read_text().splitlines()
-                    n = int(location)
-                    if not 1 <= n <= len(lines) or name.split('.')[-1] not in lines[n - 1]:
-                        sys.exit(f'Stale location for {name} in {file} at line {n}')
+                if not location:
+                    sys.exit(f'Missing source line for {name} in {file}')
+                lines = Path(file).read_text().splitlines()
+                n = int(location)
+                short = re.escape(name.rsplit('.', 1)[-1])
+                declaration = rf'\b(?:theorem|lemma)\b.*\b{short}(?=\W|$)'
+                if not 1 <= n <= len(lines) or not re.search(declaration, lines[n - 1]):
+                    sys.exit(f'Stale location for {name} in {file} at line {n}')
                 targets += 1
         if inventory != seen:
             sys.exit(f'Missing labels in {report} {sorted(inventory - seen)}')
@@ -137,12 +146,16 @@ def check_heat_register(heat):
     """Match the external theorem index to the compiled theorem types."""
     rows = re.compile(r'^\| \[([^\]]+)\]\((QINilpotent/PaperI/[^)]+\.lean)\) \| ([^|]+) \|$')
     registered = []
+    seen = set()
     for line in Path('EXTERNAL_RESULTS.md').read_text().splitlines():
         match = rows.match(line)
         if match:
             title, path, names = match.groups()
-            if path != f'QINilpotent/PaperI/{title}.lean':
-                sys.exit(f'Incorrect external theorem link for {title}')
+            if path != f'QINilpotent/PaperI/{title}.lean' or path in seen:
+                sys.exit(f'Incorrect or repeated external theorem link for {title}')
+            seen.add(path)
+            if not re.fullmatch(r'`[^`]+`(?:, `[^`]+`)*', names):
+                sys.exit(f'Incomplete external theorem list for {title}')
             for name in re.findall(r'`([^`]+)`', names):
                 registered.append((module_name(path), 'QINilpotent.PaperI.' + name))
     if sorted(registered) != sorted(heat):
@@ -164,17 +177,19 @@ check_revisions()
 sources = sorted(Path('QINilpotent').rglob('*.lean'))
 if not sources:
     sys.exit('No project sources found')
-expected = set()
-for file in [Path('QINilpotent.lean'), *sources]:
+# Challenge is a separate statement module. Only it may contain placeholders.
+# Verify.lean audits the library. Comparator checks the exported solution.
+library = [Path('QINilpotent.lean'), *sources]
+expected = {module_name(file) for file in library}
+for file in [Path('Solution.lean'), *library]:
     if re.search(r'\b(sorry|admit|axiom|native_decide|unsafe)\b', file.read_text()):
         sys.exit(f'Untrusted construct in {file}')
-    expected.add(module_name(file))
 
 # Restrict the printed index to the modules cited in the tables. The axiom and
 # proof checks still inspect every declaration in the project.
 cited = {module_name(file) for _, report in reports
          for _, file, _ in theorem_link.findall(Path(report).read_text())}
-sp.run(['lake', 'build'], check=True)
+sp.run(['lake', 'build', 'QINilpotent', 'Solution'], check=True)
 audit = sp.run(['lake', 'env', 'lean', 'Verify.lean'], text=True, stdout=sp.PIPE,
                env={**os.environ, 'QI_CHECK_STATEMENTS': '\n'.join(sorted(cited))})
 theorems = set()
@@ -233,11 +248,17 @@ for route, other in [('First', 'Second'), ('Second', 'First')]:
 check_statements(theorems, heat)
 check_heat_register(heat)
 for module, name in heat:
-    if not module.startswith('QINilpotent.PaperI.'):
+    if not name.startswith('QINilpotent.PaperI.Estimates.Heat.') or not module.startswith((
+            'QINilpotent.PaperI.AuditTime.', 'QINilpotent.PaperI.EstimateDrift.',
+            'QINilpotent.PaperI.EstimateFR.', 'QINilpotent.PaperI.EstimatePotential.',
+            'QINilpotent.PaperI.EstimateTime.', 'QINilpotent.PaperI.HeatHaar.',
+            'QINilpotent.PaperI.HeatRandom.', 'QINilpotent.PaperI.HeatRepresentations.',
+            'QINilpotent.PaperI.HeatSymmetry.')):
         sys.exit(f'Unexpected heat hypothesis in {name}')
     if args.list_heat:
         print(name, 'in', module.replace('.', '/') + '.lean')
-print(f'Found {len(heat)} theorem types mentioning the heat hypothesis.')
+print(f'Found {len(heat)} supplementary theorem types mentioning the heat statement.')
+print('Checked both uses of the direct estimate and the classification without the heat input.')
 print(f'Verified coverage of all {len(sources)} project sources and the root module.', flush=True)
 if args.replay:
     sp.run(['lake', 'env', 'lean', '-j2', '--run', 'Replay.lean'], check=True)

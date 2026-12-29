@@ -52,7 +52,7 @@ private theorem compare {L : Type*} (p : Set L → Prop) (r s : LieRing L)
   subst b
   exact id
 
-theorem least_discrepancy (FR : Estimates.Heat.Input.{0,w}) :
+theorem least_discrepancy :
     ∃ I : LieIdeal ℝ 𝔥, T.Attained I ∧
       (∀ J : LieIdeal ℝ 𝔥, T.Attained J → I ≤ J) ∧
       Central I ∧ Detection.fourth I = ⊥ := by
@@ -61,6 +61,6 @@ theorem least_discrepancy (FR : Estimates.Heat.Input.{0,w}) :
   refine compare T.Attained (ExpChart.lieRing (B).law) inferInstance
     (ExpChart.lieAlgebra (B).law) inferInstance ring_at_one rfl ?_
   exact T.regular.least_discrepancy (groupFiltration (B).law) (groupFiltration (A).law)
-    (riemannian_subdivision 𝓘(ℝ,E)) (riemannian_subdivision 𝓘(ℝ,F)) FR
+    (riemannian_subdivision 𝓘(ℝ,E)) (riemannian_subdivision 𝓘(ℝ,F))
 
 end QINilpotent.PaperI.Main

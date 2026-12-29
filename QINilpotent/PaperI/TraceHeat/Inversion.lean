@@ -1,5 +1,6 @@
 module
 
+public import QINilpotent.PaperI.EstimateEnergy.Potentials
 public import QINilpotent.PaperI.TraceHeat.Cancel
 public import QINilpotent.PaperI.TraceHeat.Rows
 
@@ -12,17 +13,15 @@ open scoped NNReal ENNReal Pointwise
 open Cuts PaperII.Weak Geometry
 open Estimates Transfer Areas Measure Powers
 open Loops
-universe w
 variable {V κ : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [Fintype κ]
     {c : ℕ} (F : Geometry.Free.Model V c) (v : Basis (Option κ) ℝ V)
     [MeasurableSpace F.L] [BorelSpace F.L] [MeasurableSpace F.G] [BorelSpace F.G]
     {ν : Measure F.G} [IsHaarMeasure ν] [SFinite ν] [ν.IsMulRightInvariant]
     (hν : IsAddHaarMeasure (ν.map F.e.exp.symm))
-    (FR : Heat.Input.{0,w})
     {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
     {σ : DyadicLaw F.G} (b : Letters σ F.e (fun j => F.i (v j)) weights)
 
-include hν FR b
+include hν b
 set_option maxHeartbeats 600000 in
 theorem inversion {d r : ℝ} {f : F.G → Hilbert μ} (hc : Continuous f)
     (bound : BoxCost d (sample σ (anchored f)))
@@ -40,8 +39,8 @@ theorem inversion {d r : ℝ} {f : F.G → Hilbert μ} (hc : Continuous f)
   have hw (j : Option κ) : weights j = 1 * ((clock κ).weight j:ℝ) := by
     cases j <;> norm_num [weights,clock]
   have hz : High (Square μ) (ν.map F.e.exp.symm) z := by
-    refine Heat.time_on_list F (ν.map F.e.exp.symm) ν (clock κ) zero_lt_one hw
-      (anchored_cont hc) bound rfl v b (FR F v _) ?_ ?_
+    refine Heat.Energy.trace_on_list F (ν.map F.e.exp.symm) ν (clock κ) zero_lt_one hw
+      (anchored_cont hc) bound rfl v b (y := none) rfl ?_ ?_
     · simp only [clock,Heat.clockField,Heat.laplaceField,Finset.sum_map,
         Function.Embedding.coeFn_mk,Function.comp_apply,pow_two,mul_apply_eq_comp]
       simp_rw [he]

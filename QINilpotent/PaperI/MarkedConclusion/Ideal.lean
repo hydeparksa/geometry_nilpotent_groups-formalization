@@ -31,9 +31,6 @@ variable {H M : Type*} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
     (hc : OnCompacts μ F.b) (one : ∀ ω, F.b 1 ω = 0)
 
 include Q C h mom reg b₀ b₁ cpt r₁ qi hc one
-universe w
-variable (FR : Heat.Input.{0,w})
-include FR
 
 theorem Cocycle.Marked.intro_ideal :
     let _ := ExpChart.lieRing D.smooth
@@ -44,7 +41,7 @@ theorem Cocycle.Marked.intro_ideal :
   intro _ _
   obtain ⟨I,Z,least,eq,hz⟩ := h.least_realising D C
   subst θ
-  have bound := Upper.th_class Q C h mom reg b₀ b₁ cpt r₁ qi hc one FR
+  have bound := Upper.th_class Q C h mom reg b₀ b₁ cpt r₁ qi hc one
     I (Piece.standard (second_le I)) least hz
   exact ⟨I,least,bound.central,bound.zero⟩
 

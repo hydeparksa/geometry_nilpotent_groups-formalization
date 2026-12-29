@@ -32,9 +32,6 @@ variable {H M : Type*} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
     (hc : OnCompacts μ F.b) (one : ∀ ω, F.b 1 ω = 0)
 
 include Q C h mom reg b₀ b₁ cpt r₁ qi hc one
-universe w
-variable (FR : Heat.Input.{0,w})
-include FR
 
 theorem th_class :
     let _ := ExpChart.lieRing D.smooth
@@ -51,6 +48,6 @@ theorem th_class :
   have hn := (Cocycle.concentrated_iff D I).mp hz.attained
   have poly := h.after_moments D C mom (hz.gauge h) (hz.twisted D h)
   exact class_of_pair D Q h.acts hz.log act C poly reg b₀ b₁ cpt r₁ qi hc one I V hn
-    (pr_pair Q C h mom reg b₀ b₁ cpt r₁ qi hc one FR I V least hz)
+    (pr_pair Q C h mom reg b₀ b₁ cpt r₁ qi hc one I V least hz)
 
 end QINilpotent.PaperI.Upper

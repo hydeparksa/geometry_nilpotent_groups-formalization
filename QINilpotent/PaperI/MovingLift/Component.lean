@@ -33,15 +33,13 @@ variable [MeasurableSpace Ω] [BorelSpace Ω] {μ : ProbabilityMeasure Ω}
     (inv : (T.motion π).Invariant μ) (erg : (T.motion π).Ergodic μ)
     (b₀ : IsCompact B) (b₁ : B ∈ 𝓝 (1 : G)) (r₀ : IsCompact E) (r₁ : E ∈ 𝓝 (1 : H))
 
-    (FR : Estimates.Heat.Input.{0,w})
-
-include inv erg b₀ b₁ r₀ r₁ FR
+include inv erg b₀ b₁ r₀ r₁
 
 theorem component_liftable : Liftable Φ (block Φ T π μ) := by
   obtain ⟨θ,h,mom,eq⟩ := component_marked T π inv erg b₀ b₁ r₀ r₁ P Q
   obtain ⟨cuts,hP⟩ := h.cuts C
   have rig := h.th_main Q C mom (T.regular π inv D _ Q.ordinary.kill)
-    b₀ b₁ r₀ r₁ (T.word π inv) (T.bounded π inv) (T.log_zero π) FR
+    b₀ b₁ r₀ r₁ (T.word π inv) (T.bounded π inv) (T.log_zero π)
     Q.ordinary hP (Q.project_surj 0) (fun x => (Q.first_ker x).mp)
   let _ := ExpChart.lieRing Q.ordinary.smooth
   let _ := ExpChart.lieAlgebra Q.ordinary.smooth

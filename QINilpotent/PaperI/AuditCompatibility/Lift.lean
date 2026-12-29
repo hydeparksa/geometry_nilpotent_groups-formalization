@@ -27,13 +27,11 @@ variable [IsIsometricSMul H H] [IsTopologicalGroup H] [FiniteDimensional ℝ M]
     [FiniteDimensional ℝ L] [IsIsometricSMul G G] [IsTopologicalGroup G] {c : ℕ}
     (C : CentralFiltration e c)
     (u : Subdivision G) (v : Subdivision H)
-universe w
-variable (FR : Estimates.Heat.Input.{0,w})
     (O : Ordinary d V W) {Z : Change e T.shift.koopman d}
     (eq : ∀ a, (fun ω => T.jet ω a) =ᵐ[μ] rep (Z.θ a))
     (hP : ScalarCuts e T.shift.koopman P)
     (Λ : Dual ℝ (ℕ → ℝ)) (correct : Extends Λ)
-include D C u v FR eq hP correct
+include D C u v eq hP correct
 
 set_option maxHeartbeats 800000 in
 theorem specified_simultaneous (s : L →ₗ[ℝ] Chains L)
@@ -77,7 +75,7 @@ theorem specified_simultaneous (s : L →ₗ[ℝ] Chains L)
   let hn := (Cocycle.concentrated_iff D I).mp hz.attained
   obtain ⟨B,hb,q⟩ := h.specified_lift Q C mom (T.regular v D Q)
     (u.compact 1) (unit_nhds G) (v.compact 1) (unit_nhds H) qi
-    (T.on_compacts v) T.log_zero FR hc Λ correct s hs I Y (Piece.standard (third_le I)) least hz
+    (T.on_compacts v) T.log_zero hc Λ correct s hs I Y (Piece.standard (third_le I)) least hz
   refine ⟨mc,hn,B,hb,fun J hj => ?_,fun a => ?_,fun z hz' a f => ?_⟩
   · obtain ⟨k,t⟩ := q.project h.stationary C.smooth mc hn _ _ hc (low _ hj)
       (Piece.standard (second_le J)) (Piece.standard (third_le J)) Λ

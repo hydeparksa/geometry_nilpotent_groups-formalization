@@ -28,9 +28,6 @@ variable {H M : Type*} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
     (hc : OnCompacts μ F.b) (one : ∀ ω, F.b 1 ω = 0)
 
 include Q C h mom reg b₀ b₁ cpt r₁ qi hc one
-universe w
-variable (FR : Heat.Input.{0,w})
-include FR
 variable {U : Type*} [AddCommGroup U] [Module ℝ U] [FiniteDimensional ℝ U]
 variable {W : Type*} [AddCommGroup W] [Module ℝ W] [FiniteDimensional ℝ W]
 variable {Y₁ Y₂ : Type*} [NormedAddCommGroup Y₁] [NormedSpace ℝ Y₁] [FiniteDimensional ℝ Y₁]
@@ -53,7 +50,7 @@ theorem unique_row :
   let _ : LieModule.IsNilpotent M M := nilpotence D
   intro _ _ I V least hz P l kill a
   obtain ⟨f,n,A,ker,active,win⟩ :=
-    regular_data Q C h mom reg b₀ b₁ cpt r₁ qi hc one FR I V least hz P
+    regular_data Q C h mom reg b₀ b₁ cpt r₁ qi hc one I V least hz P
   let T := Piece.standard (third_le I)
   let m := l.comp (O.q.comp T.s)
   have he : ∀ u, (∀ i, A.x i u = 0) → ∀ v, m (beta V T u v) = 0 := by

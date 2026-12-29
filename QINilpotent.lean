@@ -48,3 +48,6 @@ public import QINilpotent.PaperI.RemoveCommon
 public import QINilpotent.PaperI.ReturnWindow.Strict
 public import QINilpotent.PaperI.ThresholdPhysical.Regularise
 public import QINilpotent.PaperI.UniqueRows.Theorem
+
+-- Paper I local estimates for the time derivative
+public import QINilpotent.PaperI.EstimateEnergy.Potentials

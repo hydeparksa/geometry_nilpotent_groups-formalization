@@ -36,20 +36,17 @@ variable {K : Type*} [TopologicalSpace K] [MeasurableSpace K] [BorelSpace K]
     {σ : Measure K} [IsProbabilityMeasure σ]
     [CompactSpace K] (D₀ : (T.motion π).Resolution μ σ)
 
-
 attribute [local instance] gradedMetric graded_left
   Submodule.isClosed_of_finiteDimensional homogeneousQuotient isometric_quotient
 
-variable (FR : Estimates.Heat.Input.{0,w})
-    (b₀ : IsCompact B) (b₁ : B ∈ 𝓝 (1 : G)) (r₀ : IsCompact E) (r₁ : E ∈ 𝓝 (1 : H))
+variable (b₀ : IsCompact B) (b₁ : B ∈ 𝓝 (1 : G)) (r₀ : IsCompact E) (r₁ : E ∈ 𝓝 (1 : H))
     {R : ℕ → ℝ} {ξ : ℕ → Ω} (hr : Tendsto R atTop atTop)
     (cone : ConeLimit Φ R (fun j => (π (ξ j)).val))
-
 
 variable {s : ℕ → ℕ} (hs : Tendsto s atTop atTop) (pos : ∀ i, 0 < R (s i))
     (lim : ScaledLimit (T.motion π) η φ P (R ∘ s) (ξ ∘ s) μ)
 
-include b₀ b₁ r₀ r₁ FR sm co mass hr cone D₀ hs pos lim
+include b₀ b₁ r₀ r₁ sm co mass hr cone D₀ hs pos lim
 
 theorem moving_density : LiftsModulo Φ ∧ (Agrees T π D₀ P Q → Lifts Φ) := by
   let W := Free.model (letters Q) (Nat.succ_pos (c+m))
@@ -63,6 +60,6 @@ theorem moving_density : LiftsModulo Φ ∧ (Agrees T π D₀ P Q → Lifts Φ) 
   have mom : OrderMoments f σ (fun k => block Φ T π (D₀.law k)) :=
     le_ordered_weight Φ W hc T π ν χ mass' inv D₀ le f b₀ b₁ r₀ r₁ hr cone hs pos h
   exact law_mod_common Φ W T π D₀ le mom
-    (D₀.erg.mono fun k ek => component_liftable Φ T π (D₀.inv k) ek b₀ b₁ r₀ r₁ FR)
+    (D₀.erg.mono fun k ek => component_liftable Φ T π (D₀.inv k) ek b₀ b₁ r₀ r₁)
 
 end QINilpotent.PaperI.Moving

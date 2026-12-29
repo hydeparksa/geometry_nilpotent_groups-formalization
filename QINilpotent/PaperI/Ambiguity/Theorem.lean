@@ -27,9 +27,6 @@ variable {H M : Type*} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
     (hc : OnCompacts μ F.b) (one : ∀ ω, F.b 1 ω = 0)
 
 include Q C h mom reg b₀ b₁ cpt r₁ qi hc one
-universe w
-variable (FR : Heat.Input.{0,w})
-include FR
 variable {U : Type*} [AddCommGroup U] [Module ℝ U] [FiniteDimensional ℝ U]
 variable {W : Type*} [AddCommGroup W] [Module ℝ W]
     {P P' : ℕ → Space S} (hP : Common e P) (hP' : Common e P')
@@ -59,7 +56,7 @@ theorem th_ambiguity :
   let _ := ExpChart.lieRing C.smooth
   let _ := ExpChart.lieAlgebra C.smooth
   intro _ _ _ _ _ I V T least hz mc hn
-  obtain ⟨central,test⟩ := test_of_least Q C h mom reg b₀ b₁ cpt r₁ qi hc one FR I V least hz
+  obtain ⟨central,test⟩ := test_of_least Q C h mom reg b₀ b₁ cpt r₁ qi hc one I V least hz
   exact compare h.stationary C mc hn V T hP hP' Λ Λ' correct correct' h.strong central test
 
 end QINilpotent.PaperI.Ambiguity

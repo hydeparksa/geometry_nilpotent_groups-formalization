@@ -25,10 +25,7 @@ variable {H M : Type*} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
     {U : Type*} [AddCommGroup U] [Module ℝ U] [FiniteDimensional ℝ U]
 variable {ι : Type*} [Fintype ι] (hc : OnCompacts μ F.b)
 
-universe w
-variable (FR : Heat.Input.{0,w})
-include Q C h mom hc FR
-
+include Q C h mom hc
 
 set_option maxHeartbeats 1000000 in
 theorem pr_trace :
@@ -59,6 +56,6 @@ theorem pr_trace :
       rfl
     change price e F A.ref V.p V.s (secondRow V p 0) g 2 = 0
     simp [price,hh]
-  exact E.result FR zero le X span cond
+  exact E.result zero le X span cond
 
 end QINilpotent.PaperI.Traces

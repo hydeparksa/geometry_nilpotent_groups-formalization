@@ -30,7 +30,7 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (A : Exponential I G L) (B : Exponential J H M)
 include A B
 
-theorem riemannian_classification (FR : Estimates.Heat.Input.{0,w}) :
+theorem riemannian_classification :
     (∃ (f : G → H) (K c : ℝ), QuasiIsometry K c f) ↔
       ∃ f : G ≃* H, ContMDiff I J ∞ f ∧ ContMDiff J I ∞ f.symm := by
   let _ := topologicalGroup_of_lieGroup I ∞ (G := G)
@@ -39,7 +39,7 @@ theorem riemannian_classification (FR : Estimates.Heat.Input.{0,w}) :
   have t := riemannian_subdivision J (M := H)
   constructor
   · rintro ⟨f,K,c,h⟩
-    obtain ⟨g,p,q⟩ := iso_of_quasi (groupFiltration A.law) (groupFiltration B.law) FR s t h
+    obtain ⟨g,p,q⟩ := iso_of_quasi (groupFiltration A.law) (groupFiltration B.law) s t h
     exact ⟨g.toMulEquiv,A.smooth_of_coordinates B p,B.smooth_of_coordinates A q⟩
   rintro ⟨g,p,q⟩
   let _ := A.chart.exp.symm.isClosedEmbedding.locallyCompactSpace

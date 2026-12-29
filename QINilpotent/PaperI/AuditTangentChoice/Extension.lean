@@ -37,7 +37,7 @@ variable {P R : ℕ → Hilbert μ →L[ℝ] Hilbert μ}
 variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
     [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
 
-theorem simultaneous_partial (FR : Estimates.Heat.Input.{0,w})
+theorem simultaneous_partial
     (I : LieIdeal ℝ 𝔥) (low : ∀ J : LieIdeal ℝ 𝔥, T.Attained J → I ≤ J)
     {b : Ω → 𝔥} {w : 𝔤 → Ω → 𝔥} (g : T.CentredAt I b w) (hP : T.Common P)
     (p : 𝔥 →ₗ[ℝ] V) (q : 𝔥 →ₗ[ℝ] W)
@@ -52,7 +52,7 @@ theorem simultaneous_partial (FR : Estimates.Heat.Input.{0,w})
         (∀ x (l : Dual ℝ W), l (q (B x)) = L ⟨_,dom x l⟩) ∧
         ∀ J : LieIdeal ℝ 𝔥, T.Attained J → T.Agrees J b w hP Λ B ∧ T.Reads J b w P B := by
   obtain ⟨Λ,ag,ex⟩ := extend_limit U L sub lim
-  obtain ⟨B,h,a,s⟩ := (simultaneous T FR I low g hP Λ ex p q onto ker β br).2
+  obtain ⟨B,h,a,s⟩ := (simultaneous T I low g hP Λ ex p q onto ker β br).2
   exact ⟨Λ,ex,ag,B,h,fun x l => (a z hz x l).trans (ag ⟨_,dom x l⟩),
     fun J hj => ⟨s J hj,(s J hj).reads T ex⟩⟩
 

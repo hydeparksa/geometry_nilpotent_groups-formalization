@@ -44,8 +44,7 @@ variable {Ω : Type u} [TopologicalSpace Ω] [CompactSpace Ω] [SecondCountableT
 /-- Agreement of almost every component on the common kernel gives a
 lift on every graded layer. One limiting law along one subsequence suffices. -/
 theorem moving_agreement {K c : ℝ} {f : ℕ → G → H} (h : ∀ n, QuasiIsometry K c (f n))
-    (p : ℕ → G) {r : ℕ → ℝ} (hr : Tendsto r atTop atTop)
-    (FR : Estimates.Heat.Input.{0,w}) :
+    (p : ℕ → G) {r : ℕ → ℝ} (hr : Tendsto r atTop atTop) :
     let _ := topologicalGroup_of_lieGroup 𝓘(ℝ,E) ∞ (G := G)
     let _ := topologicalGroup_of_lieGroup 𝓘(ℝ,F) ∞ (G := H)
     ∀ {P : Split (groupFiltration (A).law)} {Q : Split (groupFiltration (B).law)}
@@ -63,7 +62,7 @@ theorem moving_agreement {K c : ℝ} {f : ℕ → G → H} (h : ∀ n, QuasiIsom
           b x - Φ.map (P.pr i x) ∈ (layer 𝔥 (i+1)).toSubmodule := by
   intro _ _ P Q Φ lim φ sm co nn mass S U J ξ close based s hs law a agree
   exact prescribed_lift (moving_smoothing Φ (riemannian_subdivision 𝓘(ℝ,E))
-    (riemannian_subdivision 𝓘(ℝ,F)) a FR hr (fun n => quasi_rebased (h n) (p n)) lim
+    (riemannian_subdivision 𝓘(ℝ,F)) a hr (fun n => quasi_rebased (h n) (p n)) lim
     sm co nn mass S close based hs law agree)
 
 end QINilpotent.PaperI.Main

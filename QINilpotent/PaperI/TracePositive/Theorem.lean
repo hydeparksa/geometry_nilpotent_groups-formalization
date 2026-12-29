@@ -29,10 +29,9 @@ variable (A : Plan E B κ)
     (tr : E.Run F v A.list) {σ : DyadicLaw F.G}
     (b : Letters σ F.e (fun j => F.i (v j)) weights)
 
-universe w
-variable (FR : Heat.Input.{0,w}) (zero : ∀ g, E.k 0 g 2 = 0)
+variable (zero : ∀ g, E.k 0 g 2 = 0)
 
-include FR zero
+include zero
 
 variable [Fintype ι] [IsProbabilityMeasure μ] [FiniteDimensional ℝ U]
 section
@@ -42,7 +41,7 @@ variable [MeasurableSpace F.L] [BorelSpace F.L] [MeasurableSpace F.G] [BorelSpac
 include b hν
 theorem positive_gain (h : Margin (E.depth B A.Z) s) :
     Gains F.e ν σ tr.R B (E.mark A.Z) s :=
-  heat_gain F v hν FR b tr.toSystem (A.raw F v tr b) A.marks_span A.trace
+  heat_gain F v hν b tr.toSystem (A.raw F v tr b) A.marks_span A.trace
     (A.positive_equation F v tr b hν zero h)
 
 end
@@ -64,17 +63,17 @@ theorem positive_return (h : Margin (E.depth B A.Z) s) (ht : s < 1) :
   have := haar_right F.e F.D ν F.H.smooth
   have := haar_inv F.e F.D ν F.H.smooth
   have b := weighted_letters F.substitution v weights (weights_positive (κ := κ))
-  exact A.returned F v tr b hν (A.positive_gain F v tr b FR zero hν h) (A.positive h) ht
+  exact A.returned F v tr b hν (A.positive_gain F v tr b zero hν h) (A.positive h) ht
 
 theorem depth_zero : E.depth B A.Z = 0 := by
   refine (E.depth_nonneg B A.Z).eq_or_lt.elim Eq.symm fun hd => False.elim ?_
   obtain ⟨s,hs,h⟩ := improve hd
-  exact hs.not_ge (A.positive_return FR zero h (hs.trans_le (E.depth_le B A.derived))).2
+  exact hs.not_ge (A.positive_return zero h (hs.trans_le (E.depth_le B A.derived))).2
 
 theorem mixed_full (hs : 0 < s) : E.Full B A.Z (mixed T B) s := by
   obtain ⟨t,ht,ht'⟩ := exists_between (lt_min hs zero_lt_one)
-  have h : Margin (E.depth B A.Z) t := by rw [A.depth_zero FR zero]; exact .of_zero ht
-  exact (A.positive_return FR zero h (lt_min_iff.mp ht').2).1.raise (lt_min_iff.mp ht').1.le
+  have h : Margin (E.depth B A.Z) t := by rw [A.depth_zero zero]; exact .of_zero ht
+  exact (A.positive_return zero h (lt_min_iff.mp ht').2).1.raise (lt_min_iff.mp ht').1.le
 
 end Plan
 

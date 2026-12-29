@@ -27,18 +27,17 @@ variable {B : Set G} {E : Set H} {K : ℕ}
     (b₀ : IsCompact B) (b₁ : B ∈ 𝓝 (1 : G)) (r₀ : IsCompact E) (r₁ : E ∈ 𝓝 (1 : H))
     {R : ℕ → ℝ} {F : ℕ → G → H} (hr : Tendsto R atTop atTop)
     (qi : ∀ n, WordQI B E K (F n)) (lim : PointwiseLimit Φ R F)
-    (FR : Estimates.Heat.Input.{0,w})
 
-include b₀ b₁ r₀ r₁ hr qi lim FR
+include b₀ b₁ r₀ r₁ hr qi lim
 
 theorem th_moving : LiftsModulo Φ := by
   obtain ⟨T,U,hu,t,_⟩ := lim.hull hr b₀ b₁ r₀ r₁ qi
   obtain ⟨Ω,tΩ,co,sep,cnt,⟨π⟩⟩ := Family.model.{u,_,_,_,_} T
   let ω (j : ℕ) := π.symm ⟨U j,hu j⟩
-  apply moving_cone Φ T π FR b₀ b₁ r₀ r₁ (ω := ω) hr
+  apply moving_cone Φ T π b₀ b₁ r₀ r₁ (ω := ω) hr
   simpa only [ω,π.apply_symm_apply] using t
 
 theorem th_moving_full (zero : common P = ⊥) : Lifts Φ :=
-  (th_moving Φ b₀ b₁ r₀ r₁ hr qi lim FR).full zero
+  (th_moving Φ b₀ b₁ r₀ r₁ hr qi lim).full zero
 
 end QINilpotent.PaperI.Moving

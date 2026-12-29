@@ -1,0 +1,177 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+
+project:
+  name: "Quasi-isometric classification of nilpotent Lie groups and bilipschitz rigidity of Carnot groups"
+  description: >-
+    Two simply connected nilpotent real Lie groups with left invariant
+    Riemannian distances are quasi-isometric if and only if they are
+    isomorphic as Lie groups. The proof uses a rigidity theorem for Carnot
+    groups. Suppose that the only horizontal vector commuting with the
+    whole second layer is zero. Then every bilipschitz self-embedding is
+    a graded automorphism followed by a left translation. Two proofs of
+    this rigidity theorem use volume comparison and defining relations,
+    respectively.
+  authors: ["Roman Sauer"]
+  responsible_maintainers: ["Roman Sauer"]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.GR, math.DG]
+  msc2020: ["20F65", "22E25", "53C17"]
+
+sources:
+  - title: "Quasi-isometric rigidity of simply connected nilpotent Lie groups"
+    type: paper
+    id: "https://github.com/hydeparksa/qi-nilpotent-current/blob/bb97c54b92a83c9cea6749321f6a1b0b9a5e8959/final-paper/rigidity/introduction.tex#L22"
+    location: "Paper I, research draft of 29 December 2026, §1, Classification (main:classification)"
+    relationship: formalizes
+    note: >-
+      The classification follows the unpublished manuscript with a direct
+      proof of the two estimates needed in the argument. Its geometric
+      inputs come from the first proof in Paper II. The manuscript repository
+      may have restricted access. The Lean statements are self-contained.
+  - title: "Global bilipschitz rigidity of Carnot groups"
+    type: paper
+    id: "https://github.com/hydeparksa/qi-nilpotent-current/blob/bb97c54b92a83c9cea6749321f6a1b0b9a5e8959/final-paper/affinity/introduction.tex#L30"
+    location: "Paper II, research draft of 29 December 2026, §1, Global affinity (aff:main)"
+    relationship: formalizes
+    note: >-
+      The two proofs follow the two arguments in this unpublished manuscript.
+      The statements and proofs evolved together.
+  - title: "Sobolev spaces on graded Lie groups"
+    authors: ["Veronique Fischer", "Michael Ruzhansky"]
+    type: paper
+    id: "https://doi.org/10.5802/aif.3119"
+    location: "Annales de l’Institut Fourier 67 (2017), 1671–1723, Theorem 2.8, pp. 1682–1683"
+    relationship: background
+    note: >-
+      The draft of Paper I appeals to this heat kernel theorem for a
+      general inversion lemma. That separate lemma remains conditional
+      in the library. All three submitted proofs bypass it.
+
+related_formalizations:
+  - id: "https://github.com/hydeparksa/qi-nilpotent-current/tree/bb97c54b92a83c9cea6749321f6a1b0b9a5e8959/formalisation"
+    relationship: supersedes
+    note: >-
+      The same Lean development originally accompanied the manuscripts.
+      Its complete source tree was moved to this repository.
+
+status:
+  scope: >-
+    The submission covers the classification of simply connected nilpotent
+    Lie groups and two proofs of global affinity for Carnot groups.
+    All Lie groups are finite-dimensional and real. The two groups in the
+    classification have separate model spaces. No equality of dimensions
+    is assumed. A quasi-isometry has multiplicative constant at least one,
+    non-negative additive error and a coarsely dense image with an
+    independent non-negative radius. The conclusion gives a smooth group
+    isomorphism with smooth inverse and imposes no bound on its distance
+    from the given map. In the affinity theorem any norm on the first
+    layer is allowed. The two Lipschitz bounds hold on the entire
+    group. The counts exclude the three deliberate theorem holes in
+    Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+  main_results:
+    - declaration: NilpotentGeometry.classification
+      file: Solution.lean
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: NilpotentGeometry.affinityFirst
+      file: Solution.lean
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: NilpotentGeometry.affinitySecond
+      file: Solution.lean
+      comparator_config: comparator.json
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      models: ["GPT-6"]
+      tool_setup: >-
+        Parallel agents explored mathematical arguments, drafted proofs and
+        critically examined them. Codex wrote Lean code, used Lean and Mathlib
+        to test it, and developed scripts to audit statements and dependencies.
+      prompting_notes: >-
+        Roman Sauer directed the research, requested two proofs, asked for
+        adversarial review and required all changes to the arguments to be
+        recorded for the manuscripts.
+    - method: copilot
+      models: ["Claude"]
+      tool_setup: >-
+        Claude suggested revisions to the exposition of the two manuscripts.
+        Selected changes were incorporated after review.
+  notes: >-
+    AI contributed to the mathematical research as well as the formalisation.
+    The model list records known tools and the model used for the submission
+    work. Exact model versions for earlier sessions were not tracked throughout.
+    Roman Sauer set the objectives and approved the scope and editorial changes.
+  spend_usd: "not tracked"
+
+fidelity:
+  divergences: >-
+    Paper I uses nilpotence of the group. The library proves its equivalence
+    with nilpotence of the Lie algebra under the stated assumptions. The
+    distance on each group is the Riemannian length distance and left
+    translations act by isometries. The proof replaces the appeal to
+    Fischer–Ruzhansky in the two applications of the time-letter estimate
+    (co:time). The first operator is a time derivative plus a sum of squares.
+    The second adds a random bracket drift and comes with estimates for
+    squares in the remaining directions. A triangular change of generators
+    removes the drift. Testing the time derivative against smoothed
+    vectors gives control of time increments and leads to a local L²
+    averaging inequality. Cancellation of moments and iteration on nested
+    balls yield the two estimates needed for classification. The general
+    heat kernel theorem for Rockland operators lies outside this argument.
+    In Paper II the numbering of the layers starts at zero, so W 1 denotes
+    the second layer. The step parameter is an upper bound. In a nontrivial
+    group the bracket hypothesis forces step at least three. The trivial group is
+    allowed. The map need only satisfy the two metric bounds, since the
+    argument proves surjectivity. The two routes share preliminary results,
+    including a volume argument in the symplectic case. The qualifications
+    on two auxiliary results, split:root and split:sign, are documented in
+    AUDIT-PAPER-II.md and hold at their uses.
+
+review:
+  status: agent-reviewed
+  reviewers: ["OpenAI Codex agents"]
+  notes: >-
+    AUDIT-PAPER-I.md and AUDIT-PAPER-II.md compare the manuscript claims
+    with Lean declarations. REPAIRS.md records changes to the arguments.
+    The project checker examines theorem references, axiom use and
+    dependencies of the classification and both affinity proofs. Local
+    sandboxed Comparator accepted all three statements with Lean and
+    NanoDa. Verified con-ron replay accepted the solution export. A fresh
+    Lean kernel replay also checked the library and its dependencies.
+    These checks used the existing Lake cache. VERIFICATION.md gives
+    details. The author supervised this work. Independent human peer review of the statements and proofs is
+    not claimed.
+
+alignment:
+  namespace: NilpotentGeometry
+  statements:
+    - source: "Paper I, main:classification"
+      lean: NilpotentGeometry.classification
+      module: Solution
+      status: proved
+      note: >-
+        QINilpotent.PaperI.Main.classification uses a common additive
+        constant for distortion and coarse density. The equivalence
+        QINilpotent.PaperI.Main.quasi_iff allows independent constants.
+    - source: "Paper II, aff:main, first proof"
+      lean: NilpotentGeometry.affinityFirst
+      module: Solution
+      status: proved
+      note: "QINilpotent.PaperII.Main.first uses commuting planes and homology."
+    - source: "Paper II, aff:main, second proof"
+      lean: NilpotentGeometry.affinitySecond
+      module: Solution
+      status: proved
+      note: "QINilpotent.PaperII.Main.second uses signed moments and defining relations."
+
+acknowledgements: "This development uses Lean 4 and Mathlib."

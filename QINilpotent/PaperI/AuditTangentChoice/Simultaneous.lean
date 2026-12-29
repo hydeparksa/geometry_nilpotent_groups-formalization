@@ -47,7 +47,7 @@ variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensi
     [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
 
 set_option maxHeartbeats 800000 in
-theorem simultaneous (FR : Estimates.Heat.Input.{0,w})
+theorem simultaneous
     (I : LieIdeal ℝ 𝔥) (low : ∀ J : LieIdeal ℝ 𝔥, T.Attained J → I ≤ J)
     {b : Ω → 𝔥} {w : 𝔤 → Ω → 𝔥} (g : T.CentredAt I b w)
     (hP : T.Common P) (Λ : Dual ℝ (ℕ → ℝ)) (correct : Extends Λ)
@@ -80,7 +80,7 @@ theorem simultaneous (FR : Estimates.Heat.Input.{0,w})
     intro _ _ _ _ J hj hz
     obtain ⟨B,h,a,t,s⟩ := T.regular.weak_simultaneous
       (groupFiltration (𝔹).law) (groupFiltration (𝔸).law)
-      (riemannian_subdivision 𝓘(ℝ,E)) (riemannian_subdivision 𝓘(ℝ,F)) FR O c Λ correct J hj hz
+      (riemannian_subdivision 𝓘(ℝ,E)) (riemannian_subdivision 𝓘(ℝ,F)) O c Λ correct J hj hz
     exact ⟨B,⟨h,a,t⟩,s⟩
   obtain ⟨f,⟨lie,h,t⟩,s⟩ := all I low g
   let B : 𝔤 ≃ₗ⁅ℝ⁆ 𝔥 := { f with
@@ -88,6 +88,6 @@ theorem simultaneous (FR : Estimates.Heat.Input.{0,w})
       change f ⁅x,y⁆ = ⁅f x,f y⁆
       rw [← logarithm_bracket,← logarithm_bracket]
       exact lie x y }
-  exact ⟨(marked_rigidity T FR hP p q onto ker β br).1,B,h,t,s⟩
+  exact ⟨(marked_rigidity T hP p q onto ker β br).1,B,h,t,s⟩
 
 end QINilpotent.PaperI.Main

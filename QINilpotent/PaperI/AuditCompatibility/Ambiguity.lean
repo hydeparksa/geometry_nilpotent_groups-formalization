@@ -26,12 +26,10 @@ variable [IsIsometricSMul H H] [IsTopologicalGroup H] [FiniteDimensional ℝ M]
     [FiniteDimensional ℝ L] [IsIsometricSMul G G] [IsTopologicalGroup G] {c : ℕ}
     (C : CentralFiltration e c)
     (u : Subdivision G) (v : Subdivision H)
-universe w
-variable (FR : Estimates.Heat.Input.{0,w})
     {Z : Change e T.shift.koopman d}
     (eq : ∀ a, (fun ω => T.jet ω a) =ᵐ[μ] rep (Z.θ a))
     {R : ℕ → Hilbert μ →L[ℝ] Hilbert μ}
-include D C u v FR eq
+include D C u v eq
 
 open Ambiguity
 
@@ -77,7 +75,7 @@ theorem ambiguity (q : M →ₗ[ℝ] W)
   have hr := hR.common T.shift.stationary C.smooth
   obtain ⟨A,s,unique⟩ := th_ambiguity Q C h mom (T.regular v D Q)
     (u.compact 1) (unit_nhds G) (v.compact 1) (unit_nhds H) qi
-    (T.on_compacts v) T.log_zero FR hp hr Λ Λ' l l' I X Y' least hz B B'
+    (T.on_compacts v) T.log_zero hp hr Λ Λ' l l' I X Y' least hz B B'
     ((intrinsic_iff h.stationary C.smooth mc hn X Y' hp Λ _).mpr f.symm)
     ((intrinsic_iff h.stationary C.smooth mc hn X Y' hr Λ' _).mpr f'.symm)
   refine ⟨A,⟨s,fun same y => ⟨s.image y,?_⟩⟩,fun A' t => unique _ t.1⟩

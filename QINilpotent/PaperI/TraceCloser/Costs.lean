@@ -28,21 +28,20 @@ variable (A : Plan E B κ)
     (tr : E.Run F v A.list) {σ : DyadicLaw F.G}
     (b : Letters σ F.e (fun j => F.i (v j)) weights)
 
-universe w
-variable (FR : Heat.Input.{0,w}) (zero : ∀ g, E.k 0 g 2 = 0)
+variable (zero : ∀ g, E.k 0 g 2 = 0)
 variable (z : Schedule (regularCost T E.D (costs E.u)))
 
 variable [Fintype ι] [IsProbabilityMeasure μ] [FiniteDimensional ℝ U]
-include b FR zero
+include b zero
 
 theorem close_costs : CloseCosts σ tr.R B z :=
-  ⟨A.le,A.common F v tr b (by rw [A.depth_zero FR zero]; linarith [z.common]),
+  ⟨A.le,A.common F v tr b (by rw [A.depth_zero zero]; linarith [z.common]),
     A.regular F v tr b z.reg,
-    A.priced F v tr b (A.mixed_full FR zero z.mixed) z.mixed.le⟩
+    A.priced F v tr b (A.mixed_full zero z.mixed) z.mixed.le⟩
 
 theorem second_defect {x : U} (hx : x ∈ B) :
     Returns.DefectCost σ (action S (F.hom E.C E.bound (v.constr ℝ A.list))) (tr.R.second x).field z.c := by
-  have m := A.close_costs F v tr b FR zero z
+  have m := A.close_costs F v tr b zero z
   refine pair_defect F.H v b tr.marking ?_ (m.pair hx)
   rintro (_|j)
   · rw [show A.list none = A.Z from rfl,E.zero _ A.derived,map_zero]

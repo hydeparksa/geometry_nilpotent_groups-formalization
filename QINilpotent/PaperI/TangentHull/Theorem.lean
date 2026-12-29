@@ -35,7 +35,7 @@ variable (T : SmoothHull μ E F G H)
 variable [IsRiemannianManifold 𝓘(ℝ,E) G] [IsRiemannianManifold 𝓘(ℝ,F) H]
     [IsIsometricSMul G G] [IsIsometricSMul H H]
 
-theorem marked_rigidity (FR : Estimates.Heat.Input.{0,w}) (hP : T.Common P)
+theorem marked_rigidity (hP : T.Common P)
     (p : 𝔥 →ₗ[ℝ] V) (q : 𝔥 →ₗ[ℝ] W)
     (onto : Function.Surjective p) (ker : p.ker = (layer 𝔥 1).toSubmodule)
     (β : V →ₗ[ℝ] V →ₗ[ℝ] W) (br : ∀ x y, q ⁅x,y⁆ = β (p x) (p y)) :
@@ -49,7 +49,7 @@ theorem marked_rigidity (FR : Estimates.Heat.Input.{0,w}) (hP : T.Common P)
   let _ := topologicalGroup_of_lieGroup 𝓘(ℝ,E) ∞ (G := G)
   let _ := topologicalGroup_of_lieGroup 𝓘(ℝ,F) ∞ (G := H)
   have h := T.regular.marked_rigidity (groupFiltration (B).law) (groupFiltration (A).law)
-    (riemannian_subdivision 𝓘(ℝ,E)) (riemannian_subdivision 𝓘(ℝ,F)) FR hP p q onto
+    (riemannian_subdivision 𝓘(ℝ,E)) (riemannian_subdivision 𝓘(ℝ,F)) hP p q onto
     (ker.trans (series_at_one 1).symm) β (fun x y => by rw [logarithm_bracket,br])
   refine ⟨h.1,?_⟩
   intro z hz U L sub lim dom

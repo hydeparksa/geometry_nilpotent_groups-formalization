@@ -55,13 +55,13 @@ theorem SmoothHull.intrinsic_entry (I : LieIdeal ℝ 𝔥) {b : Ω → 𝔥} {w 
   exact full I h
 
 /-- This combines the least property, centrality and existence of a centred witness. -/
-theorem least_centred (FR : Estimates.Heat.Input.{0,w}) :
+theorem least_centred :
     ∃ I : LieIdeal ℝ 𝔥, (∀ J : LieIdeal ℝ 𝔥, T.Attained J → I ≤ J) ∧
       Central I ∧ Detection.fourth I = ⊥ ∧
       ∃ (b : Ω → 𝔥) (w : 𝔤 → Ω → 𝔥), T.CentredAt I b w ∧
         ∀ J : LieIdeal ℝ 𝔥, T.Attained J →
           T.CentredAt J b w ∧ ∃! k, T.IntrinsicEntry J b w k := by
-  obtain ⟨I,hi,low,c,d⟩ := least_discrepancy T FR
+  obtain ⟨I,hi,low,c,d⟩ := least_discrepancy T
   obtain ⟨b,w,hw⟩ := (T.centred_attainment I).mp hi
   refine ⟨I,low,c,d,b,w,hw,fun J hJ => ?_⟩
   have hz : T.CentredAt J b w :=

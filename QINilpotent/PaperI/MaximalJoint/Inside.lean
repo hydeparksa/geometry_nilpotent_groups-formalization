@@ -32,9 +32,6 @@ variable {H M : Type*} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
     (hc : OnCompacts μ F.b) (one : ∀ ω, F.b 1 ω = 0)
 
 include Q C h mom reg b₀ b₁ cpt r₁ qi hc one
-universe w
-variable (FR : Heat.Input.{0,w})
-include FR
 variable {W : Type*} [AddCommGroup W] [Module ℝ W] [FiniteDimensional ℝ W]
 
 set_option maxHeartbeats 800000 in
@@ -61,7 +58,7 @@ theorem inside_of_least :
   let _ := ExpChart.lieAlgebra D.smooth
   intro _ _ I V least hz P T b N q hq t w J
   obtain ⟨central,all⟩ :=
-    common_of_least Q C h mom reg b₀ b₁ cpt r₁ qi hc one FR I V least hz P
+    common_of_least Q C h mom reg b₀ b₁ cpt r₁ qi hc one I V least hz P
   obtain ⟨eq,ref,commute⟩ := all q hq
   have act := hz.changed D h Q
   have hn := (Cocycle.concentrated_iff D I).mp hz.attained
@@ -69,7 +66,7 @@ theorem inside_of_least :
   have read : Reading I (q.comp P.p) (avg Z.ψ) :=
     ⟨kills_fourth P q,fun a z hz => by rw [central _ z hz,map_zero]⟩
   obtain ⟨data,image,_⟩ :=
-    scalar_of_least Q C h mom reg b₀ b₁ cpt r₁ qi hc one FR I V least hz _ read
+    scalar_of_least Q C h mom reg b₀ b₁ cpt r₁ qi hc one I V least hz _ read
   obtain ⟨f⟩ := Flag.frame t
   have powers := th_powers D Q h.acts hz.log act C poly reg b₀ b₁ cpt r₁ qi hc one
     I V hn (q.comp P.p) read.kill f

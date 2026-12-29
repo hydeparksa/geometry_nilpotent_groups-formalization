@@ -20,12 +20,11 @@ variable {Ω G L U ι : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
 
 variable {B : Submodule ℝ U} {E : Source e S f}
     {r t s : ℝ} {X : Submodule ℝ (Dual ℝ U)} {l : Dual ℝ U}
-universe w
-variable (FR : Heat.Input.{0,w}) (zero : ∀ g, E.k 0 g 2 = 0)
+variable (zero : ∀ g, E.k 0 g 2 = 0)
 
 variable [Fintype ι] [IsProbabilityMeasure μ] [FiniteDimensional ℝ U]
 
-include FR zero
+include zero
 
 theorem Source.result {κ : Type*} [Fintype κ] (le : radical T ≤ B) (X : κ → L)
     (span : Submodule.span ℝ (range X) = E.N ⊓ B.comap E.P)
@@ -39,6 +38,6 @@ theorem Source.result {κ : Type*} [Fintype κ] (le : radical T ≤ B) (X : κ �
   obtain ⟨Z,hZ,hz⟩ := E.time_exists hc
   let A : Plan E B (Fin (Fintype.card κ)) :=
     ⟨le,x,fun j => by rw [← hx]; exact Submodule.subset_span (mem_range_self j),hx.ge,Z,hZ,hz⟩
-  exact A.result FR zero
+  exact A.result zero
 
 end QINilpotent.PaperI.Traces

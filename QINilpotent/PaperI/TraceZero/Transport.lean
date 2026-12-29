@@ -25,10 +25,7 @@ variable {H M : Type*} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
     {U : Type*} [AddCommGroup U] [Module ℝ U] [FiniteDimensional ℝ U]
 variable {ι : Type*} [Fintype ι] (hc : OnCompacts μ F.b)
 
-universe w
-variable (FR : Heat.Input.{0,w})
-include Q C h mom hc FR
-
+include Q C h mom hc
 
 theorem trace_bounds :
     let _ := ExpChart.lieRing D.smooth
@@ -47,6 +44,6 @@ theorem trace_bounds :
   let _ := ExpChart.lieRing D.smooth
   let _ := ExpChart.lieAlgebra D.smooth
   intro _ _ I V hn p kill f b₀ g powers ρ B le _ κ _ X span cond
-  exact pr_trace Q C h mom hc FR I V hn p kill f powers B le X span cond
+  exact pr_trace Q C h mom hc I V hn p kill f powers B le X span cond
 
 end QINilpotent.PaperI.Traces

@@ -28,15 +28,14 @@ variable (A : Plan E B κ)
     (tr : E.Run F v A.list) {σ : DyadicLaw F.G}
     (b : Letters σ F.e (fun j => F.i (v j)) weights)
 
-universe w
-variable (FR : Heat.Input.{0,w}) (zero : ∀ g, E.k 0 g 2 = 0)
+variable (zero : ∀ g, E.k 0 g 2 = 0)
 variable (z : Schedule (regularCost T E.D (costs E.u)))
 variable [Fintype ι] [IsProbabilityMeasure μ] [FiniteDimensional ℝ U]
     [MeasurableSpace F.L] [BorelSpace F.L] [MeasurableSpace F.G] [BorelSpace F.G]
     {ν : Measure F.G} [IsHaarMeasure ν] [SFinite ν] [ν.IsInvInvariant] [ν.IsMulRightInvariant]
     (hν : IsAddHaarMeasure (ν.map F.e.exp.symm))
 
-include b FR zero hν
+include b zero hν
 
 set_option maxHeartbeats 600000 in
 theorem second_high (j : κ) :
@@ -50,13 +49,13 @@ theorem second_high (j : κ) :
   have he := error_high (A.measured F v tr b) t (stratifiedLaw F.H) hν (A.raw F v tr b)
     I h (terms _) zero_lt_one le_rfl (by linarith [z.cost] : 2 < 2+(z.c-1))
   have hi : (tr.B (some j)).i ∈ B := (tr.marks _).symm ▸ A.marked j
-  obtain ⟨r,hr,hp⟩ := (A.close_costs F v tr b FR zero z).marked hi
+  obtain ⟨r,hr,hp⟩ := (A.close_costs F v tr b zero z).marked hi
   have hh := marked_equation I h (stratifiedLaw F.H) he (ordered_quadratic hp (by linarith))
   rw [tr.marks,show 2+(z.c-1)-1 = z.c by ring] at hh
   have hm : Margin (E.depth B A.Z) (z.c-1) := by
-    rw [A.depth_zero FR zero]
+    rw [A.depth_zero zero]
     exact .of_zero (sub_pos.mpr z.cost)
-  have hg := A.positive_gain F v tr b FR zero hν hm
+  have hg := A.positive_gain F v tr b zero hν hm
   have hd := hg.potential.derivative (squareCosts μ) F.H (F.i (v (some j)))
   have hr' := hh.sub (squareCosts μ) hd
   rw [add_sub_cancel_left] at hr'
