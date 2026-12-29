@@ -81,9 +81,9 @@ sample. See [the data used in the implication](QINilpotent/PaperI/TangentHull/Da
 [The existence theorem](QINilpotent/PaperI/TangentHull/Existence.lean)
 still gives uniform bounds of every order.
 
-In [the definition of a regular hull](../final-paper/rigidity/hull.tex#L37)
+In [the definition of a regular hull](https://github.com/hydeparksa/qi-nilpotent-current/blob/bb97c54b92a83c9cea6749321f6a1b0b9a5e8959/final-paper/rigidity/hull.tex#L37)
 it would help to specify two conventions, also understood in
-[the introduction](../final-paper/rigidity/introduction.tex#L103).
+[the introduction](https://github.com/hydeparksa/qi-nilpotent-current/blob/bb97c54b92a83c9cea6749321f6a1b0b9a5e8959/final-paper/rigidity/introduction.tex#L103).
 
 > The common constants include a radius of coarse density. Rebasing is
 > an identity of maps for every sample and every group element.
@@ -122,7 +122,7 @@ The choice between this and the centre of mass has no bearing on the
 
 ## Paper I §§2, 18, the topology of the compact hull
 
-The draft takes the closure for [smooth convergence on compact sets](../final-paper/rigidity/hull.tex#L68).
+The draft takes the closure for [smooth convergence on compact sets](https://github.com/hydeparksa/qi-nilpotent-current/blob/bb97c54b92a83c9cea6749321f6a1b0b9a5e8959/final-paper/rigidity/hull.tex#L68).
 For interpolation on a net, take the pointwise closure first. It is
 compact since each evaluation has relatively compact range. The
 [local formulae persist in the closure](QINilpotent/PaperI/HullPatch/Stability.lean).
@@ -144,7 +144,7 @@ and [the equivalence for arbitrary filters](QINilpotent/PaperI/HullClosure/Jets.
 The [existence theorem](QINilpotent/PaperI/TangentHull/Existence.lean#L34)
 includes this equivalence on the range of its samples. The same proof
 applies to the [family of smoothings](QINilpotent/PaperI/MovingCone/Smoothed.lean)
-in [§18](../final-paper/rigidity/moving.tex#L129). The marked theorem
+in [§18](https://github.com/hydeparksa/qi-nilpotent-current/blob/bb97c54b92a83c9cea6749321f6a1b0b9a5e8959/final-paper/rigidity/moving.tex#L129). The marked theorem
 itself only uses the prescribed ergodic data.
 
 <a id="i-hull-law"></a>
@@ -484,7 +484,7 @@ In each case \(\|H\|_2\le C\|X\|_2\) holds also after restriction of
 the inputs to any event. For the diagonal this is immediate. For the
 square function on one input and its adjoint use cancellation and
 Schur's estimate as in §3. For the maximum of adjoint tails use
-[the comparison in §4](../final-paper/rigidity/returns.tex#L398) at
+[the comparison in §4](https://github.com/hydeparksa/qi-nilpotent-current/blob/bb97c54b92a83c9cea6749321f6a1b0b9a5e8959/final-paper/rigidity/returns.tex#L398) at
 \(p=2\), where only the preceding maximal inequality is needed.
 Duality gives the estimate for the partial sums inside \(T_i\).
 
@@ -1242,7 +1242,7 @@ See [the diagonal and skew-adjoint calculations](QINilpotent/PaperI/TransportMet
 
 ## Paper I §13, th:diag, read the dual rows before moving the section
 
-In [the ordered system](../final-paper/rigidity/hessian.tex#L90) the full
+In [the ordered system](https://github.com/hydeparksa/qi-nilpotent-current/blob/bb97c54b92a83c9cea6749321f6a1b0b9a5e8959/final-paper/rigidity/hessian.tex#L90) the full
 set of second derivatives can be convenient for exposition. Only a few
 are used. Keep the \(L,L\) entries, the pure squares for letters over
 \(R\), and \(YI,P_hI\) for \(I\) over \(L\). The first derivatives of
@@ -1251,7 +1251,7 @@ are used. Keep the \(L,L\) entries, the pure squares for letters over
 and the [final exclusion](QINilpotent/PaperI/OrderedLocal/Exclusion.lean).
 The larger display in the draft is more symmetric.
 
-Here is a short way to finish [th:diag](../final-paper/rigidity/hessian.tex#L192)
+Here is a short way to finish [th:diag](https://github.com/hydeparksa/qi-nilpotent-current/blob/bb97c54b92a83c9cea6749321f6a1b0b9a5e8959/final-paper/rigidity/hessian.tex#L192)
 once the terms with three distinct indices are gone.
 
 > Keep the original lifts for a moment and put \(p_i=T(e_i,e_i,\cdot)\).
@@ -1348,7 +1348,7 @@ already suffices.
 
 ## Paper I §15, th:common, one extra row in the rank test
 
-Here is a version of [the character argument](../final-paper/rigidity/kernel.tex#L69)
+Here is a version of [the character argument](https://github.com/hydeparksa/qi-nilpotent-current/blob/bb97c54b92a83c9cea6749321f6a1b0b9a5e8959/final-paper/rigidity/kernel.tex#L69)
 which avoids continuity of the family of kernels. Use an equal-length
 list whose markings span \(F_0\). Redundant letters over the \(s_j\) and
 the specified \(d\) can be included from the start. Let \(P\) send a
@@ -1378,7 +1378,7 @@ measurements.
 
 ## Paper I §16, the critical area estimate in th:third
 
-In [the argument for eq:criticalarea](../final-paper/rigidity/third_endpoint.tex#L40)
+In [the argument for eq:criticalarea](https://github.com/hydeparksa/qi-nilpotent-current/blob/bb97c54b92a83c9cea6749321f6a1b0b9a5e8959/final-paper/rigidity/third_endpoint.tex#L40)
 the normalising lengths are \(l=r^a\), \(R=r^h\), \(t=R^2\), with \(h=a-1\).
 There is a way to use the affine estimate of §4 directly. It avoids an
 extra integration parameter in the last flow increment.
@@ -1425,9 +1425,9 @@ See [the two differentiations](QINilpotent/PaperI/AreaCommute/Wedge.lean),
 
 ## Paper I §16, eq:thirdX, closing the weighted system
 
-In [the last row](../final-paper/rigidity/third_endpoint.tex#L239)
+In [the last row](https://github.com/hydeparksa/qi-nilpotent-current/blob/bb97c54b92a83c9cea6749321f6a1b0b9a5e8959/final-paper/rigidity/third_endpoint.tex#L239)
 the letters \(X,Y,E'\) have formal degrees \(1,k+1,1\). The argument
-with minors in [§9](../final-paper/rigidity/powers.tex#L213) uses degree
+with minors in [§9](https://github.com/hydeparksa/qi-nilpotent-current/blob/bb97c54b92a83c9cea6749321f6a1b0b9a5e8959/final-paper/rigidity/powers.tex#L213) uses degree
 one for every letter. A suffix of a prescribed degree \(N\) need no
 longer exist. If retaining the reference, use a minor in each degree
 from \(N\) through \(N+k\). Reading the word from the right, stop as
@@ -1670,7 +1670,7 @@ and [cancellation](QINilpotent/PaperI/MovingSmooth/Gain.lean).
 ## Paper I §18, le:ordered and the choice of radii
 
 Here is a discrete replacement for the interpolation in
-[eq:movingtail](../final-paper/rigidity/moving.tex#L252).
+[eq:movingtail](https://github.com/hydeparksa/qi-nilpotent-current/blob/bb97c54b92a83c9cea6749321f6a1b0b9a5e8959/final-paper/rigidity/moving.tex#L252).
 It suffices for the two limits in le:ordered. Work first with a smooth
 compact probability density on the free group. The passage from an
 arbitrary prescribed density on the source is justified by
@@ -1740,7 +1740,7 @@ See [the three commuting actions](QINilpotent/PaperI/MovingJordan/Bilinear.lean)
 
 ## Paper I §19, the central correction in sec:mix
 
-For [the Engel example](../final-paper/rigidity/examples.tex#L8) one can make
+For [the Engel example](https://github.com/hydeparksa/qi-nilpotent-current/blob/bb97c54b92a83c9cea6749321f6a1b0b9a5e8959/final-paper/rigidity/examples.tex#L8) one can make
 the central correction vanish off the same annuli as the twist. Here are
 explicit choices.
 
@@ -1767,8 +1767,8 @@ two fixed points used in the draft.
 
 ## Paper I §§19–20, one construction of the contact maps
 
-The [strip calculation](../final-paper/rigidity/examples.tex#L77) and
-[the periodic construction](../final-paper/rigidity/threshold.tex#L108)
+The [strip calculation](https://github.com/hydeparksa/qi-nilpotent-current/blob/bb97c54b92a83c9cea6749321f6a1b0b9a5e8959/final-paper/rigidity/examples.tex#L77) and
+[the periodic construction](https://github.com/hydeparksa/qi-nilpotent-current/blob/bb97c54b92a83c9cea6749321f6a1b0b9a5e8959/final-paper/rigidity/threshold.tex#L108)
 need only the first variation and uniform bounds on the remainders.
 The following generating function works for both, in the coordinates
 of §20, where the contact form is \(dz+y\,dx\).
@@ -2389,7 +2389,7 @@ statement is needed. After the smoothing paragraph one could write
 The calculation is checked in [Divergence](QINilpotent/PaperII/Forms/Divergence.lean),
 [Sides](QINilpotent/PaperII/Forms/Sides.lean) and
 [Target](QINilpotent/PaperII/Forms/Target.lean).
-If adopting this proof, also change [the introduction](../final-paper/affinity/introduction.tex#L149).
+If adopting this proof, also change [the introduction](https://github.com/hydeparksa/qi-nilpotent-current/blob/bb97c54b92a83c9cea6749321f6a1b0b9a5e8959/final-paper/affinity/introduction.tex#L149).
 One could write “The pullback theorem of the same authors applies here.
 For completeness we derive the two divergence identities directly by
 smoothing.” Keep the citation for context.
@@ -3697,7 +3697,7 @@ root vector can have any nonzero norm.
 The following is a real proof of the compact stabiliser step. It is an
 alternative to the complexification and absolute irreducibility argument.
 It proves the fixed-vector condition for the full compact stabiliser of
-the wall. Use [the argument of red:face](../final-paper/affinity/reduction.tex#L1308)
+the wall. Use [the argument of red:face](https://github.com/hydeparksa/qi-nilpotent-current/blob/bb97c54b92a83c9cea6749321f6a1b0b9a5e8959/final-paper/affinity/reduction.tex#L1308)
 starting from the fixed class. The statement of red:face requires every
 independent pair on the face to have non-zero bracket. Only the existence
 of the class is used at [this step](QINilpotent/PaperII/WallLine/Conclusion.lean).
@@ -3951,7 +3951,7 @@ on the long line.
 In the paragraph after the statement, order a homogeneous positive eigenbasis by increasing Carnot degree. A bracket of a positive basis vector with a neutral vector is positive and has components only in larger degrees. All the positive vectors in those degrees remain among the arguments. The same holds for a bracket of two positive vectors, now in degrees strictly greater than both. Alternation kills each such term. The remaining boundary is the neutral boundary multiplied by `(-1)^s`. This replaces the trace calculation and proves the same statement. See [Order](QINilpotent/PaperII/Neutral/Order.lean), [Triangular](QINilpotent/PaperII/Neutral/Triangular.lean) and [Intertwine](QINilpotent/PaperII/Neutral/Intertwine.lean).
 
 Ordering by Carnot degree here uses preservation of the grading. For
-[the remark in §15](../final-paper/affinity/split.tex#L986) on an arbitrary
+[the remark in §15](https://github.com/hydeparksa/qi-nilpotent-current/blob/bb97c54b92a83c9cea6749321f6a1b0b9a5e8959/final-paper/affinity/split.tex#L986) on an arbitrary
 diagonalisable derivation, take an eigenbasis adapted to the lower central
 filtration instead. Each filtration term is invariant. A bracket of elements
 at indices \(i,j\ge1\) lies at index at least \(i+j\), so the same
@@ -4015,7 +4015,7 @@ relation on \(x=w_0\) holds and
 \(a=|\alpha_1|^2/2>|\mu|^2\). But \(A_{10}=-1/2\), so the exponent
 in the proposed Serre relation is not even an integer. In the
 manuscript it suffices to replace “an irreducible” by “a finite-dimensional
-irreducible” in the [opening paragraph](../final-paper/affinity/split.tex#L16).
+irreducible” in the [opening paragraph](https://github.com/hydeparksa/qi-nilpotent-current/blob/bb97c54b92a83c9cea6749321f6a1b0b9a5e8959/final-paper/affinity/split.tex#L16).
 
 <a id="ii-injectivity-in-the-two-orthogonal-models"></a>
 
@@ -4139,7 +4139,7 @@ See [Identify](QINilpotent/PaperII/Enlarged/Identify.lean), [Descent](QINilpoten
 
 ## Paper II §15, Lemma split:sign
 
-Suggested first sentence in [the lemma](../final-paper/affinity/split.tex#L716).
+Suggested first sentence in [the lemma](https://github.com/hydeparksa/qi-nilpotent-current/blob/bb97c54b92a83c9cea6749321f6a1b0b9a5e8959/final-paper/affinity/split.tex#L716).
 
 > Suppose that \(\mathfrak r\) has a non-zero homogeneous real homology
 > class of positive homological degree and weight \(n\mu-\xi\), killed
@@ -4263,7 +4263,7 @@ and a separate computation of the infinitesimal trace.
 
 ## Paper II §16, short:endleaf, selecting one translate
 
-An optional way to shorten [the last part of the proof](../final-paper/affinity/leaves.tex#L179)
+An optional way to shorten [the last part of the proof](https://github.com/hydeparksa/qi-nilpotent-current/blob/bb97c54b92a83c9cea6749321f6a1b0b9a5e8959/final-paper/affinity/leaves.tex#L179)
 uses only one signed measure on the space of values of \(b=f'h^{-1}\).
 Throughout the argument \(b\) takes values in the group. If instead
 one pushes forward by \(\log b\), the concluding translate for a
@@ -4295,7 +4295,7 @@ disintegration of the signed measure.
 ## Paper II §17, short:line, finite differences on the fibres
 
 One can dispense with the fixed support on each plane in
-[the moment argument](../final-paper/affinity/commuting-pair.tex#L126).
+[the moment argument](https://github.com/hydeparksa/qi-nilpotent-current/blob/bb97c54b92a83c9cea6749321f6a1b0b9a5e8959/final-paper/affinity/commuting-pair.tex#L126).
 The following argument replaces the first two observations and the
 vanishing part of the third. Retain the argument by inverse secants proving equality of the
 relative derivatives at two points of a fibre with the same rows.
@@ -4363,7 +4363,7 @@ This proof uses [interpolation](QINilpotent/PaperII/ShortAtoms/Difference.lean),
 [recovery](QINilpotent/PaperII/ShortAtoms/Recovery.lean).
 It concerns only the conclusions needed in the induction. The original
 observation on fixed support is stronger. If adopting this version,
-replace the last two sentences of [the introductory description](../final-paper/affinity/introduction.tex#L313)
+replace the last two sentences of [the introductory description](https://github.com/hydeparksa/qi-nilpotent-current/blob/bb97c54b92a83c9cea6749321f6a1b0b9a5e8959/final-paper/affinity/introduction.tex#L313)
 by “Interpolate on the finite union of fibres used in a difference.
 Every tuple of non-zero aggregate mass must then recur at arbitrarily
 small steps.”
@@ -4372,7 +4372,7 @@ small steps.”
 
 ## Paper II §18, short:face, one scalar level at a time
 
-In [the directional selection](../final-paper/affinity/walls.tex#L55)
+In [the directional selection](https://github.com/hydeparksa/qi-nilpotent-current/blob/bb97c54b92a83c9cea6749321f6a1b0b9a5e8959/final-paper/affinity/walls.tex#L55)
 one may choose the scalar atom before the simultaneous level. This avoids
 selecting families of atoms over the target.
 
@@ -4438,9 +4438,9 @@ See [the two subspaces](QINilpotent/PaperII/ShortPair/Tests.lean),
 
 ## Paper II §§19 and 22, sharing the list of diagrams
 
-The proof of [short:splitform](../final-paper/affinity/multiplicity.tex#L13)
+The proof of [short:splitform](https://github.com/hydeparksa/qi-nilpotent-current/blob/bb97c54b92a83c9cea6749321f6a1b0b9a5e8959/final-paper/affinity/multiplicity.tex#L13)
 can stand as written. The next choice is editorial. The draft gives a
-separate [diagram argument in §22](../final-paper/affinity/matrix-images.tex#L29).
+separate [diagram argument in §22](https://github.com/hydeparksa/qi-nilpotent-current/blob/bb97c54b92a83c9cea6749321f6a1b0b9a5e8959/final-paper/affinity/matrix-images.tex#L29).
 To use the shorter route taken in Lean, isolate the geometric inputs to the
 five diagrams of §15 before using the volume comparison.
 
@@ -4467,7 +4467,7 @@ top volume of the seven-dimensional Heisenberg algebra in the two-step
 case. The highest-line proof of §10 and Proposition split:volumes on
 the five remaining diagrams belong to the first proof alone.
 
-If adopting this arrangement, add to [the reading guide](../final-paper/affinity/introduction.tex#L387)
+If adopting this arrangement, add to [the reading guide](https://github.com/hydeparksa/qi-nilpotent-current/blob/bb97c54b92a83c9cea6749321f6a1b0b9a5e8959/final-paper/affinity/introduction.tex#L387)
 on the second route “For higher rank use the marked-diagram reduction
 in §15 through the exclusion of the symplectic standard face, with the
 wall estimates supplied by §§18–19. Return to §22 for the relation tests.”
@@ -4482,7 +4482,7 @@ The proof of global affinity only needs a consequence of the loss bound. Extend 
 
 For the full statement of short:relation one must also compare **absolute** positive systems. Enlarge the chosen split Cartan by a maximal commuting family of skew operators in its centraliser. Use the original chamber on non-zero restricted roots, and a regular choice on the imaginary roots. For each graded symmetry, first maximise the real height on the compact orbit. After this adjustment maximise the imaginary height inside the compact centraliser of the real data. The second adjustment preserves the first. The resulting representative preserves the positive systems. In particular its permutation of the simple roots preserves the loss order. This gives the full-group orbit argument without a classification of real forms. See [the restriction step](QINilpotent/PaperII/SymbolComplexIdeal/Theorem.lean), [the orbit argument](QINilpotent/PaperII/SymbolComplexRelation/Root.lean) and [the ascent to a terminal degree](QINilpotent/PaperII/SymbolComplexRelation/Theorem.lean). At each ascent the degree increases and the loss does not increase. A strict drop in loss between the two ends follows if the initial loss was not simple.
 
-In [intro:relations](../final-paper/affinity/introduction.tex#L332),
+In [intro:relations](https://github.com/hydeparksa/qi-nilpotent-current/blob/bb97c54b92a83c9cea6749321f6a1b0b9a5e8959/final-paper/affinity/introduction.tex#L332),
 it helps to distinguish the split torus in the derived algebra from
 the one in the full algebra, which also includes central directions.
 

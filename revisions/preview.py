@@ -1,6 +1,7 @@
 """Build the two marked reading copies without changing the research drafts."""
 from difflib import SequenceMatcher
 from pathlib import Path
+import os
 import re
 import shutil
 import subprocess
@@ -138,6 +139,9 @@ def mark(root, section, master, drafts):
 
 
 def build():
+    if not os.environ.get('QI_PAPERS'):
+        raise SystemExit('Set QI_PAPERS to final-paper in the original manuscript checkout.')
+    repo = Path(os.environ['QI_PAPERS']).resolve().parent
     work = here.parent / 'tmp' / 'pdfs'
     work.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=work) as folder:
@@ -146,14 +150,14 @@ def build():
         drafts = Path(folder) / 'original'
         tree = baseline + ':final-paper'
         paths = subprocess.check_output(
-            ['git', 'ls-tree', '-r', '--name-only', '--full-tree', tree], cwd=here, text=True)
+            ['git', 'ls-tree', '-r', '--name-only', '--full-tree', tree], cwd=repo, text=True)
         for name in paths.splitlines():
             if not name.endswith(('.tex', '.bib', '.latexmkrc')):
                 continue
             target = drafts / name
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(subprocess.check_output(
-                ['git', 'show', tree + '/' + name], cwd=here))
+                ['git', 'show', tree + '/' + name], cwd=repo))
         shutil.copytree(drafts, root)
         for patch in patches:
             subprocess.run(['patch', '--batch', '--forward', '--fuzz=0', '-p1',

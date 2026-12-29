@@ -2,13 +2,13 @@
 
 **One published theorem is used as an explicit hypothesis.** Its precise scope and applications are recorded below. No new axiom is declared.
 
-Only a result explicitly cited in the frozen 26 December 2026 manuscripts and verified in a reputable, peer-reviewed journal may be used as an external hypothesis. The [citation inventory](inventory.json) fixes the cited passages. The [literature audit](../final-paper/review/citation-check.md) is a starting point for verification. A journal citation with a locator verified only against a preprint is insufficient.
+Only a result explicitly cited in the frozen 26 December 2026 manuscripts and verified in a reputable, peer-reviewed journal may be used as an external hypothesis. The [citation inventory](inventory.json) fixes the cited passages. The [literature audit](https://github.com/hydeparksa/qi-nilpotent-current/blob/bb97c54b92a83c9cea6749321f6a1b0b9a5e8959/final-paper/review/citation-check.md) is a starting point for verification. A journal citation with a locator verified only against a preprint is insufficient.
 
 For every use, record the published authors, title, journal, volume, year, pages, DOI and Zbl number where available, published theorem number and page, the exact Lean proposition, the proof of every hypothesis at each application, and all downstream results. Keep external propositions explicit in theorem types. A citation in a cited work conveys no permission.
 
 ## Fischer and Ruzhansky, heat kernel theorem
 
-Veronique Fischer and Michael Ruzhansky, [*Sobolev spaces on graded Lie groups*](https://aif.centre-mersenne.org/item/AIF_2017__67_4_1671_0/), Annales de l’Institut Fourier 67 (2017), no. 4, 1671–1723. [DOI 10.5802/aif.3119](https://doi.org/10.5802/aif.3119), [Zbl 1403.22011](https://zbmath.org/1403.22011). Cited as FR in [Paper I §3, lines 316–328](../final-paper/rigidity/estimates.tex#L319).
+Veronique Fischer and Michael Ruzhansky, [*Sobolev spaces on graded Lie groups*](https://aif.centre-mersenne.org/item/AIF_2017__67_4_1671_0/), Annales de l’Institut Fourier 67 (2017), no. 4, 1671–1723. [DOI 10.5802/aif.3119](https://doi.org/10.5802/aif.3119), [Zbl 1403.22011](https://zbmath.org/1403.22011). Cited as FR in [Paper I §3, lines 316–328](https://github.com/hydeparksa/qi-nilpotent-current/blob/bb97c54b92a83c9cea6749321f6a1b0b9a5e8959/final-paper/rigidity/estimates.tex#L319).
 
 The [journal PDF](https://www.numdam.org/item/AIF_2017__67_4_1671_0.pdf#page=13) was checked directly. The grading and homogeneous dimension are in §2.1, pp. 1676–78. Definition 2.7 on p. 1681 describes the Rockland condition. The quadratic form in §2.3 on p. 1682 is nonnegative, as verified in the typeset formula. The result used is **Theorem 2.8, pp. 1682–83**, in particular (2.9), (2.11) and the smoothness and equation immediately following (2.11).
 

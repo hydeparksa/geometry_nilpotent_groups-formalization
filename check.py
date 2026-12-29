@@ -7,6 +7,8 @@ import re
 import subprocess as sp
 import sys
 
+paper_url = 'https://github.com/hydeparksa/qi-nilpotent-current/blob/bb97c54b92a83c9cea6749321f6a1b0b9a5e8959/final-paper'
+papers = Path(os.environ['QI_PAPERS']).resolve() if 'QI_PAPERS' in os.environ else None
 reports = [('PaperI', 'AUDIT-PAPER-I.md'), ('PaperII', 'AUDIT-PAPER-II.md')]
 theorem_link = re.compile(r'\[`(QINilpotent\.[^`]+)`\]\((QINilpotent/[^)#]+\.lean)(?:#L(\d+))?\)')
 
@@ -21,7 +23,8 @@ def check_statements(theorems, heat):
     This checks the references. The interpretation of the assertions, including
     qualifications in individual rows, remains a mathematical judgement.
     """
-    frozen = json.loads(Path('inventory.json').read_text())['statements']
+    snapshot = json.loads(Path('inventory.json').read_text())
+    frozen = snapshot['statements']
     row = re.compile(r'^\| `(PaperII?\.[^`]+)` \| ([^|]*) \| ([^|]+) \|')
     heat_names = {name for _, name in heat}
     for paper, report in reports:
@@ -37,10 +40,9 @@ def check_statements(theorems, heat):
                 sys.exit(f'Unknown or repeated label {key} in {report}')
             seen.add(key)
             part = frozen[key][0]
-            file = Path('../final-paper') / (part + '.tex')
-            label = r'\label{' + key.split('.', 1)[1] + '}'
-            places = [i for i, t in enumerate(file.read_text().splitlines(), 1) if label in t]
-            if len(places) != 1 or not line.endswith(f'| [{file.name} L{places[0]}]({file}#L{places[0]}) |'):
+            file = part + '.tex'
+            number = snapshot['lines'][key]
+            if not line.endswith(f'| [{Path(file).name} L{number}]({paper_url}/{file}#L{number}) |'):
                 sys.exit(f'Incorrect TeX location for {key} in {report}')
             links = theorem_link.findall(refs)
             if not status.strip() or not links or theorem_link.sub('', refs).strip(' ,'):
@@ -85,13 +87,13 @@ def check_revisions():
     for file in sorted(Path('revisions').glob('*.patch')):
         source = None
         for i, line in enumerate(file.read_text().splitlines(), 1):
-            if line.startswith('--- a/'):
-                source = '../' + line[len('--- a/'):]
+            if line.startswith('--- a/final-paper/'):
+                source = paper_url + '/' + line[len('--- a/final-paper/'):]
             if line.startswith('@@ '):
                 hunks[f'{file}#L{i}'] = source
     indexed = []
     targets = []
-    tex = {f'../final-paper/{name}.tex' for name in
+    tex = {f'{paper_url}/{name}.tex' for name in
            json.loads(Path('inventory.json').read_text())['files']}
     for row in guide.splitlines():
         if not row.startswith('| ') or '](REPAIRS.md#' not in row:
@@ -116,7 +118,9 @@ def check_revisions():
         for file, line in sources:
             if file not in tex:
                 sys.exit(f'Unknown TeX file in {row}')
-            lines = Path(file).read_text().splitlines()
+            if papers is None:
+                continue
+            lines = (papers / file[len(paper_url)+1:]).read_text().splitlines()
             if not 1 <= int(line) <= len(lines) or not lines[int(line)-1].strip():
                 sys.exit(f'Stale TeX source in {row}')
     if targets != anchors:

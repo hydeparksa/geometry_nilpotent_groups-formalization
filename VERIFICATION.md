@@ -2,7 +2,7 @@
 
 Checked on 28 December 2026 against the drafts of 26 December at commit `9b31e96`.
 The fingerprints and counts below refer to that run. For the revised
-[manuscripts](../final-paper/README.md) see the current [inventory](inventory.json)
+[manuscripts](https://github.com/hydeparksa/qi-nilpotent-current/blob/bb97c54b92a83c9cea6749321f6a1b0b9a5e8959/final-paper/README.md) see the current [inventory](inventory.json)
 and [revision guide](TEX-EDITS.md).
 
 ## Mathematical scope

@@ -1,6 +1,6 @@
 # Formalisation of nilpotent rigidity
 
-This Lean project accompanies the [two research drafts](../final-paper/README.md).
+This Lean project accompanies the [two research drafts](https://github.com/hydeparksa/qi-nilpotent-current/blob/bb97c54b92a83c9cea6749321f6a1b0b9a5e8959/final-paper/README.md).
 Start with the three entry points below. The underlying groups are finite-dimensional
 real Lie groups. The [existence of global exponential coordinates](QINilpotent/Common/ManifoldLift/Theorem.lean)
 and the [comparison of Lie brackets](QINilpotent/Common/ManifoldBracket/Comparison.lean)
@@ -80,8 +80,8 @@ the [proof changes](REPAIRS.md) by source location and links each proposed
 passage to its mathematical justification. The [two statement changes](revisions/statements.patch)
 are separate from the proposed clarifications in [Paper I](revisions/paper-i.patch)
 and [Paper II](revisions/paper-ii.patch). The revised manuscripts incorporate all three sets of changes.
-The [Paper I reading copy](output/pdf/qi-rigidity-review.pdf) and
-[Paper II reading copy](output/pdf/carnot-affinity-review.pdf) show the
+The Paper I reading copy (`output/pdf/qi-rigidity-review.pdf`) and
+Paper II reading copy (`output/pdf/carnot-affinity-review.pdf`) show the
 initial proposals against the 26 December text, before further simplification.
 
 ## Reproducing the checks
@@ -95,7 +95,21 @@ python3 check.py
 ```
 
 The cache command is for first setup. For an ordinary rebuild use `lake build`.
-The verification script checks the manuscript snapshot and builds the root
+The standalone audit uses the frozen statement labels and line numbers in
+`inventory.json`. To compare them, the source hashes, citations and revision
+links against the actual TeX files, use a checkout of the linked manuscript
+revision (bb97c54) and run
+
+```sh
+export QI_PAPERS=/absolute/path/to/Qi-nilpotent-current/final-paper
+python3 check.py
+```
+
+The optional historical preview also uses this variable and requires the
+manuscript repository's Git history. Access to that repository is unnecessary
+for the Lean build and standalone audit.
+
+The verification script builds the root
 module. It also checks that each label occurs exactly once in the audit
 for its paper, that its TeX source link points to the label and that each
 theorem link in the tables points to a public Lean theorem in the named
@@ -149,7 +163,7 @@ of a logical declaration on such code.
 * [TeX revision guide](TEX-EDITS.md)
 * [Manuscript repairs](REPAIRS.md)
 * [Frozen labels and citations](inventory.json)
-* [Mathematical dependencies](../final-paper/review/dependencies.md)
+* [Mathematical dependencies](https://github.com/hydeparksa/qi-nilpotent-current/blob/bb97c54b92a83c9cea6749321f6a1b0b9a5e8959/final-paper/review/dependencies.md)
 
 The common algebra lives in `QINilpotent/Common`. Paper II shares its initial
 reductions between both proofs. Theorems A and B now supply
