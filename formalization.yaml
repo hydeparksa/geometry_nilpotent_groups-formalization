@@ -23,17 +23,17 @@ classification:
 sources:
   - title: "Quasi-isometric rigidity of simply connected nilpotent Lie groups"
     type: paper
-    id: "https://github.com/hydeparksa/qi-nilpotent-current/blob/bb97c54b92a83c9cea6749321f6a1b0b9a5e8959/final-paper/rigidity/introduction.tex#L22"
+    id: "https://github.com/hydeparksa/qi-nilpotent-current/blob/d8ea7edeccad298490a2009330ca567d6ae23d1d/final-paper/rigidity/introduction.tex#L22"
     location: "Paper I, research draft of 29 December 2026, §1, Classification (main:classification)"
     relationship: formalizes
     note: >-
-      The classification follows the unpublished manuscript with a direct
-      proof of the two estimates needed in the argument. Its geometric
+      Paper I and the Lean proof use the direct argument of Lemma 3.4
+      for the estimates in §§11 and 14. The geometric
       inputs come from the first proof in Paper II. The manuscript repository
       may have restricted access. The Lean statements are self-contained.
   - title: "Global bilipschitz rigidity of Carnot groups"
     type: paper
-    id: "https://github.com/hydeparksa/qi-nilpotent-current/blob/bb97c54b92a83c9cea6749321f6a1b0b9a5e8959/final-paper/affinity/introduction.tex#L30"
+    id: "https://github.com/hydeparksa/qi-nilpotent-current/blob/d8ea7edeccad298490a2009330ca567d6ae23d1d/final-paper/affinity/introduction.tex#L30"
     location: "Paper II, research draft of 29 December 2026, §1, Global affinity (aff:main)"
     relationship: formalizes
     note: >-
@@ -46,9 +46,10 @@ sources:
     location: "Annales de l’Institut Fourier 67 (2017), 1671–1723, Theorem 2.8, pp. 1682–1683"
     relationship: background
     note: >-
-      The draft of Paper I appeals to this heat kernel theorem for a
-      general inversion lemma. That separate lemma remains conditional
-      in the library. All three submitted proofs bypass it.
+      The remark after Lemma 3.4 of Paper I describes an alternative
+      approach using this heat kernel theorem. Supplementary results
+      in the library assume the theorem explicitly. None of the three
+      main proofs depends on it.
 
 related_formalizations:
   - id: "https://github.com/hydeparksa/qi-nilpotent-current/tree/bb97c54b92a83c9cea6749321f6a1b0b9a5e8959/formalisation"
@@ -118,16 +119,11 @@ fidelity:
     Paper I uses nilpotence of the group. The library proves its equivalence
     with nilpotence of the Lie algebra under the stated assumptions. The
     distance on each group is the Riemannian length distance and left
-    translations act by isometries. The proof replaces the appeal to
-    Fischer–Ruzhansky in the two applications of the time-letter estimate
-    (co:time). The first operator is a time derivative plus a sum of squares.
-    The second adds a random bracket drift and comes with estimates for
-    squares in the remaining directions. A triangular change of generators
-    removes the drift. Testing the time derivative against smoothed
-    vectors gives control of time increments and leads to a local L²
-    averaging inequality. Cancellation of moments and iteration on nested
-    balls yield the two estimates needed for classification. The general
-    heat kernel theorem for Rockland operators lies outside this argument.
+    translations act by isometries. For Lemma 3.4 (co:time), Lean proves
+    the cases used in §§11 and 14. Both Lean applications keep a time
+    generator. The manuscript also allows its omission. Lean clears
+    denominators in the weights and expresses cancellation using translated
+    polynomials. Paper I uses rational weights and weighted moments.
     In Paper II the numbering of the layers starts at zero, so W 1 denotes
     the second layer. The step parameter is an upper bound. In a nontrivial
     group the bracket hypothesis forces step at least three. The trivial group is
@@ -141,8 +137,9 @@ review:
   status: agent-reviewed
   reviewers: ["OpenAI Codex agents"]
   notes: >-
-    AUDIT-PAPER-I.md and AUDIT-PAPER-II.md compare the manuscript claims
-    with Lean declarations. REPAIRS.md records changes to the arguments.
+    AUDIT-PAPER-I.md and AUDIT-PAPER-II.md compare manuscript revision
+    bb97c54 with Lean declarations. Revision d8ea7ed incorporates the
+    direct proof in Paper I §3.4. REPAIRS.md records the changes.
     The project checker examines theorem references, axiom use and
     dependencies of the classification and both affinity proofs. Local
     sandboxed Comparator accepted all three statements with Lean and

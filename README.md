@@ -3,7 +3,7 @@
 **Roman Sauer** · [Lean 4](lean-toolchain) · [Mathlib](lake-manifest.json) · [Apache 2.0](LICENSE)
 
 How much of a nilpotent Lie group can one recover from its metric? The
-[two manuscripts](https://github.com/hydeparksa/qi-nilpotent-current/blob/bb97c54b92a83c9cea6749321f6a1b0b9a5e8959/final-paper/README.md)
+[two manuscripts](https://github.com/hydeparksa/qi-nilpotent-current/blob/d8ea7edeccad298490a2009330ca567d6ae23d1d/final-paper/README.md)
 ask this at two different scales. Paper I asks whether a quasi-isometry
 determines the group up to isomorphism. Paper II asks when the metric
 determines the form of **every** bilipschitz self-map. Its first proof
@@ -75,21 +75,6 @@ proofs. The three `sorry` placeholders in the separate challenge are deliberate.
 The solution imports only the proof library. Comparator compares the two
 environments and checks the proofs against the challenge.
 
-### Where the heat kernel enters the manuscripts
-
-Paper I invokes Fischer and Ruzhansky's heat kernel theorem to prove a
-general inversion lemma. **All three main Lean proofs are independent
-of that theorem.** For the two applications, the formalisation gives a
-[direct proof](HEAT-ESTIMATE.md) using local averages and cancellation.
-Read [the two estimates on potentials](QINilpotent/PaperI/EstimateEnergy/Potentials.lean)
-to see the exact hypotheses.
-
-The [register](EXTERNAL_RESULTS.md) identifies the supplementary results
-that still take an explicit heat kernel hypothesis. These include the
-general inversion lemma and the version allowing arbitrary positive
-powers of auxiliary derivatives. The project does not prove the general
-Fischer–Ruzhansky theorem.
-
 ## A guide to the proofs
 
 Both papers work with finite-dimensional real Lie groups. The project proves
@@ -119,6 +104,17 @@ isomorphism for the prescribed scalar cuts and the prescribed common extension
 of the limit. The [least discrepancy ideal](QINilpotent/PaperI/TangentHull/Ideal.lean)
 is characterised among gauges with weak action derivatives. Its third term is
 central and the fourth vanishes. The proof uses the first route through Paper II.
+
+Two steps in this argument give control of a time derivative only in
+combination with a sum of squares. [Lemma 3.4 of Paper I](https://github.com/hydeparksa/qi-nilpotent-current/blob/d8ea7edeccad298490a2009330ca567d6ae23d1d/final-paper/rigidity/estimates.tex#L329)
+and the Lean proofs of both applications use the same [direct argument](HEAT-ESTIMATE.md).
+Testing a time increment against a local average reduces the problem to
+a shorter time interval. Cancellation of moments then lets us iterate
+the estimate on nested balls. In Lean, start with
+[`trace_on_list`](QINilpotent/PaperI/EstimateEnergy/Potentials.lean#L30)
+for the trace in §11 and
+[`drift_on_list`](QINilpotent/PaperI/EstimateEnergy/Potentials.lean#L45)
+for the equation with a random drift in §14.
 
 The [theorem on moving basepoints](QINilpotent/PaperI/TangentMoving/Theorem.lean)
 gives a lift on a quotient detected by actual triple brackets. A
@@ -157,7 +153,8 @@ They supply the wall estimates [separately](QINilpotent/PaperII/AuditWalls/Short
 ### Scope
 
 The [Paper I audit](AUDIT-PAPER-I.md) and [Paper II audit](AUDIT-PAPER-II.md)
-track 136 labelled results. The 29 December revision of Paper II adds four
+track 136 labelled results in the [audited revision](https://github.com/hydeparksa/qi-nilpotent-current/blob/bb97c54b92a83c9cea6749321f6a1b0b9a5e8959/final-paper/README.md)
+(`bb97c54`). The 29 December revision of Paper II adds four
 entries. Three assemble existing Lean results and one links the applications
 of the general Gauss map criterion to the formal proofs. The second audit records
 two qualifications on the auxiliary results `split:root` and `split:sign`. Both
@@ -171,6 +168,14 @@ and [Paper II](revisions/paper-ii.patch). The revised manuscripts incorporate al
 The optional Paper I reading copy (`output/pdf/qi-rigidity-review.pdf`) and
 Paper II reading copy (`output/pdf/carnot-affinity-review.pdf`) show the
 initial proposals against the 26 December text, before further simplification.
+
+The [revised §3.4](https://github.com/hydeparksa/qi-nilpotent-current/blob/d8ea7edeccad298490a2009330ca567d6ae23d1d/final-paper/rigidity/estimates.tex#L319)
+of Paper I replaces the general inversion lemma and its corollary with
+the direct estimate above. The [closing remark](https://github.com/hydeparksa/qi-nilpotent-current/blob/d8ea7edeccad298490a2009330ca567d6ae23d1d/final-paper/rigidity/estimates.tex#L604)
+mentions Fischer and Ruzhansky's heat kernel theorem as an alternative.
+The [register](EXTERNAL_RESULTS.md) lists the supplementary Lean results
+that still assume this theorem. The project does not prove the general
+heat kernel theorem. None of the three main proofs depends on it.
 
 ## Reproducing the checks
 
@@ -186,9 +191,10 @@ python3 check.py
 
 The cache command is for first setup. For an ordinary rebuild use `lake build`.
 The standalone audit uses the frozen statement labels and line numbers in
-`inventory.json`. To compare them, the source hashes, citations and revision
-links against the actual TeX files, use a checkout of the linked manuscript
-revision (bb97c54) and run
+`inventory.json`. To check these against the TeX files, including source
+hashes, citations and revision links, use the [audited revision `bb97c54`](https://github.com/hydeparksa/qi-nilpotent-current/blob/bb97c54b92a83c9cea6749321f6a1b0b9a5e8959/final-paper/README.md).
+The later revision `d8ea7ed` changes the statements in §3.4 and will
+therefore fail this historical comparison.
 
 ```sh
 export QI_PAPERS=/absolute/path/to/Qi-nilpotent-current/final-paper

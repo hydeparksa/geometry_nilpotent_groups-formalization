@@ -36,10 +36,12 @@ declarations.
   §14. This check covers the four formulations of the classification as well
   as marked rigidity.
 * The [register](EXTERNAL_RESULTS.md) accounts for 19 supplementary theorem
-  types. Two general statements of Paper I §3, `le:heat` and `co:time`, are
-  conditional on a heat kernel theorem. None occurs as an assumption or
-  dependency of the three solution theorems.
-* The [inventory](inventory.json) was compared with the local TeX sources.
+  types. The proofs of `le:heat` and `co:time` from the audited revision
+  of Paper I assume a heat kernel theorem. None of the three solution
+  theorems depends on these conditional results.
+* The [inventory](inventory.json) was compared with the TeX sources at
+  `bb97c54`, before [Lemma 3.4](https://github.com/hydeparksa/qi-nilpotent-current/blob/d8ea7edeccad298490a2009330ca567d6ae23d1d/final-paper/rigidity/estimates.tex#L329)
+  incorporated the direct argument into Paper I.
   A match of labels and theorem names cannot establish that the formal
   statement expresses the intended mathematics. The separate statement
   audits describe that judgement and its qualifications.

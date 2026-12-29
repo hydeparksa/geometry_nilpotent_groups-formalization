@@ -15,14 +15,12 @@ shorter proof below need not indicate a problem with the original argument.
 The [Paper I audit](AUDIT-PAPER-I.md) and [Paper II audit](AUDIT-PAPER-II.md)
 give the scope of each checked statement. The [revision guide](TEX-EDITS.md) records which proposals were incorporated.
 
-**Further change after the manuscript revision.** Paper I §§11 and 14 now use
-the [direct estimate](HEAT-ESTIMATE.md) in Lean. In the first application all
-generators are spatial or temporal. In the second, the auxiliary derivatives
-are squares and the bracket drift is removed by a change of generators.
-A future revision can use this proof in place of the two appeals to the
-general time-letter corollary. Keep the citation to Fischer and Ruzhansky if
-retaining the full generality of the inversion lemma or that corollary.
-The classification itself needs neither conditional result.
+**Direct proof incorporated in Paper I.** [Lemma 3.4](https://github.com/hydeparksa/qi-nilpotent-current/blob/d8ea7edeccad298490a2009330ca567d6ae23d1d/final-paper/rigidity/estimates.tex#L329)
+now gives the [direct estimate](HEAT-ESTIMATE.md) used in Lean for §§11
+and 14. In the first application all generators are spatial or temporal.
+In the second, the auxiliary derivatives are squares and a change of
+generators removes the bracket drift. The remark following the lemma
+retains the citation to Fischer and Ruzhansky for the alternative approach.
 
 ## Guide to the notes
 

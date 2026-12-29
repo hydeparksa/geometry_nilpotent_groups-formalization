@@ -11,9 +11,12 @@ gives a power of the scale. This small gain is all that is needed.
 give a direct proof of the estimates used in
 [§11](QINilpotent/PaperI/TraceHeat/Inversion.lean) and
 [§14](QINilpotent/PaperI/UpperInversion/Theorem.lean) of Paper I.
-The manuscript proves a more general statement using a heat kernel.
-The [external theorem register](EXTERNAL_RESULTS.md) describes the scope
-of that separate conditional argument.
+[Lemma 3.4 of Paper I](https://github.com/hydeparksa/qi-nilpotent-current/blob/d8ea7edeccad298490a2009330ca567d6ae23d1d/final-paper/rigidity/estimates.tex#L329)
+uses the same argument. The manuscript keeps the original rational
+weights and uses weighted polynomial moments. Here we clear denominators
+and describe cancellation in terms of translated polynomials, as in Lean.
+The [external theorem register](EXTERNAL_RESULTS.md) covers the separate
+heat kernel argument for more general systems.
 
 ## The fixed system
 

@@ -1,5 +1,10 @@
 # Statement audit for Paper I
 
+This table refers to manuscript revision `bb97c54`. In the [revised §3.4](https://github.com/hydeparksa/qi-nilpotent-current/blob/d8ea7edeccad298490a2009330ca567d6ae23d1d/final-paper/rigidity/estimates.tex#L319)
+(`d8ea7ed`), Lemma 3.4 replaces the two results marked **Verified (FR)**.
+It reuses the label `co:time`. The [direct proofs of both applications](HEAT-ESTIMATE.md)
+require no heat kernel hypothesis.
+
 The [frozen inventory](inventory.json) lists 59 numbered statements in [Paper I](https://github.com/hydeparksa/qi-nilpotent-current/blob/bb97c54b92a83c9cea6749321f6a1b0b9a5e8959/final-paper/qi-rigidity.tex). Each row below points to the Lean declaration or group of declarations carrying the conclusion. For the hypotheses, read the surrounding `variable` and `include` declarations as well as the displayed theorem. Some hypotheses and conclusions are structures. For instance, the rate and convergence clauses of the threshold theorem appear in [`Readings`](QINilpotent/PaperI/AuditThreshold/Positive.lean#L30).
 
 **Verified** means that the cited results establish the mathematical assertion in the conventions below, with the stated external input wherever required. It does not certify every line of the manuscript's proof. Several arguments were replaced during formalisation. See the [repair notes](REPAIRS.md) and [proof guide](PROGRESS.md). A separate [audit of references](https://github.com/hydeparksa/qi-nilpotent-current/blob/bb97c54b92a83c9cea6749321f6a1b0b9a5e8959/final-paper/review/citation-check.md) concerns the literature.
