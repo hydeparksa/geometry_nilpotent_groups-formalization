@@ -27,6 +27,11 @@ sources:
     location: "Paper I, research draft of 29 December 2026, §1, Classification (main:classification)"
     relationship: formalizes
     note: >-
+      Sections 1.2–1.4 explain why a graded isomorphism need not lift.
+      The ergodic hull selects a first-layer map. The discrepancy ideal
+      reduces the bracket defect to a linear correction problem, solved
+      in §17. The resulting Lie algebra isomorphism integrates to a
+      Lie group isomorphism. See also §1.6 and the README for prior work.
       Paper I and the Lean proof use the direct argument of Lemma 3.4
       for the estimates in §§11 and 14. The geometric
       inputs come from the first proof in Paper II. The manuscript repository
@@ -39,6 +44,109 @@ sources:
     note: >-
       The two proofs follow the two arguments in this unpublished manuscript.
       The statements and proofs evolved together.
+  - title: "On the quasi-isometric classification of locally compact groups"
+    authors: ["Yves Cornulier"]
+    type: "book chapter"
+    id: "https://www.normalesup.org/~cornulier/qihlc.pdf#page=46"
+    location: "Author's version with published numbering, §19.6.6, Conjecture 19.114 and the following paragraph"
+    relationship: background
+    note: >-
+      The Lie group conjecture matches NilpotentGeometry.classification.
+      The following paragraph relates it to the real Mal'cev completions
+      of finitely generated nilpotent groups.
+  - title: "Groups of polynomial growth and expanding maps"
+    authors: ["Mikhael Gromov"]
+    type: paper
+    id: "https://doi.org/10.1007/BF02698687"
+    location: "Publications Mathématiques de l'IHÉS 53 (1981), 53–78, Main theorem"
+    relationship: background
+    note: "Virtual nilpotence for finitely generated groups of polynomial growth motivates the discrete classification problem."
+  - title: "Croissance des boules et des géodésiques fermées dans les nilvariétés"
+    authors: ["Pierre Pansu"]
+    type: paper
+    id: "https://doi.org/10.1017/S0143385700002054"
+    location: "Ergodic Theory and Dynamical Systems 3 (1983), 415–445, Théorème principal (10)"
+    relationship: background
+    note: "The large-scale limit of a finitely generated nilpotent group is its associated Carnot group."
+  - title: "Geometry of locally compact groups of polynomial growth and shape of large balls"
+    authors: ["Emmanuel Breuillard"]
+    type: paper
+    id: "https://arxiv.org/abs/0704.0095v2"
+    location: "Theorem 1.4 and Corollary 1.9 in arXiv v2"
+    relationship: background
+    note: "The asymptotic cone description applies to the Lie groups of Paper I without a lattice hypothesis."
+  - title: "Métriques de Carnot-Carathéodory et quasiisométries des espaces symétriques de rang un"
+    authors: ["Pierre Pansu"]
+    type: paper
+    id: "https://doi.org/10.2307/1971484"
+    location: "Annals of Mathematics 129 (1989), 1–60, Theorems 2–3, the remark after Theorem 3 and §5"
+    relationship: background
+    note: >-
+      Differentiation of a bilipschitz map of cones yields an isomorphism
+      of associated graded Lie algebras. Paper I recovers the original
+      Lie algebras, including the bracket components lost in the cone.
+  - title: "Cone-equivalent nilpotent groups with different Dehn functions"
+    authors: ["Claudio Llosa Isenrich", "Gabriel Pallier", "Romain Tessera"]
+    type: paper
+    id: "https://arxiv.org/abs/2008.01211v3"
+    location: "Theorem A, discussion after Corollary B and §10 in arXiv v3"
+    relationship: background
+    note: "The example in Paper I, §1.2, is G_{4,3}. Its Dehn function is cubic and that of its graded group is quartic."
+  - title: "Homological invariants and quasi-isometry"
+    authors: ["Roman Sauer"]
+    type: paper
+    id: "https://arxiv.org/abs/math/0312129v2"
+    location: "Theorem 1.5 in arXiv v2"
+    relationship: background
+    note: "Quasi-isometry invariance of the real cohomology ring for finitely generated nilpotent groups."
+  - title: "Cohomological induction and uniform measure equivalence"
+    authors: ["Thomas Gotfredsen", "David Kyed"]
+    type: paper
+    id: "https://arxiv.org/abs/1904.03862v4"
+    location: "Corollary C in arXiv v4"
+    relationship: background
+    note: "The real cohomology algebra is invariant for simply connected nilpotent Lie groups, including those without lattices."
+  - title: "Ergodic maps and the cohomology of nilpotent Lie groups"
+    authors: ["Gioacchino Antonelli", "Robert Young"]
+    type: paper
+    id: "https://arxiv.org/abs/2405.18598v3"
+    location: "Theorems 1.1 and 1.3 in arXiv v3"
+    relationship: background
+    note: "Averaging pullbacks of forms gives a cohomology isomorphism. Paper I studies the lift of the first-layer average."
+  - title: "Cohomology and multiplicative gaps for quasi-isometries of nilpotent groups"
+    authors: ["Mayukh Mukherjee", "Soumyadeb Samanta", "Soumyadip Thandar"]
+    type: paper
+    id: "https://arxiv.org/abs/2610.13055v1"
+    location: "Theorems B and C in arXiv v1"
+    relationship: background
+    note: >-
+      For finitely generated torsion-free nilpotent groups, the dual of
+      each extreme first-layer map extends to a real cohomology algebra
+      isomorphism.
+  - title: "Integrable measure equivalence and Gromov's conjecture on nilpotent groups"
+    authors: ["Kajal Das"]
+    type: paper
+    id: "https://arxiv.org/abs/2611.12009v1"
+    location: "Theorems 1.1 and 1.2 in arXiv v1"
+    relationship: background
+    note: >-
+      Paper I, §1.6, gives a counterexample to the stronger implication
+      from integrable measure equivalence to isomorphic real completions.
+      The classification proof is independent of these claims.
+  - title: "Metric geometry of locally compact groups"
+    authors: ["Yves Cornulier", "Pierre de la Harpe"]
+    type: book
+    id: "https://doi.org/10.4171/166"
+    location: "EMS Tracts in Mathematics 25 (2016), Example 5.C.7(4)"
+    relationship: background
+    note: "Mal'cev's criterion gives uniform lattices in both groups of the six-dimensional example."
+  - title: "L^p measure equivalence of nilpotent groups"
+    authors: ["Thiebout Delabie", "Claudio Llosa Isenrich", "Romain Tessera"]
+    type: paper
+    id: "https://arxiv.org/abs/2505.17865v1"
+    location: "Theorem 1.4 in arXiv v1"
+    relationship: background
+    note: "The lattices in the example of Paper I, §1.6, have isomorphic associated Carnot groups and are L^p orbit equivalent for some p > 1."
   - title: "Sobolev spaces on graded Lie groups"
     authors: ["Veronique Fischer", "Michael Ruzhansky"]
     type: paper
@@ -63,8 +171,13 @@ status:
     The submission covers the classification of simply connected nilpotent
     Lie groups and two proofs of global affinity for Carnot groups.
     All Lie groups are finite-dimensional and real. The two groups in the
-    classification have separate model spaces. No equality of dimensions
-    is assumed. A quasi-isometry has multiplicative constant at least one,
+    classification have separate model spaces. The theorem covers
+    Conjecture 19.114 in Cornulier's survey without assuming equal
+    dimensions, a grading, a bound on nilpotency class or a lattice.
+    For finitely generated torsion-free nilpotent groups, classification
+    by real Mal'cev completion follows by the uniform lattice argument.
+    This discrete corollary is outside the formal statement.
+    A quasi-isometry has multiplicative constant at least one,
     non-negative additive error and a coarsely dense image with an
     independent non-negative radius. The conclusion gives a smooth group
     isomorphism with smooth inverse and imposes no bound on its distance
